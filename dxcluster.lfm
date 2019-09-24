@@ -1,7 +1,7 @@
 object frmDXClusterSetup: TfrmDXClusterSetup
-  Left = 17
+  Left = 110
   Height = 464
-  Top = 211
+  Top = 224
   Width = 329
   BorderStyle = bsToolWindow
   Caption = 'Telnet setup'
@@ -68,7 +68,7 @@ object frmDXClusterSetup: TfrmDXClusterSetup
     end
     object sbAddHost: TSpeedButton
       Left = 158
-      Height = 26
+      Height = 25
       Top = 75
       Width = 65
       Caption = 'Add'
@@ -81,7 +81,7 @@ object frmDXClusterSetup: TfrmDXClusterSetup
     end
     object sbClearHost: TSpeedButton
       Left = 230
-      Height = 26
+      Height = 25
       Top = 75
       Width = 65
       Caption = 'Clear'
@@ -94,11 +94,10 @@ object frmDXClusterSetup: TfrmDXClusterSetup
     end
     object eHost: TEdit
       Left = 58
-      Height = 26
+      Height = 25
       Top = 41
       Width = 238
       AutoSize = False
-      BorderStyle = bsNone
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -107,11 +106,10 @@ object frmDXClusterSetup: TfrmDXClusterSetup
     end
     object ePort: TEdit
       Left = 58
-      Height = 26
+      Height = 25
       Top = 75
       Width = 88
       AutoSize = False
-      BorderStyle = bsNone
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -120,11 +118,10 @@ object frmDXClusterSetup: TfrmDXClusterSetup
     end
     object eName: TEdit
       Left = 58
-      Height = 26
+      Height = 25
       Top = 8
       Width = 238
       AutoSize = False
-      BorderStyle = bsNone
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -187,10 +184,9 @@ object frmDXClusterSetup: TfrmDXClusterSetup
     end
     object lvHosts: TListView
       Left = 8
-      Height = 189
+      Height = 232
       Top = 8
-      Width = 230
-      BorderStyle = bsNone
+      Width = 288
       Columns = <      
         item
           Caption = 'Name'

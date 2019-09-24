@@ -1,7 +1,7 @@
 object frmOptions: TfrmOptions
-  Left = 44
+  Left = 122
   Height = 346
-  Top = 253
+  Top = 454
   Width = 331
   BorderStyle = bsToolWindow
   Caption = 'Options'

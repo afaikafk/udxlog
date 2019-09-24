@@ -1,7 +1,7 @@
 object frmStatistics: TfrmStatistics
-  Left = 32
+  Left = 138
   Height = 371
-  Top = 225
+  Top = 258
   Width = 491
   Caption = 'Statistics'
   ClientHeight = 371
@@ -19,11 +19,10 @@ object frmStatistics: TfrmStatistics
     Height = 291
     Top = 70
     Width = 471
-    BorderStyle = bsNone
     Columns = <    
       item
         Caption = 'Continents'
-        Width = 188
+        Width = 240
       end    
       item
         Caption = 'Counted'
@@ -55,7 +54,7 @@ object frmStatistics: TfrmStatistics
     TabOrder = 1
     object sbGenerateStats: TSpeedButton
       Left = 166
-      Height = 26
+      Height = 25
       Top = 8
       Width = 72
       Caption = 'Generate'
@@ -71,6 +70,7 @@ object frmStatistics: TfrmStatistics
       Height = 25
       Top = 8
       Width = 151
+      BorderStyle = bsSingle
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'

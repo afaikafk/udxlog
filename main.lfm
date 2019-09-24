@@ -1,11 +1,12 @@
 object frmMain: TfrmMain
-  Left = 89
-  Height = 965
-  Top = 91
-  Width = 1130
+  Left = 560
+  Height = 892
+  Top = 7
+  Width = 1138
+  Anchors = []
   Caption = 'frmMain'
-  ClientHeight = 940
-  ClientWidth = 1130
+  ClientHeight = 867
+  ClientWidth = 1138
   Color = clBtnFace
   DesignTimePPI = 120
   Font.Color = clWindowText
@@ -16,7 +17,6 @@ object frmMain: TfrmMain
   OnClose = FormClose
   OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate
-  OnResize = FormResize
   OnShow = FormShow
   Position = poDesktopCenter
   LCLVersion = '2.0.4.0'
@@ -624,6 +624,7 @@ object frmMain: TfrmMain
     end
   end
   object gbSearch: TGroupBox
+    AnchorSideLeft.Side = asrBottom
     Left = 10
     Height = 91
     Top = 259
@@ -680,10 +681,9 @@ object frmMain: TfrmMain
     end
     object eSearch: TEdit
       Left = 8
-      Height = 17
+      Height = 25
       Top = 2
       Width = 181
-      BorderStyle = bsNone
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -752,7 +752,7 @@ object frmMain: TfrmMain
     object lblQSLr: TLabel
       Left = 8
       Height = 16
-      Top = 240
+      Top = 245
       Width = 102
       AutoSize = False
       Caption = 'QSL Received: '
@@ -765,12 +765,11 @@ object frmMain: TfrmMain
     end
     object eDate: TEdit
       Left = 8
-      Height = 26
+      Height = 25
       Top = 2
       Width = 181
       AutoSize = False
-      BorderStyle = bsNone
-      Color = clInactiveCaptionText
+      Color = clBtnFace
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -780,12 +779,11 @@ object frmMain: TfrmMain
     end
     object eUTC: TEdit
       Left = 8
-      Height = 26
+      Height = 25
       Top = 32
       Width = 181
       AutoSize = False
-      BorderStyle = bsNone
-      Color = clInactiveCaptionText
+      Color = clBtnFace
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -795,12 +793,11 @@ object frmMain: TfrmMain
     end
     object eMHz: TEdit
       Left = 8
-      Height = 26
+      Height = 25
       Top = 62
       Width = 181
       AutoSize = False
-      BorderStyle = bsNone
-      Color = clInactiveCaptionText
+      Color = clBtnFace
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -823,12 +820,11 @@ object frmMain: TfrmMain
     end
     object eCallsign: TEdit
       Left = 8
-      Height = 26
+      Height = 25
       Top = 122
       Width = 181
       AutoSize = False
-      BorderStyle = bsNone
-      Color = clInactiveCaptionText
+      Color = clBtnFace
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -838,12 +834,11 @@ object frmMain: TfrmMain
     end
     object eMode: TEdit
       Left = 8
-      Height = 26
+      Height = 25
       Top = 92
       Width = 181
       AutoSize = False
-      BorderStyle = bsNone
-      Color = clInactiveCaptionText
+      Color = clBtnFace
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -866,12 +861,11 @@ object frmMain: TfrmMain
     end
     object eName: TEdit
       Left = 8
-      Height = 26
+      Height = 25
       Top = 274
       Width = 181
       AutoSize = False
-      BorderStyle = bsNone
-      Color = clInactiveCaptionText
+      Color = clBtnFace
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -881,12 +875,11 @@ object frmMain: TfrmMain
     end
     object eQTH: TEdit
       Left = 8
-      Height = 26
+      Height = 25
       Top = 304
       Width = 181
       AutoSize = False
-      BorderStyle = bsNone
-      Color = clInactiveCaptionText
+      Color = clBtnFace
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -896,12 +889,11 @@ object frmMain: TfrmMain
     end
     object eRSTs: TEdit
       Left = 8
-      Height = 26
+      Height = 25
       Top = 152
       Width = 181
       AutoSize = False
-      BorderStyle = bsNone
-      Color = clInactiveCaptionText
+      Color = clBtnFace
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -911,12 +903,11 @@ object frmMain: TfrmMain
     end
     object eRSTr: TEdit
       Left = 8
-      Height = 26
+      Height = 25
       Top = 182
       Width = 181
       AutoSize = False
-      BorderStyle = bsNone
-      Color = clInactiveCaptionText
+      Color = clBtnFace
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -926,11 +917,22 @@ object frmMain: TfrmMain
     end
   end
   object lvList: TListView
-    Left = 219
-    Height = 475
-    Top = 121
-    Width = 722
-    BorderStyle = bsNone
+    AnchorSideLeft.Control = gbSearch
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = gbQuickInput
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = gbSendDXSpot
+    Left = 221
+    Height = 562
+    Top = 124
+    Width = 907
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    BorderSpacing.Left = 10
+    BorderSpacing.Top = 10
+    BorderSpacing.Right = 10
+    BorderSpacing.Bottom = 10
     Columns = <    
       item
         Caption = 'No.'
@@ -1039,7 +1041,7 @@ object frmMain: TfrmMain
       ParentFont = False
     end
     object lblMHz: TLabel
-      Left = 158
+      Left = 156
       Height = 17
       Top = 2
       Width = 30
@@ -1051,7 +1053,7 @@ object frmMain: TfrmMain
       ParentFont = False
     end
     object lblMode: TLabel
-      Left = 228
+      Left = 226
       Height = 17
       Top = 2
       Width = 38
@@ -1088,7 +1090,7 @@ object frmMain: TfrmMain
     end
     object sbInput: TSpeedButton
       Left = 386
-      Height = 26
+      Height = 25
       Top = 20
       Width = 72
       Caption = 'Add'
@@ -1128,11 +1130,10 @@ object frmMain: TfrmMain
       ParentFont = False
     end
     object eQICallsign: TEdit
-      Left = 8
-      Height = 17
+      Left = 9
+      Height = 25
       Top = 20
       Width = 141
-      BorderStyle = bsNone
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -1146,6 +1147,7 @@ object frmMain: TfrmMain
       Height = 25
       Top = 20
       Width = 62
+      BorderStyle = bsSingle
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -1175,6 +1177,7 @@ object frmMain: TfrmMain
       Height = 25
       Top = 20
       Width = 72
+      BorderStyle = bsSingle
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -1202,10 +1205,9 @@ object frmMain: TfrmMain
     end
     object eQIRSTs: TEdit
       Left = 306
-      Height = 17
+      Height = 25
       Top = 20
       Width = 32
-      BorderStyle = bsNone
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -1214,11 +1216,10 @@ object frmMain: TfrmMain
       Text = '599'
     end
     object eQIRSTr: TEdit
-      Left = 346
-      Height = 17
+      Left = 348
+      Height = 25
       Top = 20
       Width = 32
-      BorderStyle = bsNone
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -1228,13 +1229,13 @@ object frmMain: TfrmMain
     end
   end
   object gbDXCC: TGroupBox
-    Left = 699
+    Left = 700
     Height = 74
     Top = 40
-    Width = 422
+    Width = 428
     Caption = 'DXCC'
     ClientHeight = 52
-    ClientWidth = 418
+    ClientWidth = 424
     Font.Color = clWindowText
     Font.Height = -14
     Font.Name = 'Tahoma'
@@ -1242,7 +1243,7 @@ object frmMain: TfrmMain
     ParentFont = False
     TabOrder = 7
     object sbExpandDXCC: TSpeedButton
-      Left = 362
+      Left = 368
       Height = 26
       Top = 12
       Width = 46
@@ -1257,10 +1258,9 @@ object frmMain: TfrmMain
     end
     object lvDXCC: TListView
       Left = 8
-      Height = 33
-      Top = 5
-      Width = 278
-      BorderStyle = bsNone
+      Height = 43
+      Top = 2
+      Width = 349
       Columns = <      
         item
           Caption = 'Country'
@@ -1287,6 +1287,7 @@ object frmMain: TfrmMain
       ParentFont = False
       ParentShowHint = False
       ReadOnly = True
+      ScrollBars = ssNone
       ShowHint = True
       TabOrder = 0
       ViewStyle = vsReport
@@ -1295,11 +1296,12 @@ object frmMain: TfrmMain
   object gbDXDisplay: TGroupBox
     Left = 509
     Height = 164
-    Top = 722
-    Width = 612
+    Top = 696
+    Width = 619
+    Anchors = [akLeft, akRight, akBottom]
     Caption = 'DX Display'
     ClientHeight = 142
-    ClientWidth = 608
+    ClientWidth = 615
     Font.Color = clWindowText
     Font.Height = -14
     Font.Name = 'Tahoma'
@@ -1307,11 +1309,13 @@ object frmMain: TfrmMain
     ParentFont = False
     TabOrder = 8
     object lvDXDisplay: TListView
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Side = asrBottom
       Left = 8
-      Height = 102
+      Height = 127
       Top = 8
-      Width = 473
-      BorderStyle = bsNone
+      Width = 600
+      Anchors = [akTop, akLeft, akRight, akBottom]
       Columns = <      
         item
           Caption = 'Spotter'
@@ -1347,8 +1351,9 @@ object frmMain: TfrmMain
   object gbSendDXSpot: TGroupBox
     Left = 219
     Height = 164
-    Top = 722
+    Top = 696
     Width = 282
+    Anchors = [akLeft, akBottom]
     Caption = 'Send DX Spot'
     ClientHeight = 142
     ClientWidth = 278
@@ -1478,12 +1483,11 @@ object frmMain: TfrmMain
     end
     object eSpotFreq: TEdit
       Left = 89
-      Height = 26
+      Height = 25
       Hint = 'Input format: xx.x (ie.: 14100.5)'
       Top = 8
       Width = 181
       AutoSize = False
-      BorderStyle = bsNone
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -1494,11 +1498,10 @@ object frmMain: TfrmMain
     end
     object eSpotDX: TEdit
       Left = 89
-      Height = 26
+      Height = 25
       Top = 41
       Width = 181
       AutoSize = False
-      BorderStyle = bsNone
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -1507,11 +1510,10 @@ object frmMain: TfrmMain
     end
     object eSpotComment: TEdit
       Left = 89
-      Height = 26
+      Height = 25
       Top = 75
       Width = 181
       AutoSize = False
-      BorderStyle = bsNone
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'

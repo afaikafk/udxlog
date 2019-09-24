@@ -1,7 +1,7 @@
 object frmSaveAs: TfrmSaveAs
-  Left = 104
+  Left = 0
   Height = 121
-  Top = 267
+  Top = 0
   Width = 261
   BorderStyle = bsToolWindow
   Caption = 'Save As'
@@ -55,11 +55,10 @@ object frmSaveAs: TfrmSaveAs
     end
     object eFileName: TEdit
       Left = 8
-      Height = 26
+      Height = 25
       Top = 12
       Width = 221
       AutoSize = False
-      BorderStyle = bsNone
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'

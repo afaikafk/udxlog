@@ -1,7 +1,7 @@
 object frmAbout: TfrmAbout
-  Left = 45
+  Left = 29
   Height = 361
-  Top = 135
+  Top = 312
   Width = 411
   BorderStyle = bsToolWindow
   Caption = 'About'
@@ -457,7 +457,6 @@ object frmAbout: TfrmAbout
       Height = 189
       Top = 125
       Width = 371
-      BorderStyle = bsNone
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'

@@ -1,7 +1,7 @@
 object frmQRZ: TfrmQRZ
-  Left = 353
+  Left = 15
   Height = 324
-  Top = 127
+  Top = 186
   Width = 571
   BorderStyle = bsToolWindow
   Caption = 'qrz.com lookup'
@@ -124,14 +124,14 @@ object frmQRZ: TfrmQRZ
     TabOrder = 1
     object imgMail: TImage
       Left = 8
-      Height = 46
+      Height = 45
       Top = 192
       Width = 531
     end
     object lblAddress: TLabel
       Left = 8
       Height = 17
-      Top = 51
+      Top = 52
       Width = 65
       Caption = 'Address: '
       Font.Color = clWindowText
@@ -144,7 +144,7 @@ object frmQRZ: TfrmQRZ
     object lblCity: TLabel
       Left = 8
       Height = 17
-      Top = 85
+      Top = 86
       Width = 36
       Caption = 'City: '
       Font.Color = clWindowText
@@ -157,7 +157,7 @@ object frmQRZ: TfrmQRZ
     object lblCountry: TLabel
       Left = 8
       Height = 17
-      Top = 119
+      Top = 120
       Width = 66
       Caption = 'Country: '
       Font.Color = clWindowText
@@ -183,7 +183,7 @@ object frmQRZ: TfrmQRZ
     object lblQSL: TLabel
       Left = 8
       Height = 17
-      Top = 152
+      Top = 154
       Width = 37
       Caption = 'QSL: '
       Font.Color = clWindowText
@@ -209,7 +209,7 @@ object frmQRZ: TfrmQRZ
     object lblCallsign: TLabel
       Left = 374
       Height = 17
-      Top = 51
+      Top = 52
       Width = 61
       Caption = 'Callsign: '
       Font.Color = clWindowText
@@ -221,11 +221,11 @@ object frmQRZ: TfrmQRZ
     end
     object eAddress: TEdit
       Left = 88
-      Height = 17
+      Height = 25
       Top = 48
       Width = 251
-      BorderStyle = bsNone
-      Color = clInactiveCaptionText
+      AutoSize = False
+      Color = clBtnFace
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -235,11 +235,11 @@ object frmQRZ: TfrmQRZ
     end
     object eCity: TEdit
       Left = 88
-      Height = 17
-      Top = 81
+      Height = 25
+      Top = 82
       Width = 251
-      BorderStyle = bsNone
-      Color = clInactiveCaptionText
+      AutoSize = False
+      Color = clBtnFace
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -249,11 +249,11 @@ object frmQRZ: TfrmQRZ
     end
     object eCountry: TEdit
       Left = 88
-      Height = 17
-      Top = 115
+      Height = 25
+      Top = 116
       Width = 251
-      BorderStyle = bsNone
-      Color = clInactiveCaptionText
+      AutoSize = False
+      Color = clBtnFace
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -263,11 +263,11 @@ object frmQRZ: TfrmQRZ
     end
     object eName: TEdit
       Left = 88
-      Height = 17
+      Height = 25
       Top = 14
       Width = 251
-      BorderStyle = bsNone
-      Color = clInactiveCaptionText
+      AutoSize = False
+      Color = clBtnFace
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -277,11 +277,11 @@ object frmQRZ: TfrmQRZ
     end
     object eQSL: TEdit
       Left = 88
-      Height = 17
-      Top = 149
+      Height = 25
+      Top = 150
       Width = 251
-      BorderStyle = bsNone
-      Color = clInactiveCaptionText
+      AutoSize = False
+      Color = clBtnFace
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -291,11 +291,11 @@ object frmQRZ: TfrmQRZ
     end
     object eLookups: TEdit
       Left = 448
-      Height = 17
+      Height = 25
       Top = 14
       Width = 91
-      BorderStyle = bsNone
-      Color = clInactiveCaptionText
+      AutoSize = False
+      Color = clBtnFace
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -305,10 +305,10 @@ object frmQRZ: TfrmQRZ
     end
     object eCallsign: TEdit
       Left = 448
-      Height = 17
+      Height = 25
       Top = 48
       Width = 91
-      BorderStyle = bsNone
+      AutoSize = False
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'

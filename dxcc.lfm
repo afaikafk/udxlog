@@ -1,7 +1,7 @@
 object frmDXCC: TfrmDXCC
-  Left = 35
+  Left = 1337
   Height = 331
-  Top = 283
+  Top = 335
   Width = 371
   BorderStyle = bsToolWindow
   Caption = 'DXCC'
@@ -29,7 +29,7 @@ object frmDXCC: TfrmDXCC
   object lblCQZone: TLabel
     Left = 10
     Height = 17
-    Top = 81
+    Top = 82
     Width = 63
     Caption = 'CQ Zone: '
     Font.Color = clWindowText
@@ -41,7 +41,7 @@ object frmDXCC: TfrmDXCC
   object lblITUZone: TLabel
     Left = 201
     Height = 17
-    Top = 81
+    Top = 82
     Width = 65
     Caption = 'ITU Zone: '
     Font.Color = clWindowText
@@ -53,7 +53,7 @@ object frmDXCC: TfrmDXCC
   object lblContinent: TLabel
     Left = 10
     Height = 17
-    Top = 115
+    Top = 116
     Width = 69
     Caption = 'Continent: '
     Font.Color = clWindowText
@@ -89,7 +89,7 @@ object frmDXCC: TfrmDXCC
   object lblGMTOffset: TLabel
     Left = 10
     Height = 17
-    Top = 149
+    Top = 150
     Width = 172
     Caption = 'Local time offset from GMT: '
     Font.Color = clWindowText
@@ -101,7 +101,7 @@ object frmDXCC: TfrmDXCC
   object lblPrefix: TLabel
     Left = 201
     Height = 17
-    Top = 115
+    Top = 116
     Width = 94
     Caption = 'Primary Prefix: '
     Font.Color = clWindowText
@@ -112,12 +112,11 @@ object frmDXCC: TfrmDXCC
   end
   object eCountryName: TEdit
     Left = 111
-    Height = 26
+    Height = 25
     Top = 10
     Width = 250
     AutoSize = False
-    BorderStyle = bsNone
-    Color = clInactiveCaptionText
+    Color = clBtnFace
     Font.Color = clWindowText
     Font.Height = -14
     Font.Name = 'Tahoma'
@@ -127,12 +126,11 @@ object frmDXCC: TfrmDXCC
   end
   object eCQZone: TEdit
     Left = 111
-    Height = 26
+    Height = 25
     Top = 78
     Width = 60
     AutoSize = False
-    BorderStyle = bsNone
-    Color = clInactiveCaptionText
+    Color = clBtnFace
     Font.Color = clWindowText
     Font.Height = -14
     Font.Name = 'Tahoma'
@@ -142,12 +140,11 @@ object frmDXCC: TfrmDXCC
   end
   object eITUZone: TEdit
     Left = 301
-    Height = 26
+    Height = 25
     Top = 78
     Width = 60
     AutoSize = False
-    BorderStyle = bsNone
-    Color = clInactiveCaptionText
+    Color = clBtnFace
     Font.Color = clWindowText
     Font.Height = -14
     Font.Name = 'Tahoma'
@@ -157,12 +154,11 @@ object frmDXCC: TfrmDXCC
   end
   object eContinent: TEdit
     Left = 111
-    Height = 26
-    Top = 111
+    Height = 25
+    Top = 112
     Width = 60
     AutoSize = False
-    BorderStyle = bsNone
-    Color = clInactiveCaptionText
+    Color = clBtnFace
     Font.Color = clWindowText
     Font.Height = -14
     Font.Name = 'Tahoma'
@@ -172,12 +168,11 @@ object frmDXCC: TfrmDXCC
   end
   object eLatitude: TEdit
     Left = 111
-    Height = 26
+    Height = 25
     Top = 44
     Width = 60
     AutoSize = False
-    BorderStyle = bsNone
-    Color = clInactiveCaptionText
+    Color = clBtnFace
     Font.Color = clWindowText
     Font.Height = -14
     Font.Name = 'Tahoma'
@@ -187,12 +182,11 @@ object frmDXCC: TfrmDXCC
   end
   object eLongitude: TEdit
     Left = 301
-    Height = 26
+    Height = 25
     Top = 44
     Width = 60
     AutoSize = False
-    BorderStyle = bsNone
-    Color = clInactiveCaptionText
+    Color = clBtnFace
     Font.Color = clWindowText
     Font.Height = -14
     Font.Name = 'Tahoma'
@@ -202,12 +196,11 @@ object frmDXCC: TfrmDXCC
   end
   object eGMTOffset: TEdit
     Left = 301
-    Height = 26
-    Top = 145
+    Height = 25
+    Top = 146
     Width = 60
     AutoSize = False
-    BorderStyle = bsNone
-    Color = clInactiveCaptionText
+    Color = clBtnFace
     Font.Color = clWindowText
     Font.Height = -14
     Font.Name = 'Tahoma'
@@ -217,12 +210,11 @@ object frmDXCC: TfrmDXCC
   end
   object ePrefix: TEdit
     Left = 301
-    Height = 26
-    Top = 111
+    Height = 25
+    Top = 112
     Width = 60
     AutoSize = False
-    BorderStyle = bsNone
-    Color = clInactiveCaptionText
+    Color = clBtnFace
     Font.Color = clWindowText
     Font.Height = -14
     Font.Name = 'Tahoma'
@@ -249,7 +241,6 @@ object frmDXCC: TfrmDXCC
       Height = 106
       Top = 8
       Width = 331
-      BorderStyle = bsNone
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'

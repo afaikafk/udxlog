@@ -1,7 +1,7 @@
 object frmEditor: TfrmEditor
-  Left = 196
+  Left = 471
   Height = 401
-  Top = 251
+  Top = 211
   Width = 572
   Caption = 'Export selected items'
   ClientHeight = 401
@@ -60,21 +60,21 @@ object frmEditor: TfrmEditor
       Style = tbsSeparator
     end
     object tbPrint: TToolButton
-      Left = 67
+      Left = 65
       Top = 2
       Caption = 'Print'
       ImageIndex = 1
       OnClick = tbPrintClick
     end
     object tbSplit2: TToolButton
-      Left = 123
+      Left = 121
       Height = 24
       Top = 2
       ImageIndex = 2
       Style = tbsSeparator
     end
     object ToolButton1: TToolButton
-      Left = 133
+      Left = 129
       Top = 2
       Caption = 'Reload'
       ImageIndex = 2

@@ -1,7 +1,7 @@
 object frmAdd: TfrmAdd
-  Left = 110
+  Left = 207
   Height = 361
-  Top = 289
+  Top = 284
   Width = 571
   BorderStyle = bsToolWindow
   Caption = 'Add'
@@ -29,7 +29,7 @@ object frmAdd: TfrmAdd
     TabOrder = 0
     object sbGetCurrentDate: TSpeedButton
       Left = 126
-      Height = 26
+      Height = 25
       Top = 8
       Width = 132
       Caption = 'Current date'
@@ -70,11 +70,10 @@ object frmAdd: TfrmAdd
     end
     object eDate: TEdit
       Left = 8
-      Height = 26
+      Height = 25
       Top = 8
       Width = 111
       AutoSize = False
-      BorderStyle = bsNone
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -98,7 +97,7 @@ object frmAdd: TfrmAdd
     TabOrder = 1
     object sbGetCurrentTime: TSpeedButton
       Left = 126
-      Height = 28
+      Height = 25
       Top = 8
       Width = 132
       Caption = 'Current time'
@@ -139,11 +138,10 @@ object frmAdd: TfrmAdd
     end
     object eUTC: TEdit
       Left = 8
-      Height = 26
+      Height = 25
       Top = 8
       Width = 111
       AutoSize = False
-      BorderStyle = bsNone
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -170,6 +168,7 @@ object frmAdd: TfrmAdd
       Height = 25
       Top = 8
       Width = 111
+      BorderStyle = bsSingle
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -211,10 +210,10 @@ object frmAdd: TfrmAdd
     TabOrder = 6
     object eCallsign: TEdit
       Left = 8
-      Height = 17
+      Height = 25
       Top = 8
       Width = 251
-      BorderStyle = bsNone
+      AutoSize = False
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -241,6 +240,7 @@ object frmAdd: TfrmAdd
       Height = 25
       Top = 8
       Width = 111
+      BorderStyle = bsSingle
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -283,11 +283,10 @@ object frmAdd: TfrmAdd
     TabOrder = 4
     object eRSTs: TEdit
       Left = 8
-      Height = 26
+      Height = 25
       Top = 8
       Width = 111
       AutoSize = False
-      BorderStyle = bsNone
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -312,11 +311,10 @@ object frmAdd: TfrmAdd
     TabOrder = 5
     object eRSTr: TEdit
       Left = 8
-      Height = 26
+      Height = 25
       Top = 8
       Width = 111
       AutoSize = False
-      BorderStyle = bsNone
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -381,11 +379,10 @@ object frmAdd: TfrmAdd
     TabOrder = 8
     object eName: TEdit
       Left = 8
-      Height = 26
+      Height = 25
       Top = 8
       Width = 251
       AutoSize = False
-      BorderStyle = bsNone
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -409,11 +406,10 @@ object frmAdd: TfrmAdd
     TabOrder = 9
     object eQTH: TEdit
       Left = 8
-      Height = 26
+      Height = 25
       Top = 8
       Width = 251
       AutoSize = False
-      BorderStyle = bsNone
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'

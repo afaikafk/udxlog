@@ -1,7 +1,7 @@
 object frmDXTerminal: TfrmDXTerminal
-  Left = 48
+  Left = 22
   Height = 310
-  Top = 279
+  Top = 206
   Width = 532
   Caption = 'DX Cluster Terminal'
   ClientHeight = 310
@@ -19,7 +19,6 @@ object frmDXTerminal: TfrmDXTerminal
     Height = 221
     Top = 10
     Width = 512
-    BorderStyle = bsNone
     Font.CharSet = OEM_CHARSET
     Font.Color = clWindowText
     Font.Height = -15
@@ -45,7 +44,7 @@ object frmDXTerminal: TfrmDXTerminal
     TabOrder = 1
     object sbSendCommand: TSpeedButton
       Left = 446
-      Height = 26
+      Height = 25
       Top = 8
       Width = 52
       Caption = 'Send'
@@ -58,11 +57,10 @@ object frmDXTerminal: TfrmDXTerminal
     end
     object eCommand: TEdit
       Left = 8
-      Height = 26
+      Height = 25
       Top = 8
       Width = 431
       AutoSize = False
-      BorderStyle = bsNone
       Font.CharSet = OEM_CHARSET
       Font.Color = clWindowText
       Font.Height = -15
