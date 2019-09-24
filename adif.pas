@@ -4,7 +4,7 @@ unit adif;
 
 interface
 
-uses LCLIntf, LCLType, LMessages, SysUtils, Classes, Dialogs, StrUtils;
+uses LCLIntf, LCLType, SysUtils, Classes, Dialogs, StrUtils;
 
 type swl = record
   str:string;

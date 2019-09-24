@@ -5,9 +5,9 @@ unit main;
 interface
 
 uses
-  LCLIntf, LCLType, LMessages, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  LCLIntf, LCLType, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, Menus, ExtCtrls, Grids, ComCtrls, StdCtrls, Buttons, StrUtils,
-  IdBaseComponent, IdComponent, IdTCPConnection, IdTCPClient, IdTelnet, fileutil;
+  IdComponent, IdTCPConnection, IdTCPClient, IdTelnet, fileutil;
 
 type
   TfrmMain = class(TForm)

@@ -5,8 +5,8 @@ unit exporter;
 interface
 
 uses
-  LCLIntf, LCLType, LMessages, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, ComCtrls, ToolWin, StdCtrls, ExtDlgs, Printers;
+  LCLIntf, LCLType, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, ComCtrls, StdCtrls, Printers;
 
 type
   TfrmEditor = class(TForm)

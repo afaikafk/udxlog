@@ -5,9 +5,9 @@ unit dxterminal;
 interface
 
 uses
-  LCLIntf, LCLType, LMessages, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, Buttons, StdCtrls, IdBaseComponent, IdComponent, IdTCPConnection,
-  IdTCPClient, IdTelnet, StrUtils, ComCtrls;
+  LCLIntf, LCLType, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, Buttons, StdCtrls, IdComponent, IdTCPConnection,
+  IdTelnet, ComCtrls;
 
 type
   TfrmDXTerminal = class(TForm)
