@@ -326,6 +326,7 @@ begin
     tmp.Add(s);
   end;
   tmp.SaveToFile(FileName);
+  tmp.Free
 end;
 
 procedure TfrmMain.SaveTimerTimer(Sender: TObject);
@@ -357,6 +358,7 @@ begin
       x:=0;
       sgData.RowCount:=sgData.RowCount+1;
     end;
+    tmp.Free;
     rgDisplay.ItemIndex:=0;
     ChangeDisplay(0);
     RefreshQuickInput;    
@@ -540,6 +542,7 @@ end;
 procedure TfrmMain.FormClose(Sender: TObject; var Action: TCloseAction);
 begin
   if idTelnet.Connected then pmdxcDisconnect.Click;
+  frmDXCC.CloseDXCCFile();
 end;
 
 procedure TfrmMain.FormCloseQuery(Sender: TObject; var CanClose: Boolean);

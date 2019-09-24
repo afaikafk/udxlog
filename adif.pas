@@ -88,6 +88,7 @@ begin
     end;
   end;
   ts.SaveToFile(FName);
+  ts.Free;
 end;
 
 procedure SaveToADIF;
@@ -261,6 +262,7 @@ begin
     Modified:=True;
   //if header not found I think it is not an adif file
   end else ShowMessage('Not a valid ADIF file.');
+  ts.Free;
 end;
 
 procedure ImportADIF;

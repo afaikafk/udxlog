@@ -38,6 +38,7 @@ type
     function RemoveSpaces(s:string):string;
     function CheckRecord(DataRec,Callsign:string):CheckResult;
     procedure LoadDXCCFile(FName:string);
+    procedure CloseDXCCFile();
     procedure FindDXCCInfo(Callsign:string);
     procedure ExtractAndFillData(cr:CheckResult);
     procedure FormActivate(Sender: TObject);
@@ -254,11 +255,20 @@ end;
 procedure TfrmDXCC.LoadDXCCFile(FName:string);
 begin
   DXCCAvailable:=False;
+  tsDXCC:=nil;
   if FileExists(FName) then begin
     tsDXCC:=TStringList.Create;
     tsDXCC.Clear;
     tsDXCC.LoadFromFile(FName);
     DXCCAvailable:=True;
+  end;
+end;
+
+procedure TfrmDXCC.CloseDXCCFile();
+begin
+  if not(tsDXCC=nil) then begin
+    DXCCAvailable:=False;
+    tsDXCC.Free;
   end;
 end;
 

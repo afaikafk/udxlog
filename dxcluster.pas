@@ -84,6 +84,7 @@ begin
     tmp.Add(s);
   end;
   tmp.SaveToFile(FileName);
+  tmp.Free;
 end;
 
 procedure TfrmDXClusterSetup.LoadData(FileName:TFileName;Columns:integer;lvName:TListView);
@@ -105,6 +106,8 @@ begin
         tli.SubItems.Add(frmMain.GetMyData(line,x));
       end;
     end;
+
+    tmp.Free;
   end;
 end;
 
