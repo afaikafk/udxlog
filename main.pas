@@ -519,16 +519,19 @@ end;
 function TfrmMain.SaveWarn:integer;
 var r:integer;
 begin
-  r:=MessageBox(frmMain.Handle,'Base is modified. Save Changes?', 'Save', MB_YESNOCANCEL or MB_APPLMODAL);
-  Result:=r;
-  if r=IDYES then begin
+  r:=MessageDlg('Save', 'Base is modified. Save Changes?', mtConfirmation, [mbYes, mbNo, mbIgnore],0);
+  if r = mrYes then begin
+    Result:=IDYES;
     sbSave.Click;
     lvList.Clear;
     Exit;
-  end else if r=IDCANCEL then Exit
-  else begin
+  end else if r = mrNo then begin
+    Result:=IDNO;
     lvList.Clear;
     Modified:=False;
+  end else begin
+    Result:=IDCANCEL;
+    Exit
   end;
 end;
 
