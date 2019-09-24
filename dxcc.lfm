@@ -1,0 +1,238 @@
+object frmDXCC: TfrmDXCC
+  Left = 0
+  Top = 0
+  BorderStyle = bsToolWindow
+  Caption = 'DXCC'
+  ClientHeight = 265
+  ClientWidth = 297
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  OnActivate = FormActivate
+  PixelsPerInch = 96
+  object lblCountryName: TLabel
+    Left = 8
+    Top = 11
+    Width = 75
+    Height = 13
+    Caption = 'Country name: '
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+  end
+  object lblCQZone: TLabel
+    Left = 8
+    Top = 65
+    Width = 49
+    Height = 13
+    Caption = 'CQ Zone: '
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+  end
+  object lblITUZone: TLabel
+    Left = 161
+    Top = 65
+    Width = 51
+    Height = 13
+    Caption = 'ITU Zone: '
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+  end
+  object lblContinent: TLabel
+    Left = 8
+    Top = 92
+    Width = 54
+    Height = 13
+    Caption = 'Continent: '
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+  end
+  object lblLatitude: TLabel
+    Left = 8
+    Top = 38
+    Width = 46
+    Height = 13
+    Caption = 'Latitude: '
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+  end
+  object lblLongitude: TLabel
+    Left = 161
+    Top = 38
+    Width = 54
+    Height = 13
+    Caption = 'Longitude: '
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+  end
+  object lblGMTOffset: TLabel
+    Left = 8
+    Top = 119
+    Width = 135
+    Height = 13
+    Caption = 'Local time offset from GMT: '
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+  end
+  object lblPrefix: TLabel
+    Left = 161
+    Top = 92
+    Width = 74
+    Height = 13
+    Caption = 'Primary Prefix: '
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+  end
+  object eCountryName: TEdit
+    Left = 89
+    Top = 8
+    Width = 200
+    Height = 21
+    AutoSize = False
+    BorderStyle = bsNone
+    Color = clInactiveCaptionText
+    ReadOnly = True
+    TabOrder = 0
+  end
+  object eCQZone: TEdit
+    Left = 89
+    Top = 62
+    Width = 48
+    Height = 21
+    AutoSize = False
+    BorderStyle = bsNone
+    Color = clInactiveCaptionText
+    ReadOnly = True
+    TabOrder = 1
+  end
+  object eITUZone: TEdit
+    Left = 241
+    Top = 62
+    Width = 48
+    Height = 21
+    AutoSize = False
+    BorderStyle = bsNone
+    Color = clInactiveCaptionText
+    ReadOnly = True
+    TabOrder = 2
+  end
+  object eContinent: TEdit
+    Left = 89
+    Top = 89
+    Width = 48
+    Height = 21
+    AutoSize = False
+    BorderStyle = bsNone
+    Color = clInactiveCaptionText
+    ReadOnly = True
+    TabOrder = 3
+  end
+  object eLatitude: TEdit
+    Left = 89
+    Top = 35
+    Width = 48
+    Height = 21
+    AutoSize = False
+    BorderStyle = bsNone
+    Color = clInactiveCaptionText
+    ReadOnly = True
+    TabOrder = 4
+  end
+  object eLongitude: TEdit
+    Left = 241
+    Top = 35
+    Width = 48
+    Height = 21
+    AutoSize = False
+    BorderStyle = bsNone
+    Color = clInactiveCaptionText
+    ReadOnly = True
+    TabOrder = 5
+  end
+  object eGMTOffset: TEdit
+    Left = 241
+    Top = 116
+    Width = 48
+    Height = 21
+    AutoSize = False
+    BorderStyle = bsNone
+    Color = clInactiveCaptionText
+    ReadOnly = True
+    TabOrder = 6
+  end
+  object ePrefix: TEdit
+    Left = 241
+    Top = 89
+    Width = 48
+    Height = 21
+    AutoSize = False
+    BorderStyle = bsNone
+    Color = clInactiveCaptionText
+    ReadOnly = True
+    TabOrder = 7
+  end
+  object gbPrefixes: TGroupBox
+    Left = 8
+    Top = 143
+    Width = 281
+    Height = 114
+    Caption = 'All prefixes for this country:'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 8
+    object mmPrefixes: TMemo
+      Left = 6
+      Top = 6
+      Width = 265
+      Height = 85
+      BorderStyle = bsNone
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = []
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+    end
+  end
+end

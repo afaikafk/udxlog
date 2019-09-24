@@ -1,0 +1,77 @@
+object frmDXTerminal: TfrmDXTerminal
+  Left = 0
+  Top = 0
+  Caption = 'DX Cluster Terminal'
+  ClientHeight = 248
+  ClientWidth = 426
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  OnResize = FormResize
+  OnShow = FormShow
+  PixelsPerInch = 96
+  object mmTerminal: TMemo
+    Left = 8
+    Top = 8
+    Width = 410
+    Height = 177
+    BorderStyle = bsNone
+    Font.Charset = OEM_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -12
+    Font.Name = 'Terminal'
+    Font.Style = []
+    ParentFont = False
+    ReadOnly = True
+    ScrollBars = ssBoth
+    TabOrder = 0
+  end
+  object gbTerminal: TGroupBox
+    Left = 8
+    Top = 191
+    Width = 410
+    Height = 50
+    Caption = 'Send Command'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 1
+    object sbSendCommand: TSpeedButton
+      Left = 357
+      Top = 6
+      Width = 42
+      Height = 21
+      Caption = 'Send'
+      Flat = True
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = []
+      ParentFont = False
+      OnClick = sbSendCommandClick
+    end
+    object eCommand: TEdit
+      Left = 6
+      Top = 6
+      Width = 345
+      Height = 21
+      AutoSize = False
+      BorderStyle = bsNone
+      Font.Charset = OEM_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -12
+      Font.Name = 'Terminal'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+      OnKeyPress = eCommandKeyPress
+    end
+  end
+end

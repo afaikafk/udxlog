@@ -1,0 +1,62 @@
+Meant to be small.
+Coding by kwar [ http://kwar.vndv.com ]
+Idea by YU7ORE [ http://www.yu7ore.cq.bz ]
+Any suggestions you have, send to one of us.
+
+Changelog:
+
+v1.0 rc2 [ 14.08.2008 ]
+Special thanks to 4O4A, Dragan for his great suggestions, assistance and support for this version!
+
+-Fixed a bug which caused a big slow-down when more items were selected at once
+-Fixed QSL Received display message
+-Minor changes in the existing code
++Changed get current date now also uses GMT not local date, this was a mistake
++Changed: all additional options are now listed under the Tools menu
++Changed: Mode and MHz parameters now have predefined values
++Added AutoSave option
++Added statistics window
++Added option to save windows position and size, and terminal appearance
++Added default 599/599 RST
++Added some hotkeys
++Added DX Cluster
++Added DXCC window
++Added Quick Input window
++Added Select All option
++Added support for ADIF file format
+
+v1.0 rc1 [ 12.07.2008 ]
+-Fixed serious bug which caused items to be written to wrong place when you modified them
+-Fixed file list refresh after adding a new file
+-Fixed get current time text formatting
+-Fixed save bug
+-Fixed item counter length
+-Fixed: get current time now uses UTC(GMT), not local time
+-Some GUI correction
++Added two icons to the Add dialog
++Added ability to print or save selected items
++Minor code improvements and changes in aboutbox
++Added `New` button
+
+v1.0 beta 2 [ 09.07.2008 ]
+-Fixed search bug
++Added 2 missing parameters
++Multiselection enabled which improves item processing
+
+v1.0 beta [ 06.07.2008 ]
+First test release, to see what`s missing.
+
+License:
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.

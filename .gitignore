@@ -1,0 +1,8 @@
+backup/
+lib/
+
+# Lazarus session file
+*.lps
+
+# Generated resource files
+*.res

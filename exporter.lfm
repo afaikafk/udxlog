@@ -1,0 +1,86 @@
+object frmEditor: TfrmEditor
+  Left = 0
+  Top = 0
+  Caption = 'Export selected items'
+  ClientHeight = 321
+  ClientWidth = 458
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  OnActivate = FormActivate
+  OnShow = FormShow
+  PixelsPerInch = 96
+  object mmEdit: TMemo
+    Left = 0
+    Top = 19
+    Width = 458
+    Height = 302
+    Align = alClient
+    BorderStyle = bsNone
+    Font.Charset = ANSI_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -12
+    Font.Name = 'Fixedsys'
+    Font.Style = []
+    ParentFont = False
+    ScrollBars = ssBoth
+    TabOrder = 0
+  end
+  object tbExport: TToolBar
+    Left = 0
+    Top = 0
+    Width = 458
+    Height = 19
+    AutoSize = True
+    ButtonHeight = 19
+    ButtonWidth = 45
+    Caption = 'tbExport'
+    List = True
+    ShowCaptions = True
+    TabOrder = 1
+    Transparent = False
+    object tbSave: TToolButton
+      Left = 0
+      Top = 0
+      Caption = 'Save'
+      ImageIndex = 0
+      OnClick = tbSaveClick
+    end
+    object tbSplit1: TToolButton
+      Left = 45
+      Top = 0
+      Width = 8
+      ImageIndex = 2
+      Style = tbsSeparator
+    end
+    object tbPrint: TToolButton
+      Left = 53
+      Top = 0
+      Caption = 'Print'
+      ImageIndex = 1
+      OnClick = tbPrintClick
+    end
+    object tbSplit2: TToolButton
+      Left = 98
+      Top = 0
+      Width = 8
+      ImageIndex = 2
+      Style = tbsSeparator
+    end
+    object ToolButton1: TToolButton
+      Left = 106
+      Top = 0
+      Caption = 'Reload'
+      ImageIndex = 2
+      OnClick = ToolButton1Click
+    end
+  end
+  object stfDialog: TSaveTextFileDialog
+    Filter = 'Text file (*.txt)|*.txt|All Files (*.*)|*.*'
+    Options = [ofOverwritePrompt, ofHideReadOnly, ofEnableSizing]
+    Left = 424
+  end
+end

@@ -1,0 +1,151 @@
+unit dxcluster;
+
+{$MODE Delphi}
+
+interface
+
+uses
+  LCLIntf, LCLType, LMessages, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, ComCtrls, StdCtrls, Buttons;
+
+type
+  TfrmDXClusterSetup = class(TForm)
+    gbRemoteHost: TGroupBox;
+    lblHostAddress: TLabel;
+    lblPort: TLabel;
+    eHost: TEdit;
+    ePort: TEdit;
+    gbHostList: TGroupBox;
+    lvHosts: TListView;
+    eName: TEdit;
+    lblHostName: TLabel;
+    sbAddHost: TSpeedButton;
+    sbClearHost: TSpeedButton;
+    sbUseSelectedHost: TSpeedButton;
+    sbCancel: TSpeedButton;
+    sbDeleteHost: TSpeedButton;
+    procedure LoadData(FileName:TFileName;Columns:integer;lvName:TListView);
+    procedure SaveData(FileName:TFileName;lvName:TListView);
+    procedure sbCancelClick(Sender: TObject);
+    procedure sbClearHostClick(Sender: TObject);
+    procedure sbAddHostClick(Sender: TObject);
+    procedure sbUseSelectedHostClick(Sender: TObject);
+    procedure sbDeleteHostClick(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure FormActivate(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  frmDXClusterSetup: TfrmDXClusterSetup;
+
+implementation
+
+uses main, dxterminal;
+
+{$R *.lfm}
+
+
+procedure TfrmDXClusterSetup.FormActivate(Sender: TObject);
+begin
+  LastFocusedForm:=frmDXClusterSetup;
+end;
+
+procedure TfrmDXClusterSetup.FormClose(Sender: TObject;
+  var Action: TCloseAction);
+begin
+  SaveData('hosts.dat',lvHosts);
+end;
+
+procedure TfrmDXClusterSetup.FormShow(Sender: TObject);
+begin
+  lvHosts.Clear;
+  LoadData('hosts.dat',2,lvHosts);
+end;
+
+procedure TfrmDXClusterSetup.SaveData(FileName:TFileName;lvName:TListView);
+var x,y:integer;
+    tmp:TStringList;
+    s:string;
+begin
+  tmp:=TStringList.Create;
+  tmp.Clear;
+  for y:=0 to lvName.Items.Count-1 do begin
+    s:=lvName.Items.Item[y].Caption;
+    for x:=0 to lvName.Items.Item[y].SubItems.Count-1 do begin
+      s:=s+';';
+      s:=s+lvName.Items.Item[y].SubItems.Strings[x];
+    end;
+    s:=s+';';
+    tmp.Add(s);
+  end;
+  tmp.SaveToFile(FileName);
+end;
+
+procedure TfrmDXClusterSetup.LoadData(FileName:TFileName;Columns:integer;lvName:TListView);
+var line:string;
+    x,y:integer;
+    tmp:TStringList;
+    tli:TListItem;
+begin
+  if FileExists(FileName) then begin
+    tmp:=TStringList.Create;
+    tmp.Clear;
+    tmp.LoadFromFile(FileName);
+
+    for y:=0 to tmp.Count-1 do begin
+      line:=tmp.Strings[y];
+      tli:=lvName.Items.Add;
+      tli.Caption:=frmMain.GetMyData(line,0);
+      for x:=1 to Columns do begin
+        tli.SubItems.Add(frmMain.GetMyData(line,x));
+      end;
+    end;
+  end;
+end;
+
+procedure TfrmDXClusterSetup.sbAddHostClick(Sender: TObject);
+var li:TListItem;
+begin
+  li:=lvHosts.Items.Add;
+  li.Caption:=eName.Text;
+  li.SubItems.Add(eHost.Text);
+  li.SubItems.Add(ePort.Text);
+  sbClearHost.Click;
+end;
+
+procedure TfrmDXClusterSetup.sbCancelClick(Sender: TObject);
+begin
+  Close;
+end;
+
+procedure TfrmDXClusterSetup.sbClearHostClick(Sender: TObject);
+begin
+  eHost.Clear;
+  ePort.Clear;
+  eName.Clear;
+end;
+
+procedure TfrmDXClusterSetup.sbDeleteHostClick(Sender: TObject);
+begin
+  if lvHosts.SelCount>0 then lvHosts.Items.Delete(lvHosts.Selected.Index);
+end;
+
+procedure TfrmDXClusterSetup.sbUseSelectedHostClick(Sender: TObject);
+begin
+  if lvHosts.SelCount>0 then begin
+    with frmDXTerminal do begin
+      frmMain.idTelnet.Host:=lvHosts.Selected.SubItems.Strings[0];
+      frmMain.idTelnet.Port:=StrToIntDef(lvHosts.Selected.SubItems.Strings[1],0);
+      DXCStatus:='DX Display - Selected host: [ '+lvHosts.Selected.Caption+' ]';
+      frmMain.gbDXDisplay.Caption:=DXCStatus+' - Disconnected.';
+    end;
+    Close;
+  end;
+end;
+
+end.

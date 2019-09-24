@@ -1,0 +1,102 @@
+object frmStatistics: TfrmStatistics
+  Left = 0
+  Top = 0
+  Caption = 'Statistics'
+  ClientHeight = 297
+  ClientWidth = 393
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  OnActivate = FormActivate
+  OnResize = FormResize
+  PixelsPerInch = 96
+  object lvStats: TListView
+    Left = 8
+    Top = 56
+    Width = 377
+    Height = 233
+    BorderStyle = bsNone
+    Columns = <
+      item
+        Caption = 'Continents'
+        Width = 150
+      end
+      item
+        Caption = 'Counted'
+        Width = 150
+      end>
+    GridLines = True
+    ReadOnly = True
+    TabOrder = 0
+    ViewStyle = vsReport
+    OnColumnClick = lvStatsColumnClick
+  end
+  object gbStatsControl: TGroupBox
+    Left = 8
+    Top = 1
+    Width = 377
+    Height = 49
+    Caption = 'Generate statistics by'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 1
+    object sbGenerateStats: TSpeedButton
+      Left = 133
+      Top = 6
+      Width = 58
+      Height = 21
+      Caption = 'Generate'
+      Flat = True
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = []
+      ParentFont = False
+      OnClick = sbGenerateStatsClick
+    end
+    object cbCategory: TComboBox
+      Left = 6
+      Top = 6
+      Width = 121
+      Height = 21
+      Style = csDropDownList
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = []
+      ItemHeight = 13
+      ItemIndex = 0
+      ParentFont = False
+      TabOrder = 0
+      Text = 'Continets'
+      OnChange = cbCategoryChange
+      Items.Strings = (
+        'Continets'
+        'Countries'
+        'Modes'
+        'Frequencies'
+        'Prefixes'
+        'Prefixes-Detailed'
+        'CQ Zones'
+        'ITU Zones')
+    end
+    object pbStatus: TProgressBar
+      Left = 197
+      Top = 8
+      Width = 170
+      Height = 16
+      Smooth = True
+      Step = 1
+      TabOrder = 1
+    end
+  end
+end

@@ -1,0 +1,217 @@
+object frmOptions: TfrmOptions
+  Left = 0
+  Top = 0
+  BorderStyle = bsToolWindow
+  Caption = 'Options'
+  ClientHeight = 277
+  ClientWidth = 265
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  OnActivate = FormActivate
+  OnShow = FormShow
+  PixelsPerInch = 96
+  object sbOptionsSave: TSpeedButton
+    Left = 151
+    Top = 247
+    Width = 50
+    Height = 22
+    Caption = 'Save'
+    Flat = True
+    OnClick = sbOptionsSaveClick
+  end
+  object sbOptionsCancel: TSpeedButton
+    Left = 207
+    Top = 247
+    Width = 50
+    Height = 22
+    Caption = 'Cancel'
+    Flat = True
+    OnClick = sbOptionsCancelClick
+  end
+  object gbAutoSaveOptions: TGroupBox
+    Left = 8
+    Top = 8
+    Width = 249
+    Height = 73
+    Caption = 'AutoSave Options'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 0
+    object lblAutoSaveT1: TLabel
+      Left = 6
+      Top = 32
+      Width = 55
+      Height = 13
+      Caption = 'Save every'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = []
+      ParentFont = False
+    end
+    object lblAutoSaveT2: TLabel
+      Left = 125
+      Top = 32
+      Width = 43
+      Height = 13
+      Caption = 'seconds.'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = []
+      ParentFont = False
+    end
+    object cbEnableAutoSave: TCheckBox
+      Left = 6
+      Top = 6
+      Width = 105
+      Height = 17
+      Caption = 'Enable AutoSave'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+    end
+    object cbTimerInterval: TComboBox
+      Left = 67
+      Top = 29
+      Width = 52
+      Height = 21
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = []
+      ItemHeight = 13
+      ItemIndex = 3
+      ParentFont = False
+      TabOrder = 1
+      Text = '60'
+      Items.Strings = (
+        '5'
+        '10'
+        '30'
+        '60')
+    end
+  end
+  object gbDXClusterOptions: TGroupBox
+    Left = 8
+    Top = 87
+    Width = 249
+    Height = 154
+    Caption = 'DX Cluster'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 1
+    object cbEnableDXCluster: TCheckBox
+      Left = 6
+      Top = 6
+      Width = 105
+      Height = 17
+      Caption = 'Enable DX Cluster'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+    end
+    object gbTerminalAppearance: TGroupBox
+      Left = 6
+      Top = 29
+      Width = 233
+      Height = 102
+      Caption = 'Terminal appearance'
+      TabOrder = 1
+      object lblTerminalBackColor: TLabel
+        Left = 6
+        Top = 9
+        Width = 89
+        Height = 13
+        Caption = 'Background color: '
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = []
+        ParentFont = False
+      end
+      object lblTerminalTextColor: TLabel
+        Left = 6
+        Top = 37
+        Width = 55
+        Height = 13
+        Caption = 'Text color: '
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = []
+        ParentFont = False
+      end
+      object cbTerminalBackColor: TColorBox
+        Left = 101
+        Top = 6
+        Width = 122
+        Height = 22
+        DefaultColorColor = clWindow
+        NoneColorColor = clWindow
+        Selected = clWindow
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = []
+        ItemHeight = 16
+        ParentFont = False
+        TabOrder = 0
+      end
+      object cbTerminalTextColor: TColorBox
+        Left = 101
+        Top = 34
+        Width = 122
+        Height = 22
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = []
+        ItemHeight = 16
+        ParentFont = False
+        TabOrder = 1
+      end
+      object cbTerminalTextBold: TCheckBox
+        Left = 6
+        Top = 62
+        Width = 73
+        Height = 17
+        Caption = 'Bold text'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 2
+      end
+    end
+  end
+end
