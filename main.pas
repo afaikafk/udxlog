@@ -7,7 +7,7 @@ interface
 uses
   LCLIntf, LCLType, LMessages, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, Menus, ExtCtrls, Grids, ComCtrls, StdCtrls, Buttons, StrUtils,
-  IdBaseComponent, IdComponent, IdTCPConnection, IdTCPClient, IdTelnet;
+  IdBaseComponent, IdComponent, IdTCPConnection, IdTCPClient, IdTelnet, fileutil;
 
 type
   TfrmMain = class(TForm)
@@ -922,12 +922,13 @@ begin
   if CFName='' then begin
     frmSaveAs.ShowModal;
   end;
+  // TODO: recheck this mess, looks very suspicious
   if not(CFName='') then begin
     if lvList.Items.Count>0 then begin
       if FileExists(CFName) then begin
         if not(DirectoryExists('bak')) then MkDir('bak');
-        BackupName:=FormatDateTime('yyyy.mm.dd',Date)+'-'+FormatDateTime('hh.mm.ss',Time)+'.dxb';
-        CopyFile(PChar(CFName),PChar('bak\'+ExtractFileName(CFName)[1]+'.'+BackupName),False);
+        BackupName:='bak\'+ExtractFileName(CFName)[1]+FormatDateTime('yyyy.mm.dd',Date)+'-'+FormatDateTime('hh.mm.ss',Time)+'.dxb';
+        CopyFile(CFName,BackupName,[cffOverwriteFile]);
       end;
       SaveData(CFName);
       Modified:=False;
