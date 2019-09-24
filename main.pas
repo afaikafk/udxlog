@@ -143,9 +143,6 @@ type
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
     procedure cbOpenChange(Sender: TObject);
     procedure sbQRZClick(Sender: TObject);
-    procedure FormCanResize(Sender: TObject; var NewWidth, NewHeight: Integer;
-      var Resize: Boolean);
-    procedure FormResize(Sender: TObject);
     procedure mmAboutClick(Sender: TObject);
     procedure sbToolsClick(Sender: TObject);
     procedure sbNewClick(Sender: TObject);
@@ -540,13 +537,6 @@ begin
   LastFocusedForm:=frmMain;
 end;
 
-procedure TfrmMain.FormCanResize(Sender: TObject; var NewWidth,
-  NewHeight: Integer; var Resize: Boolean);
-begin
-  if NewWidth<912 then NewWidth:=912;
-  if NewHeight<624 then NewHeight:=624;
-end;
-
 procedure TfrmMain.FormClose(Sender: TObject; var Action: TCloseAction);
 begin
   if idTelnet.Connected then pmdxcDisconnect.Click;
@@ -566,18 +556,6 @@ begin
   frmMain.Caption:=ProdName+ProdVer;
   LoadFNames;
   frmDXCC.LoadDXCCFile('wl_cty.dat');
-end;
-
-procedure TfrmMain.FormResize(Sender: TObject);
-begin
-  if pmtDXCluster.Checked then begin
-    lvList.Height:=frmMain.Height-286;
-    gbSendDXSpot.Top:=(lvList.Top+lvList.Height)+6;
-    gbDXDisplay.Top:=gbSendDXSpot.Top;
-    gbDXDisplay.Width:=frmMain.Width-422;
-    lvDXDisplay.Width:=gbDXDisplay.Width-17;
-  end else lvList.Height:=frmMain.Height-150;
-  lvList.Width:=frmMain.Width-190;
 end;
 
 procedure TfrmMain.FormShow(Sender: TObject);
