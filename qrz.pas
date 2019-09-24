@@ -6,7 +6,7 @@ interface
 
 uses
   LCLIntf, LCLType, LMessages, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, ExtCtrls, StdCtrls, Buttons, extactns;
+  Dialogs, ExtCtrls, StdCtrls, Buttons;
 
 type
   TfrmQRZ = class(TForm)
