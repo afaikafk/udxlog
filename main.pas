@@ -426,7 +426,7 @@ end;
 procedure TfrmMain.lvListSelectItem(Sender: TObject; Item: TListItem;
   Selected: Boolean);
 begin
-  if lvList.SelCount=1 then ShowDetails(StrToInt(lvList.Selected.Caption)-1);
+  if Selected then ShowDetails(StrToInt(Item.Caption) - 1);
 end;
 
 function TfrmMain.GetMyData(line:string;iData:integer):string;
