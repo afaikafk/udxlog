@@ -94,7 +94,9 @@
       <Unit4>
         <Filename Value="qrz.pas"/>
         <IsPartOfProject Value="True"/>
+        <ComponentName Value="frmQRZ"/>
         <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
       </Unit4>
       <Unit5>
         <Filename Value="about.pas"/>

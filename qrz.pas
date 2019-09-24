@@ -6,10 +6,14 @@ interface
 
 uses
   LCLIntf, LCLType, LMessages, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, ExtCtrls, StdCtrls, Buttons;
+  Dialogs, ExtCtrls, StdCtrls, Buttons, IdHTTP;
 
 type
+
+  { TfrmQRZ }
+
   TfrmQRZ = class(TForm)
+    IdHTTPClient: TIdHTTP;
     lblName: TLabel;
     eName: TEdit;
     eAddress: TEdit;
@@ -52,19 +56,15 @@ uses main;
 {$R *.lfm}
 
 function TfrmQRZ.DownloadFile(const sURL,sLocalFileName:string): Boolean;
+var
+  stream:TStream;
 begin
-  Result:=True;
-  with TDownLoadURL.Create(nil) do
+  Result:=False;
+  stream:=TFileStream.Create(sLocalFileName, fmCreate);
   try
-    URL:=sURL;
-    Filename:=sLocalFileName;
-    try
-      ExecuteTarget(nil);
-    except
-      Result:=False
-    end;
+    IdHttpClient.Get(sURL, stream);
   finally
-    Free;
+    stream.Free;
   end;
 end;
 
