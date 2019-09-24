@@ -17,7 +17,7 @@ type
     tbSplit1: TToolButton;
     tbSplit2: TToolButton;
     ToolButton1: TToolButton;
-    stfDialog: TSaveTextFileDialog;
+    stfDialog: TSaveDialog;
     procedure GenText;
     function StrFill(len:integer;src:string):string;
     function GetLongestItem(col:integer):integer;
