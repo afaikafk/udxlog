@@ -65,6 +65,7 @@ var x,x2:integer;
     LastArrived:Boolean;
 begin
   Result:='';
+  t:='';
   for x:=Length(s) downto 1 do begin
     if (s[x]=';') or (s[x]=':') then begin
       Result:=s[x]+ReverseString(t)+Result;
