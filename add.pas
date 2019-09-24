@@ -6,7 +6,7 @@ interface
 
 uses
   LCLIntf, LCLType, LMessages, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, Buttons, StdCtrls, ExtCtrls;
+  Dialogs, Buttons, StdCtrls, ExtCtrls, LazSysUtils;
 
 type
   TfrmAdd = class(TForm)
@@ -313,14 +313,14 @@ end;
 function TfrmAdd.GetCurrentDate:string;
 var st:TSystemTime;
 begin
-  Windows.GetSystemTime(st);
+  DateTimeToSystemTime(NowUTC, st);
   Result:=IDGen(4,st.wYear)+'.'+IDGen(2,st.wMonth)+'.'+IDGen(2,st.wDay);
 end;
 
 function TfrmAdd.GetCurrentTime:string;
 var st:TSystemTime;
 begin
-  Windows.GetSystemTime(st);
+  DateTimeToSystemTime(NowUTC, st);
   Result:=IDGen(2,st.wHour)+':'+IDGen(2,st.wMinute);
 end;
 
