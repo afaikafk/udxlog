@@ -18,6 +18,8 @@ uses
   options in 'options.pas' {frmOptions},
   stats in 'stats.pas' {frmStatistics};
 
+{$R *.res}
+
 begin
   Application.Initialize;
   Application.MainFormOnTaskbar := True;

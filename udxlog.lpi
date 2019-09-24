@@ -14,8 +14,13 @@
       <SessionStorage Value="InProjectDir"/>
       <MainUnit Value="0"/>
       <Title Value="udxlog"/>
+      <Scaled Value="True"/>
       <UseAppBundle Value="False"/>
       <ResourceType Value="res"/>
+      <UseXPManifest Value="True"/>
+      <XPManifest>
+        <DpiAware Value="True/PM"/>
+      </XPManifest>
     </General>
     <BuildModes Count="2">
       <Item1 Name="Debug" Default="True"/>
@@ -85,12 +90,16 @@
       <Unit2>
         <Filename Value="add.pas"/>
         <IsPartOfProject Value="True"/>
+        <ComponentName Value="frmAdd"/>
         <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
       </Unit2>
       <Unit3>
         <Filename Value="saveas.pas"/>
         <IsPartOfProject Value="True"/>
+        <ComponentName Value="frmSaveAs"/>
         <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
       </Unit3>
       <Unit4>
         <Filename Value="qrz.pas"/>
@@ -102,7 +111,9 @@
       <Unit5>
         <Filename Value="about.pas"/>
         <IsPartOfProject Value="True"/>
+        <ComponentName Value="frmAbout"/>
         <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
       </Unit5>
       <Unit6>
         <Filename Value="exporter.pas"/>
@@ -118,17 +129,23 @@
       <Unit8>
         <Filename Value="dxcc.pas"/>
         <IsPartOfProject Value="True"/>
+        <ComponentName Value="frmDXCC"/>
         <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
       </Unit8>
       <Unit9>
         <Filename Value="dxcluster.pas"/>
         <IsPartOfProject Value="True"/>
+        <ComponentName Value="frmDXClusterSetup"/>
         <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
       </Unit9>
       <Unit10>
         <Filename Value="dxterminal.pas"/>
         <IsPartOfProject Value="True"/>
+        <ComponentName Value="frmDXTerminal"/>
         <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
       </Unit10>
       <Unit11>
         <Filename Value="functions.pas"/>
@@ -137,12 +154,16 @@
       <Unit12>
         <Filename Value="options.pas"/>
         <IsPartOfProject Value="True"/>
+        <ComponentName Value="frmOptions"/>
         <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
       </Unit12>
       <Unit13>
         <Filename Value="stats.pas"/>
         <IsPartOfProject Value="True"/>
+        <ComponentName Value="frmStatistics"/>
         <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
       </Unit13>
     </Units>
   </ProjectOptions>

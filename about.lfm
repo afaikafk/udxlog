@@ -1,58 +1,66 @@
 object frmAbout: TfrmAbout
-  Left = 0
-  Top = 0
+  Left = 45
+  Height = 361
+  Top = 135
+  Width = 411
   BorderStyle = bsToolWindow
   Caption = 'About'
-  ClientHeight = 289
-  ClientWidth = 329
+  ClientHeight = 361
+  ClientWidth = 411
   Color = clBtnFace
-  Font.Charset = DEFAULT_CHARSET
+  DesignTimePPI = 120
   Font.Color = clWindowText
-  Font.Height = -11
+  Font.Height = -14
   Font.Name = 'Tahoma'
-  Font.Style = []
   OnActivate = FormActivate
   OnShow = FormShow
-  PixelsPerInch = 96
+  LCLVersion = '2.0.4.0'
   object gbAbout: TGroupBox
-    Left = 8
-    Top = 8
-    Width = 313
-    Height = 273
-    Font.Charset = DEFAULT_CHARSET
+    Left = 10
+    Height = 341
+    Top = 10
+    Width = 391
+    ClientHeight = 319
+    ClientWidth = 387
     Font.Color = clWindowText
-    Font.Height = -11
+    Font.Height = -14
     Font.Name = 'Tahoma'
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 0
     object lblAbout: TLabel
-      Left = 76
-      Top = 10
-      Width = 227
-      Height = 57
+      Left = 95
+      Height = 71
+      Top = 12
+      Width = 284
       AutoSize = False
-      Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -11
+      Font.Height = -14
       Font.Name = 'Tahoma'
-      Font.Style = []
+      ParentColor = False
       ParentFont = False
     end
     object lblChangeLog: TLabel
-      Left = 6
-      Top = 81
-      Width = 62
-      Height = 13
+      Left = 8
+      Height = 17
+      Top = 101
+      Width = 79
       Caption = 'Changelog:'
       Enabled = False
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
     end
     object imgLogo: TImage
-      Left = 6
-      Top = 10
-      Width = 64
+      Left = 8
       Height = 64
+      Top = 12
+      Width = 64
       AutoSize = True
+      OnClick = imgLogoClick
       Picture.Data = {
         07544269746D617036300000424D363000000000000036000000280000004000
         0000400000000100180000000000003000000000000000000000000000000000
@@ -440,21 +448,19 @@ object frmAbout: TfrmAbout
         C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8
         C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8
         C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8
-        C8C8}
+        C8C8
+      }
       Transparent = True
-      OnClick = imgLogoClick
     end
     object mmChangeLog: TMemo
-      Left = 6
-      Top = 100
-      Width = 297
-      Height = 151
+      Left = 8
+      Height = 189
+      Top = 125
+      Width = 371
       BorderStyle = bsNone
-      Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -11
+      Font.Height = -14
       Font.Name = 'Tahoma'
-      Font.Style = []
       ParentFont = False
       ReadOnly = True
       ScrollBars = ssBoth

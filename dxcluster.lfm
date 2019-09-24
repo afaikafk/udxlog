@@ -1,233 +1,216 @@
 object frmDXClusterSetup: TfrmDXClusterSetup
-  Left = 0
-  Top = 0
+  Left = 17
+  Height = 464
+  Top = 211
+  Width = 329
   BorderStyle = bsToolWindow
   Caption = 'Telnet setup'
-  ClientHeight = 371
-  ClientWidth = 263
+  ClientHeight = 464
+  ClientWidth = 329
   Color = clBtnFace
-  Font.Charset = DEFAULT_CHARSET
+  DesignTimePPI = 120
   Font.Color = clWindowText
-  Font.Height = -11
+  Font.Height = -14
   Font.Name = 'Tahoma'
-  Font.Style = []
   OnActivate = FormActivate
   OnClose = FormClose
   OnShow = FormShow
-  PixelsPerInch = 96
+  LCLVersion = '2.0.4.0'
   object gbRemoteHost: TGroupBox
-    Left = 8
-    Top = 8
-    Width = 247
-    Height = 105
+    Left = 10
+    Height = 131
+    Top = 10
+    Width = 309
     Caption = 'Remote host'
-    Font.Charset = DEFAULT_CHARSET
+    ClientHeight = 109
+    ClientWidth = 305
     Font.Color = clWindowText
-    Font.Height = -11
+    Font.Height = -14
     Font.Name = 'Tahoma'
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 0
     object lblHostAddress: TLabel
-      Left = 6
-      Top = 36
-      Width = 29
-      Height = 13
+      Left = 8
+      Height = 17
+      Top = 45
+      Width = 37
       Caption = 'Host: '
-      Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -11
+      Font.Height = -14
       Font.Name = 'Tahoma'
-      Font.Style = []
+      ParentColor = False
       ParentFont = False
     end
     object lblPort: TLabel
-      Left = 8
-      Top = 63
-      Width = 27
-      Height = 13
+      Left = 10
+      Height = 17
+      Top = 79
+      Width = 35
       Caption = 'Port: '
-      Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -11
+      Font.Height = -14
       Font.Name = 'Tahoma'
-      Font.Style = []
+      ParentColor = False
       ParentFont = False
     end
     object lblHostName: TLabel
-      Left = 6
-      Top = 10
-      Width = 34
-      Height = 13
+      Left = 8
+      Height = 17
+      Top = 12
+      Width = 44
       Caption = 'Name: '
-      Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -11
+      Font.Height = -14
       Font.Name = 'Tahoma'
-      Font.Style = []
+      ParentColor = False
       ParentFont = False
     end
     object sbAddHost: TSpeedButton
-      Left = 126
-      Top = 60
-      Width = 52
-      Height = 21
+      Left = 158
+      Height = 26
+      Top = 75
+      Width = 65
       Caption = 'Add'
       Flat = True
-      Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -11
+      Font.Height = -14
       Font.Name = 'Tahoma'
-      Font.Style = []
-      ParentFont = False
       OnClick = sbAddHostClick
+      ParentFont = False
     end
     object sbClearHost: TSpeedButton
-      Left = 184
-      Top = 60
-      Width = 52
-      Height = 21
+      Left = 230
+      Height = 26
+      Top = 75
+      Width = 65
       Caption = 'Clear'
       Flat = True
-      Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -11
+      Font.Height = -14
       Font.Name = 'Tahoma'
-      Font.Style = []
-      ParentFont = False
       OnClick = sbClearHostClick
+      ParentFont = False
     end
     object eHost: TEdit
-      Left = 46
-      Top = 33
-      Width = 190
-      Height = 21
+      Left = 58
+      Height = 26
+      Top = 41
+      Width = 238
       AutoSize = False
       BorderStyle = bsNone
-      Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -11
+      Font.Height = -14
       Font.Name = 'Tahoma'
-      Font.Style = []
       ParentFont = False
       TabOrder = 1
     end
     object ePort: TEdit
-      Left = 46
-      Top = 60
-      Width = 70
-      Height = 21
+      Left = 58
+      Height = 26
+      Top = 75
+      Width = 88
       AutoSize = False
       BorderStyle = bsNone
-      Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -11
+      Font.Height = -14
       Font.Name = 'Tahoma'
-      Font.Style = []
       ParentFont = False
       TabOrder = 2
     end
     object eName: TEdit
-      Left = 46
-      Top = 6
-      Width = 190
-      Height = 21
+      Left = 58
+      Height = 26
+      Top = 8
+      Width = 238
       AutoSize = False
       BorderStyle = bsNone
-      Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -11
+      Font.Height = -14
       Font.Name = 'Tahoma'
-      Font.Style = []
       ParentFont = False
       TabOrder = 0
     end
   end
   object gbHostList: TGroupBox
-    Left = 8
-    Top = 119
-    Width = 247
-    Height = 245
+    Left = 10
+    Height = 306
+    Top = 149
+    Width = 309
     Caption = 'Host list - [ Will be saved automatically]'
-    Font.Charset = DEFAULT_CHARSET
+    ClientHeight = 284
+    ClientWidth = 305
     Font.Color = clWindowText
-    Font.Height = -11
+    Font.Height = -14
     Font.Name = 'Tahoma'
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 1
     object sbUseSelectedHost: TSpeedButton
-      Left = 25
-      Top = 201
-      Width = 105
-      Height = 22
+      Left = 31
+      Height = 28
+      Top = 251
+      Width = 131
       Caption = 'Use selected host'
       Flat = True
-      Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -11
+      Font.Height = -14
       Font.Name = 'Tahoma'
-      Font.Style = []
-      ParentFont = False
       OnClick = sbUseSelectedHostClick
+      ParentFont = False
     end
     object sbCancel: TSpeedButton
-      Left = 189
-      Top = 201
-      Width = 47
-      Height = 22
+      Left = 236
+      Height = 28
+      Top = 251
+      Width = 59
       Caption = 'Cancel'
       Flat = True
-      Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -11
+      Font.Height = -14
       Font.Name = 'Tahoma'
-      Font.Style = []
-      ParentFont = False
       OnClick = sbCancelClick
+      ParentFont = False
     end
     object sbDeleteHost: TSpeedButton
-      Left = 136
-      Top = 201
-      Width = 47
-      Height = 22
+      Left = 170
+      Height = 28
+      Top = 251
+      Width = 59
       Caption = 'Delete'
       Flat = True
-      Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -11
+      Font.Height = -14
       Font.Name = 'Tahoma'
-      Font.Style = []
-      ParentFont = False
       OnClick = sbDeleteHostClick
+      ParentFont = False
     end
     object lvHosts: TListView
-      Left = 6
-      Top = 6
-      Width = 230
+      Left = 8
       Height = 189
+      Top = 8
+      Width = 230
       BorderStyle = bsNone
-      Columns = <
+      Columns = <      
         item
           Caption = 'Name'
-          Width = 60
-        end
+          Width = 75
+        end      
         item
           Caption = 'Address'
-          Width = 100
-        end
+          Width = 125
+        end      
         item
           Caption = 'Port'
+          Width = 62
         end>
-      Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -11
+      Font.Height = -14
       Font.Name = 'Tahoma'
-      Font.Style = []
       GridLines = True
+      ParentFont = False
       ReadOnly = True
       RowSelect = True
-      ParentFont = False
       TabOrder = 0
       ViewStyle = vsReport
     end

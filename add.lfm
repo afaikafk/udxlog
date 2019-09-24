@@ -1,32 +1,42 @@
 object frmAdd: TfrmAdd
-  Left = 0
-  Top = 0
+  Left = 110
+  Height = 361
+  Top = 289
+  Width = 571
   BorderStyle = bsToolWindow
   Caption = 'Add'
-  ClientHeight = 289
-  ClientWidth = 457
+  ClientHeight = 361
+  ClientWidth = 571
   Color = clBtnFace
-  Font.Charset = DEFAULT_CHARSET
+  DesignTimePPI = 120
   Font.Color = clWindowText
-  Font.Height = -11
+  Font.Height = -14
   Font.Name = 'Tahoma'
-  Font.Style = []
   OnActivate = FormActivate
-  PixelsPerInch = 96
+  LCLVersion = '2.0.4.0'
   object gbDate: TGroupBox
-    Left = 8
-    Top = 8
-    Width = 217
-    Height = 52
+    Left = 10
+    Height = 65
+    Top = 10
+    Width = 271
     Caption = 'Date [yyyy.mm.dd]'
+    ClientHeight = 43
+    ClientWidth = 267
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Tahoma'
+    ParentFont = False
     TabOrder = 0
     object sbGetCurrentDate: TSpeedButton
-      Left = 101
-      Top = 6
-      Width = 106
-      Height = 21
+      Left = 126
+      Height = 26
+      Top = 8
+      Width = 132
       Caption = 'Current date'
       Flat = True
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
       Glyph.Data = {
         36030000424D3603000000000000360000002800000010000000100000000100
         1800000000000003000000000000000000000000000000000000C2C2C2B2B2B2
@@ -53,34 +63,49 @@ object frmAdd: TfrmAdd
         724EE57E59EA8F6AF0A27DF5AF88FCC39BB8735C919191B9B9B9C8C8C8C8C8C8
         C8C8C8C8B9B5CBA195CD8774D46F52D96542DC613DDE6844E37853ED9771F7B7
         91BF7D67ADADADC2C2C2C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C7C6C8
-        B3AECA9789CB7862D05A3BD25837C48371BBAFABC2C2C2C7C7C7}
+        B3AECA9789CB7862D05A3BD25837C48371BBAFABC2C2C2C7C7C7
+      }
       OnClick = sbGetCurrentDateClick
+      ParentFont = False
     end
     object eDate: TEdit
-      Left = 6
-      Top = 6
-      Width = 89
-      Height = 21
+      Left = 8
+      Height = 26
+      Top = 8
+      Width = 111
       AutoSize = False
       BorderStyle = bsNone
-      TabOrder = 0
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
       OnKeyPress = eDateKeyPress
+      ParentFont = False
+      TabOrder = 0
     end
   end
   object gbUTC: TGroupBox
-    Left = 231
-    Top = 8
-    Width = 217
-    Height = 52
+    Left = 289
+    Height = 65
+    Top = 10
+    Width = 271
     Caption = 'UTC [hh:nn]'
+    ClientHeight = 43
+    ClientWidth = 267
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Tahoma'
+    ParentFont = False
     TabOrder = 1
     object sbGetCurrentTime: TSpeedButton
-      Left = 101
-      Top = 6
-      Width = 106
-      Height = 22
+      Left = 126
+      Height = 28
+      Top = 8
+      Width = 132
       Caption = 'Current time'
       Flat = True
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
       Glyph.Data = {
         36030000424D3603000000000000360000002800000010000000100000000100
         1800000000000003000000000000000000000000000000000000C8C8C8C8C8C8
@@ -107,35 +132,48 @@ object frmAdd: TfrmAdd
         33D9072FE10731E80332F7012BF42633B49090A6BEBEBEC6C6C6C8C8C8C8C8C8
         C8C8C8C8C8C88281B6535DC85872EF496AF72C4FF1183CEC152DCF5556A4ABAB
         B3C2C2C2C7C7C7C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8BCBCC48B8BB86E
-        71B85F64B86E71B29C9BB5C1C1C1C6C6C6C8C8C8C8C8C8C8C8C8}
+        71B85F64B86E71B29C9BB5C1C1C1C6C6C6C8C8C8C8C8C8C8C8C8
+      }
       OnClick = sbGetCurrentTimeClick
+      ParentFont = False
     end
     object eUTC: TEdit
-      Left = 6
-      Top = 6
-      Width = 89
-      Height = 21
+      Left = 8
+      Height = 26
+      Top = 8
+      Width = 111
       AutoSize = False
       BorderStyle = bsNone
-      TabOrder = 0
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
       OnKeyPress = eUTCKeyPress
+      ParentFont = False
+      TabOrder = 0
     end
   end
   object gbMHz: TGroupBox
-    Left = 8
-    Top = 66
-    Width = 105
-    Height = 52
+    Left = 10
+    Height = 65
+    Top = 82
+    Width = 131
     Caption = 'MHz'
+    ClientHeight = 43
+    ClientWidth = 127
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Tahoma'
+    ParentFont = False
     TabOrder = 2
     object cbMHz: TComboBox
-      Left = 6
-      Top = 6
-      Width = 89
-      Height = 21
-      ItemHeight = 13
-      TabOrder = 0
-      OnKeyPress = cbMHzKeyPress
+      Left = 8
+      Height = 25
+      Top = 8
+      Width = 111
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
+      ItemHeight = 17
       Items.Strings = (
         '1.8'
         '1.9'
@@ -151,41 +189,62 @@ object frmAdd: TfrmAdd
         '50'
         '144'
         '430'
-        '1200')
+        '1200'
+      )
+      OnKeyPress = cbMHzKeyPress
+      ParentFont = False
+      TabOrder = 0
     end
   end
   object gbCallsign: TGroupBox
-    Left = 8
-    Top = 124
-    Width = 217
-    Height = 52
+    Left = 10
+    Height = 65
+    Top = 155
+    Width = 271
     Caption = 'Callsign'
+    ClientHeight = 43
+    ClientWidth = 267
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Tahoma'
+    ParentFont = False
     TabOrder = 6
     object eCallsign: TEdit
-      Left = 6
-      Top = 6
-      Width = 201
-      Height = 21
+      Left = 8
+      Height = 17
+      Top = 8
+      Width = 251
       BorderStyle = bsNone
-      TabOrder = 0
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
       OnKeyPress = eCallsignKeyPress
+      ParentFont = False
+      TabOrder = 0
     end
   end
   object gbMode: TGroupBox
-    Left = 119
-    Top = 66
-    Width = 106
-    Height = 52
+    Left = 149
+    Height = 65
+    Top = 82
+    Width = 132
     Caption = 'Mode'
+    ClientHeight = 43
+    ClientWidth = 128
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Tahoma'
+    ParentFont = False
     TabOrder = 3
     object cbMode: TComboBox
-      Left = 6
-      Top = 6
-      Width = 89
-      Height = 21
-      ItemHeight = 13
-      TabOrder = 0
-      OnKeyPress = cbModeKeyPress
+      Left = 8
+      Height = 25
+      Top = 8
+      Width = 111
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
+      ItemHeight = 17
       Items.Strings = (
         'CW'
         'FM'
@@ -202,122 +261,189 @@ object frmAdd: TfrmAdd
         'HELL'
         'PAC'
         'PSK63'
-        'MT63')
+        'MT63'
+      )
+      OnKeyPress = cbModeKeyPress
+      ParentFont = False
+      TabOrder = 0
     end
   end
   object gbRSTs: TGroupBox
-    Left = 231
-    Top = 66
-    Width = 106
-    Height = 52
+    Left = 289
+    Height = 65
+    Top = 82
+    Width = 132
     Caption = 'RSTs'
+    ClientHeight = 43
+    ClientWidth = 128
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Tahoma'
+    ParentFont = False
     TabOrder = 4
     object eRSTs: TEdit
-      Left = 6
-      Top = 6
-      Width = 89
-      Height = 21
+      Left = 8
+      Height = 26
+      Top = 8
+      Width = 111
       AutoSize = False
       BorderStyle = bsNone
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
+      OnKeyPress = eRSTsKeyPress
+      ParentFont = False
       TabOrder = 0
       Text = '599'
-      OnKeyPress = eRSTsKeyPress
     end
   end
   object gbRSTr: TGroupBox
-    Left = 343
-    Top = 66
-    Width = 105
-    Height = 52
+    Left = 429
+    Height = 65
+    Top = 82
+    Width = 131
     Caption = 'RSTr'
+    ClientHeight = 43
+    ClientWidth = 127
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Tahoma'
+    ParentFont = False
     TabOrder = 5
     object eRSTr: TEdit
-      Left = 6
-      Top = 6
-      Width = 89
-      Height = 21
+      Left = 8
+      Height = 26
+      Top = 8
+      Width = 111
       AutoSize = False
       BorderStyle = bsNone
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
+      OnKeyPress = eRSTrKeyPress
+      ParentFont = False
       TabOrder = 0
       Text = '599'
-      OnKeyPress = eRSTrKeyPress
     end
   end
   object gbQSL: TGroupBox
-    Left = 231
-    Top = 124
-    Width = 217
-    Height = 52
+    Left = 289
+    Height = 65
+    Top = 155
+    Width = 271
     Caption = 'QSL'
+    ClientHeight = 43
+    ClientWidth = 267
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Tahoma'
+    ParentFont = False
     TabOrder = 7
     object cbQSLs: TCheckBox
-      Left = 6
-      Top = 6
-      Width = 89
-      Height = 17
+      Left = 8
+      Height = 23
+      Top = 8
+      Width = 81
       Caption = 'QSL Sent'
-      TabOrder = 0
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
       OnKeyPress = cbQSLsKeyPress
+      ParentFont = False
+      TabOrder = 0
     end
     object cbQSLr: TCheckBox
-      Left = 114
-      Top = 6
-      Width = 89
-      Height = 17
+      Left = 142
+      Height = 23
+      Top = 8
+      Width = 108
       Caption = 'QSL Received'
-      TabOrder = 1
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
       OnKeyPress = cbQSLrKeyPress
+      ParentFont = False
+      TabOrder = 1
     end
   end
   object gbName: TGroupBox
-    Left = 8
-    Top = 182
-    Width = 217
-    Height = 52
+    Left = 10
+    Height = 65
+    Top = 228
+    Width = 271
     Caption = 'Name'
+    ClientHeight = 43
+    ClientWidth = 267
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Tahoma'
+    ParentFont = False
     TabOrder = 8
     object eName: TEdit
-      Left = 6
-      Top = 6
-      Width = 201
-      Height = 21
+      Left = 8
+      Height = 26
+      Top = 8
+      Width = 251
       AutoSize = False
       BorderStyle = bsNone
-      TabOrder = 0
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
       OnKeyPress = eNameKeyPress
+      ParentFont = False
+      TabOrder = 0
     end
   end
   object gbQTH: TGroupBox
-    Left = 231
-    Top = 182
-    Width = 217
-    Height = 52
+    Left = 289
+    Height = 65
+    Top = 228
+    Width = 271
     Caption = 'QTH'
+    ClientHeight = 43
+    ClientWidth = 267
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Tahoma'
+    ParentFont = False
     TabOrder = 9
     object eQTH: TEdit
-      Left = 6
-      Top = 6
-      Width = 201
-      Height = 21
+      Left = 8
+      Height = 26
+      Top = 8
+      Width = 251
       AutoSize = False
       BorderStyle = bsNone
-      TabOrder = 0
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
       OnKeyPress = eQTHKeyPress
+      ParentFont = False
+      TabOrder = 0
     end
   end
   object pControls: TPanel
-    Left = 139
-    Top = 240
-    Width = 309
-    Height = 41
+    Left = 174
+    Height = 51
+    Top = 300
+    Width = 386
+    ClientHeight = 51
+    ClientWidth = 386
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Tahoma'
+    ParentFont = False
     TabOrder = 10
     object sbAdd: TSpeedButton
-      Left = 6
-      Top = 8
-      Width = 69
-      Height = 22
+      Left = 8
+      Height = 28
+      Top = 10
+      Width = 86
       Caption = 'Add'
       Flat = True
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
       Glyph.Data = {
         36030000424D3603000000000000360000002800000010000000100000000100
         1800000000000003000000000000000000000000000000000000C8C8C8C8C8C8
@@ -344,16 +470,21 @@ object frmAdd: TfrmAdd
         C19CFBB692FCAE89FCAF8AF49571CB5E40A99E9BBEBEBEC7C7C7C8C8C8C8C8C8
         C9A197DA7E5FF4CBA4FDEAC3FDDFB8FCD5AEFCD0AAF8BF99EB946FC46B52B6A3
         9FC0C0C0C7C7C7C8C8C8C8C8C8C8C8C8C8C8C8C8BAB7CB8776D37E65DD7D5CDC
-        7B58DC7F5ECA7A62BE9489BEBEBEC5C5C5C8C8C8C8C8C8C8C8C8}
+        7B58DC7F5ECA7A62BE9489BEBEBEC5C5C5C8C8C8C8C8C8C8C8C8
+      }
       OnClick = sbAddClick
+      ParentFont = False
     end
     object sbReset: TSpeedButton
-      Left = 156
-      Top = 8
-      Width = 69
-      Height = 22
+      Left = 195
+      Height = 28
+      Top = 10
+      Width = 86
       Caption = 'Reset'
       Flat = True
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
       Glyph.Data = {
         36030000424D3603000000000000360000002800000010000000100000000100
         1800000000000003000000000000000000000000000000000000C8C8C8C7C7C7
@@ -380,16 +511,21 @@ object frmAdd: TfrmAdd
         A03818B6302AB8561AAA3C048B0E3FD36267FF9C4BB162A6A6A6C8C8C8C8C8C8
         C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8B3BEB348A55124BA3C26B53E20A8325BF6
         8B52BC6D9DA79FBFBFBFC8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8
-        C8C8C8C8C889B38D5EAD6953AE635EAE6DABB5ADC1C1C1C7C7C7}
+        C8C8C8C8C889B38D5EAD6953AE635EAE6DABB5ADC1C1C1C7C7C7
+      }
       OnClick = sbResetClick
+      ParentFont = False
     end
     object sbCancel: TSpeedButton
-      Left = 231
-      Top = 8
-      Width = 69
-      Height = 22
+      Left = 289
+      Height = 28
+      Top = 10
+      Width = 86
       Caption = 'Cancel'
       Flat = True
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
       Glyph.Data = {
         36030000424D3603000000000000360000002800000010000000100000000100
         1800000000000003000000000000000000000000000000000000C8C8C8C4C4C4
@@ -416,17 +552,23 @@ object frmAdd: TfrmAdd
         88BD5F97FB538DFF386FFE2A61FF1F58FF1941E35C5E9BB2B2B2C8C8C8C8C8C8
         B2B2C1B5B5C2C5C5C5C7C7C7C8C8C8C8C8C86774C24079FF2F68FF265DFE2048
         EA6468A8B2B1B6C4C4C4C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8
-        C8C8BEBDC44051C61E45E5525BB79D9DB2C0C0C0C6C6C6C8C8C8}
+        C8C8BEBDC44051C61E45E5525BB79D9DB2C0C0C0C6C6C6C8C8C8
+      }
       OnClick = sbCancelClick
+      ParentFont = False
     end
     object sbHints: TSpeedButton
-      Left = 81
-      Top = 8
-      Width = 69
-      Height = 22
+      Left = 101
+      Height = 28
+      Top = 10
+      Width = 86
       Caption = 'Hints'
       Flat = True
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
       OnClick = sbHintsClick
+      ParentFont = False
     end
   end
 end

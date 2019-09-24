@@ -1,50 +1,69 @@
 object frmSaveAs: TfrmSaveAs
-  Left = 0
-  Top = 0
+  Left = 104
+  Height = 121
+  Top = 267
+  Width = 261
   BorderStyle = bsToolWindow
   Caption = 'Save As'
-  ClientHeight = 97
-  ClientWidth = 209
+  ClientHeight = 121
+  ClientWidth = 261
   Color = clBtnFace
-  Font.Charset = DEFAULT_CHARSET
+  DesignTimePPI = 120
   Font.Color = clWindowText
-  Font.Height = -11
+  Font.Height = -14
   Font.Name = 'Tahoma'
-  Font.Style = []
   OnActivate = FormActivate
-  PixelsPerInch = 96
+  LCLVersion = '2.0.4.0'
   object gbSaveAs: TGroupBox
-    Left = 8
-    Top = 8
-    Width = 193
-    Height = 81
+    Left = 10
+    Height = 101
+    Top = 10
+    Width = 241
     Caption = 'Enter a filename'
+    ClientHeight = 79
+    ClientWidth = 237
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Tahoma'
+    ParentFont = False
     TabOrder = 0
     object sbSave: TSpeedButton
-      Left = 77
-      Top = 37
-      Width = 50
-      Height = 22
+      Left = 96
+      Height = 28
+      Top = 46
+      Width = 62
       Caption = 'Save'
       Flat = True
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
       OnClick = sbSaveClick
+      ParentFont = False
     end
     object sbCancel: TSpeedButton
-      Left = 133
-      Top = 37
-      Width = 50
-      Height = 22
+      Left = 166
+      Height = 28
+      Top = 46
+      Width = 62
       Caption = 'Cancel'
       Flat = True
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
       OnClick = sbCancelClick
+      ParentFont = False
     end
     object eFileName: TEdit
-      Left = 6
-      Top = 10
-      Width = 177
-      Height = 21
+      Left = 8
+      Height = 26
+      Top = 12
+      Width = 221
       AutoSize = False
       BorderStyle = bsNone
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
+      ParentFont = False
       TabOrder = 0
     end
   end

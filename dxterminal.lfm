@@ -1,77 +1,75 @@
 object frmDXTerminal: TfrmDXTerminal
-  Left = 0
-  Top = 0
+  Left = 48
+  Height = 310
+  Top = 279
+  Width = 532
   Caption = 'DX Cluster Terminal'
-  ClientHeight = 248
-  ClientWidth = 426
+  ClientHeight = 310
+  ClientWidth = 532
   Color = clBtnFace
-  Font.Charset = DEFAULT_CHARSET
+  DesignTimePPI = 120
   Font.Color = clWindowText
-  Font.Height = -11
+  Font.Height = -14
   Font.Name = 'Tahoma'
-  Font.Style = []
   OnResize = FormResize
   OnShow = FormShow
-  PixelsPerInch = 96
+  LCLVersion = '2.0.4.0'
   object mmTerminal: TMemo
-    Left = 8
-    Top = 8
-    Width = 410
-    Height = 177
+    Left = 10
+    Height = 221
+    Top = 10
+    Width = 512
     BorderStyle = bsNone
-    Font.Charset = OEM_CHARSET
+    Font.CharSet = OEM_CHARSET
     Font.Color = clWindowText
-    Font.Height = -12
+    Font.Height = -15
     Font.Name = 'Terminal'
-    Font.Style = []
     ParentFont = False
     ReadOnly = True
     ScrollBars = ssBoth
     TabOrder = 0
   end
   object gbTerminal: TGroupBox
-    Left = 8
-    Top = 191
-    Width = 410
-    Height = 50
+    Left = 10
+    Height = 62
+    Top = 239
+    Width = 512
     Caption = 'Send Command'
-    Font.Charset = DEFAULT_CHARSET
+    ClientHeight = 40
+    ClientWidth = 508
     Font.Color = clWindowText
-    Font.Height = -11
+    Font.Height = -14
     Font.Name = 'Tahoma'
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 1
     object sbSendCommand: TSpeedButton
-      Left = 357
-      Top = 6
-      Width = 42
-      Height = 21
+      Left = 446
+      Height = 26
+      Top = 8
+      Width = 52
       Caption = 'Send'
       Flat = True
-      Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -11
+      Font.Height = -14
       Font.Name = 'Tahoma'
-      Font.Style = []
-      ParentFont = False
       OnClick = sbSendCommandClick
+      ParentFont = False
     end
     object eCommand: TEdit
-      Left = 6
-      Top = 6
-      Width = 345
-      Height = 21
+      Left = 8
+      Height = 26
+      Top = 8
+      Width = 431
       AutoSize = False
       BorderStyle = bsNone
-      Font.Charset = OEM_CHARSET
+      Font.CharSet = OEM_CHARSET
       Font.Color = clWindowText
-      Font.Height = -12
+      Font.Height = -15
       Font.Name = 'Terminal'
-      Font.Style = []
+      OnKeyPress = eCommandKeyPress
       ParentFont = False
       TabOrder = 0
-      OnKeyPress = eCommandKeyPress
     end
   end
 end
