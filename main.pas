@@ -628,12 +628,16 @@ end;
 
 procedure TfrmMain.ShowDXCluster(IsVisible:Boolean);
 begin
-  if not(IsVisible) then begin
+  if IsVisible then begin
+    lvList.AnchorSideBottom.Control:=gbSendDXSpot;
+    lvList.AnchorSideBottom.Side:=asrTop;
+  end else begin
+    lvList.AnchorSideBottom.Control:=frmMain;
+    lvList.AnchorSideBottom.Side:=asrBottom;
     if idTelnet.Connected then pmdxcDisconnect.Click;
   end;
   gbDXDisplay.Visible:=IsVisible;
   gbSendDXSpot.Visible:=IsVisible;
-  frmMain.Resize;
 end;
 
 procedure TfrmMain.pmtDXClusterClick(Sender: TObject);
