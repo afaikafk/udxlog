@@ -722,14 +722,14 @@ begin
     stQSLs.Caption:='Yes';
   end else begin
     stQSLs.Font.Color:=clMaroon;
-    stQSLs.Caption:='Not';
+    stQSLs.Caption:='No';
   end;
   if QSLReceived(index) then begin
     stQSLr.Font.Color:=clGreen;
     stQSLr.Caption:='Yes';
   end else begin
     stQSLr.Font.Color:=clMaroon;
-    stQSLr.Caption:='Not';
+    stQSLr.Caption:='No';
   end;
   eName.Text:=sgData.Cells[9,index];
   eQTH.Text:=sgData.Cells[10,index];
