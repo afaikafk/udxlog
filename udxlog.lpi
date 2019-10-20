@@ -21,6 +21,7 @@
       <XPManifest>
         <DpiAware Value="True/PM"/>
       </XPManifest>
+      <Icon Value="0"/>
     </General>
     <BuildModes Count="2">
       <Item1 Name="Debug" Default="True"/>
