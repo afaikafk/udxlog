@@ -97,14 +97,10 @@ end;
 
 function TfrmAdd.IDGen(len,index:integer):string;
 var i,n:integer;
-    s:string;
 begin
-  s:=IntToStr(index);
-  i:=len-Length(s);
-  s:='';
-  for n:=1 to i do s:=s+'0';
-  s:=s+IntToStr(index);
-  Result:=s;
+  Result:=IntToStr(index);
+  n:=len-Length(Result);
+  for i:=1 to n do Result:='0'+Result;
 end;
 
 procedure TfrmAdd.QuickInput;
