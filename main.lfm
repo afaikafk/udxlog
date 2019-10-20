@@ -1006,7 +1006,7 @@ object frmMain: TfrmMain
     Font.Height = -14
     Font.Name = 'Tahoma'
     ParentFont = False
-    RowCount = 1
+    RowCount = 0
     ScrollBars = ssNone
     TabOrder = 5
     TitleFont.Color = clWindowText

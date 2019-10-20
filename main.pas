@@ -180,8 +180,7 @@ type
     { Public declarations }
   end;
 
-const NumOfItems:Byte=11;
-      ProdName:string='MicroLogger';
+const ProdName:string='MicroLogger';
       ProdVer:string=' 1.0 rc2';
       DXCCFile:string='http://www.country-files.com/cty/wl_cty.dat';
       CrLf:string=Chr(13)+Chr(10);
@@ -317,13 +316,17 @@ var x,y:integer;
 begin
   tmp:=TStringList.Create;
   tmp.Clear;
-  for y:=0 to sgData.RowCount-2 do begin
+  for y:=0 to sgData.RowCount-1 do begin
     s:='';
-    for x:=0 to NumOfItems-1 do begin
+    for x:=0 to sgData.ColCount-1 do begin
       s:=s+sgData.Cells[x,y];
       s:=s+';'
     end;
-    tmp.Add(s);
+    // If all cells of a row are empty, the string will contain only the
+    // delimiters, and it's length is the column count in only that case
+    if not (s.Length = sgData.ColCount) then begin
+      tmp.Add(s);
+    end;
   end;
   tmp.SaveToFile(FileName);
   tmp.Free
@@ -340,33 +343,29 @@ var line:string;
     i,k,x,y:integer;
     tmp:TStringList;
 begin
+  ClearData;
+  sgData.RowCount:=0;
+  lvList.Clear;
+  CFName:=FileName;
   if FileExists(FileName) then begin
-    CFName:=FileName;
-    ClearData;
-    sgData.RowCount:=1;
     tmp:=TStringList.Create;
     tmp.Clear;
     tmp.LoadFromFile(FileName);
     x:=0;y:=0;
     for k:=0 to tmp.Count-1 do begin
       line:=tmp.Strings[k];
-      for i:=0 to NumOfItems-1 do begin
+      sgData.RowCount:=sgData.RowCount+1;
+      for i:=0 to sgData.ColCount-1 do begin
         sgData.Cells[x,y]:=GetMyData(line,i);
         Inc(x);
       end;
       Inc(y);
       x:=0;
-      sgData.RowCount:=sgData.RowCount+1;
     end;
     tmp.Free;
     rgDisplay.ItemIndex:=0;
     ChangeDisplay(0);
     RefreshQuickInput;    
-  end else begin
-    CFName:=FileName;
-    lvList.Clear;
-    ClearData;
-    sgData.RowCount:=1;
   end;
 end;
 
@@ -572,7 +571,7 @@ var y,ItemC:integer;
 begin
   lvList.Clear;
   ItemC:=0;
-  for y:=0 to sgData.RowCount-2 do begin
+  for y:=0 to sgData.RowCount-1 do begin
     if ToWhat=0 then begin
       FillList(y);
       Inc(ItemC);
@@ -658,7 +657,7 @@ begin
   end;
   CFName:='';
   ClearData;
-  sgData.RowCount:=1;
+  sgData.RowCount:=0;
   ImportADIF;
 end;
 
@@ -774,10 +773,7 @@ end;
 procedure TfrmMain.DeleteFromBase(index:integer);
 var x,y:integer;
 begin
-  for y:=index to sgData.RowCount-1 do begin
-    for x:=0 to NumOfItems-1 do sgData.Cells[x,y]:=sgData.Cells[x,y+1];
-  end;
-  sgData.RowCount:=sgData.RowCount-1;
+  for x:=0 to sgData.ColCount-1 do sgData.Cells[x,index]:='';
 end;
 
 procedure TfrmMain.pmtOptionsClick(Sender: TObject);
@@ -792,11 +788,12 @@ begin
 end;
 
 procedure TfrmMain.sbDeleteClick(Sender: TObject);
-var y:integer;
+var y,index:integer;
 begin
   for y:=lvList.Items.Count-1 downto 0 do begin
     if lvList.Items.Item[y].Selected then begin
-      DeleteFromBase(y);
+      index:=StrToInt(lvList.Items.Item[y].Caption) - 1;
+      DeleteFromBase(index);
     end;
   end;
   ChangeDisplay(rgDisplay.ItemIndex);
@@ -848,7 +845,7 @@ begin
   end;
   CFName:='';
   ClearData;
-  sgData.RowCount:=1;
+  sgData.RowCount:=0;
   ChangeDisplay(rgDisplay.ItemIndex);
   cbQIMHz.Text:='';
   cbQIMode.Text:='';

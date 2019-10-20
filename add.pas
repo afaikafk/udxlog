@@ -108,6 +108,7 @@ var index:integer;
 begin
   with frmMain do begin
     FindDuplicate(eQICallsign.Text);
+    sgData.RowCount:=sgData.RowCount+1;
     index:=sgData.RowCount-1;
     sgData.Cells[0,index]:=GetCurrentDate;
     sgData.Cells[1,index]:=GetCurrentTime;
@@ -121,7 +122,6 @@ begin
     sgData.Cells[9,index]:='';
     sgData.Cells[10,index]:='';
     FillList(index);
-    if not(index<sgData.RowCount-1) then sgData.RowCount:=sgData.RowCount+1;
     ChangeItemCount(True);
   end;
   Modified:=True;
@@ -183,10 +183,10 @@ begin
     end;
   end else begin
     FindDuplicate(frmAdd.eCallsign.Text);
+    frmMain.sgData.RowCount:=frmMain.sgData.RowCount+1;
     y:=frmMain.sgData.RowCount-1;
     AddToBase(y);
     frmMain.FillList(y);
-    if not(y<frmMain.sgData.RowCount-1) then frmMain.sgData.RowCount:=frmMain.sgData.RowCount+1;
     frmMain.ChangeItemCount(True);
   end;
   ResetFields;
@@ -285,7 +285,7 @@ begin
   s:='Callsign found in your base: '+CrLf;
   with frmMain do begin
     Found:=False;
-    for y:=0 to sgData.RowCount-2 do begin
+    for y:=0 to sgData.RowCount-1 do begin
       if AnsiCompareText(sgData.Cells[4,y],Callsign)=0 then begin
         Found:=True;
         s:=s+'No.:'+IntToStr(y+1)+', on date: [ '+sgData.Cells[0,y]+' ]'+CrLf;

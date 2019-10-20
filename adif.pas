@@ -249,8 +249,8 @@ begin
             for x:=CurrStartX to CurrEndX do s:=s+tmp[x];
           end;
         end;
-        ExtractRecordData(s,RecordCount);
         frmMain.sgData.RowCount:=frmMain.sgData.RowCount+1;
+        ExtractRecordData(s,RecordCount);
         Inc(RecordCount);
         StartX:=EndX+5;
         StartY:=EndY;
