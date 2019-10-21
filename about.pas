@@ -48,7 +48,17 @@ begin
   s:=s+'Any suggestions you have, send to one of us.'+CrLf;
   lblAbout.Caption:=s;
 
-  s:='v1.0 rc2 [ 14.08.2008 ]'+CrLf;
+  s:='';
+  s:=s+'v1.1.0 [ 21.10.2019 ]'+CrLf;
+  s:=s+'-Fixed a bunch of memory leaks'+CrLf;
+  s:=s+'-Fixed various data corruption / data loss bugs due to improper index calculations'+CrLf;
+  s:=s+'-Fixed DPI awareness of application'+CrLf;
+  s:=s+'-Fixed various minor UI issues'+CrLf;
+  s:=s+'-Fixed occasional crash when selecting list items'+CrLf;
+  s:=s+'+Added new comment field to allow storing arbitrary extra information'+CrLf;
+  s:=s+'+Converted project from Delphi to Lazarus'+CrLf;
+  s:=s+CrLf;
+  s:=s+'v1.0 rc2 [ 14.08.2008 ]'+CrLf;
   s:=s+'Special thanks to 4O4A, Dragan for his great suggestions, assistance and support for this version!'+CrLf;
   s:=s+CrLf;
   s:=s+'-Fixed a bug which caused a big slow-down when more items were selected at once'+CrLf;
