@@ -184,8 +184,8 @@ type
     { Public declarations }
   end;
 
-const ProdName:string='MicroLogger';
-      ProdVer:string=' 1.0 rc2';
+const ProdName:string='uDXLogger';
+      ProdVer:string=' 1.1.0';
       DXCCFile:string='http://www.country-files.com/cty/wl_cty.dat';
       CrLf:string=Chr(13)+Chr(10);
 
