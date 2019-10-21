@@ -431,20 +431,8 @@ begin
 end;
 
 function TfrmMain.GetMyData(line:string;iData:integer):string;
-var i,k:integer;
-    cData:string;
 begin
-  i:=1;
-  cData:='';
-  for k:=0 to iData do begin
-    cData:='';
-    while not(line[i]=';') do begin
-      cData:=cData+line[i];
-      Inc(i);
-    end;
-    Inc(i);
-  end;
-  Result:=cData;
+  Result:=ExtractDelimited(iData+1,line,[';']);
 end;
 
 procedure TfrmMain.idTelnetConnect(Sender: TObject);
