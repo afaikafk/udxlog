@@ -326,6 +326,7 @@ object frmMain: TfrmMain
       Top = 0
       Width = 132
       Caption = 'qrz.com lookup'
+      Enabled = False
       Flat = True
       Font.Color = clWindowText
       Font.Height = -14
