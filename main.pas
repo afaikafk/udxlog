@@ -880,14 +880,15 @@ begin
 end;
 
 procedure TfrmMain.ChangeQSL(item:integer;Flag:string);
-var y:integer;
+var y,index:integer;
     FText:string;
 begin
   FText:='Not';
   if Flag='+' then FText:='Yes';
   for y:=0 to lvList.Items.Count-1 do begin
     if lvList.Items.Item[y].Selected then begin
-      sgData.Cells[item,y]:=Flag;
+      index:=StrToInt(lvList.Items.Item[y].Caption)-1;
+      sgData.Cells[item,index]:=Flag;
       ChangeData(y,item,FText);
     end;
   end;
