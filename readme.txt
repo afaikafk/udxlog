@@ -5,6 +5,15 @@ Any suggestions you have, send to one of us.
 
 Changelog:
 
+v1.1.0 [ 21.10.2019 ]
+-Fixed a bunch of memory leaks
+-Fixed various data corruption / data loss bugs due to improper index calculations
+-Fixed DPI awareness of application
+-Fixed various minor UI issues
+-Fixed occasional crash when selecting list items
++Added new comment field to allow storing arbitrary extra information
++Converted project from Delphi to Lazarus  
+
 v1.0 rc2 [ 14.08.2008 ]
 Special thanks to 4O4A, Dragan for his great suggestions, assistance and support for this version!
 
