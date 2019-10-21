@@ -9,9 +9,14 @@ uses
   Dialogs, Buttons, StdCtrls, ExtCtrls, LazSysUtils;
 
 type
+
+  { TfrmAdd }
+
   TfrmAdd = class(TForm)
+    eComment: TEdit;
     gbDate: TGroupBox;
     eDate: TEdit;
+    gbComment: TGroupBox;
     sbGetCurrentDate: TSpeedButton;
     gbUTC: TGroupBox;
     eUTC: TEdit;
@@ -38,6 +43,7 @@ type
     eName: TEdit;
     eQTH: TEdit;
     sbHints: TSpeedButton;
+    procedure eCommentKeyPress(Sender: TObject; var Key: char);
     function GetCurrentDate:string;
     function GetCurrentTime:string;
     procedure QuickInput;
@@ -93,6 +99,7 @@ begin
   eRSTr.Text:='599';
   eName.Text:='';
   eQTH.Text:='';
+  eComment.Text:='';
 end;
 
 function TfrmAdd.IDGen(len,index:integer):string;
@@ -121,6 +128,7 @@ begin
     sgData.Cells[8,index]:='-';
     sgData.Cells[9,index]:='';
     sgData.Cells[10,index]:='';
+    sgData.Cells[11,index]:='';
     FillList(index);
     ChangeItemCount(True);
   end;
@@ -143,6 +151,7 @@ begin
     else sgData.Cells[8,index]:='-';
     sgData.Cells[9,index]:=frmAdd.eName.Text;
     sgData.Cells[10,index]:=frmAdd.eQTH.Text;
+    sgData.Cells[11,index]:=frmAdd.eComment.Text;
   end;
 end;
 
@@ -180,6 +189,7 @@ begin
       else ChangeData(Ly,8,'Not');
       ChangeData(Ly,9,sgData.Cells[9,y]);
       ChangeData(Ly,10,sgData.Cells[10,y]);
+      ChangeData(Ly,11,sgData.Cells[11,y]);
     end;
   end else begin
     FindDuplicate(frmAdd.eCallsign.Text);
@@ -275,6 +285,11 @@ end;
 procedure TfrmAdd.eUTCKeyPress(Sender: TObject; var Key: Char);
 begin
   SelectNextEdit(Key,eUTC);
+end;
+
+procedure TfrmAdd.eCommentKeyPress(Sender: TObject; var Key: char);
+begin
+  SelectNextEdit(Key,eComment);
 end;
 
 procedure TfrmAdd.FindDuplicate(Callsign:string);

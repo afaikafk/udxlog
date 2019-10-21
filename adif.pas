@@ -16,7 +16,7 @@ function MyPos(find,src:string;Start:integer):integer;
 procedure SaveToADIF;
 procedure ImportADIF;
 
-const ADIFs:array [0..10] of string = ('<qso_date:','<time_on:','<freq:','<mode:','<call:','<rst_sent:','<rst_rcvd:','<qsl_sent:','<qsl_rcvd:','<name:','<qth:');
+const ADIFs:array [0..11] of string = ('<qso_date:','<time_on:','<freq:','<mode:','<call:','<rst_sent:','<rst_rcvd:','<qsl_sent:','<qsl_rcvd:','<name:','<qth:','<comment:');
 
 implementation
 
@@ -175,7 +175,7 @@ begin
     if StartX>0 then begin
       //depending on the dataname add specific length to startindex to get the start of the data length
       case i of
-        1: Inc(StartX,9);
+        1,11: Inc(StartX,9);
         2,3,4,9: Inc(StartX,6);
         0,5,6,7,8: Inc(StartX,10);
         10: Inc(StartX,5);

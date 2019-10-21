@@ -1,11 +1,11 @@
 object frmAdd: TfrmAdd
-  Left = 207
-  Height = 361
-  Top = 284
+  Left = 703
+  Height = 434
+  Top = 235
   Width = 571
   BorderStyle = bsToolWindow
   Caption = 'Add'
-  ClientHeight = 361
+  ClientHeight = 434
   ClientWidth = 571
   Color = clBtnFace
   DesignTimePPI = 120
@@ -421,7 +421,7 @@ object frmAdd: TfrmAdd
   object pControls: TPanel
     Left = 174
     Height = 51
-    Top = 300
+    Top = 376
     Width = 386
     ClientHeight = 51
     ClientWidth = 386
@@ -565,6 +565,25 @@ object frmAdd: TfrmAdd
       Font.Name = 'Tahoma'
       OnClick = sbHintsClick
       ParentFont = False
+    end
+  end
+  object gbComment: TGroupBox
+    Left = 10
+    Height = 65
+    Top = 304
+    Width = 550
+    Caption = 'Comment'
+    ClientHeight = 43
+    ClientWidth = 546
+    TabOrder = 11
+    object eComment: TEdit
+      Left = 8
+      Height = 25
+      Top = 8
+      Width = 530
+      AutoSize = False
+      OnKeyPress = eCommentKeyPress
+      TabOrder = 0
     end
   end
 end

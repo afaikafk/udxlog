@@ -10,7 +10,11 @@ uses
   IdComponent, IdTCPConnection, IdTCPClient, IdTelnet, fileutil;
 
 type
+
+  { TfrmMain }
+
   TfrmMain = class(TForm)
+    mComment: TMemo;
     mmMain: TMainMenu;
     pmTools: TPopupMenu;
     pTBar: TPanel;
@@ -324,7 +328,7 @@ begin
     end;
     // If all cells of a row are empty, the string will contain only the
     // delimiters, and it's length is the column count in only that case
-    if not (s.Length = sgData.ColCount) then begin
+    if not(s.Length = sgData.ColCount) then begin
       tmp.Add(s);
     end;
   end;
@@ -411,6 +415,7 @@ begin
     else frmAdd.cbQSLr.Checked:=False;
     frmAdd.eName.Text:=eName.Text;
     frmAdd.eQTH.Text:=eQTH.Text;
+    frmAdd.eComment.Text:=mComment.Text;
     frmAdd.ShowModal;
   end;
 end;
@@ -497,6 +502,7 @@ begin
       else li.SubItems.Add('Not');
       li.SubItems.Add(sgData.Cells[9,index]);
       li.SubItems.Add(sgData.Cells[10,index]);
+      li.SubItems.Add(sgData.Cells[11,index]);
       li.MakeVisible(False);
     end;
   end;
@@ -721,6 +727,7 @@ begin
   end;
   eName.Text:=sgData.Cells[9,index];
   eQTH.Text:=sgData.Cells[10,index];
+  mComment.Text:=sgData.Cells[11,index];
 end;
 
 procedure TfrmMain.pmdxcShowTerminalClick(Sender: TObject);
@@ -759,7 +766,7 @@ begin
 end;
 
 procedure TfrmMain.DeleteFromBase(index:integer);
-var x,y:integer;
+var x:integer;
 begin
   for x:=0 to sgData.ColCount-1 do sgData.Cells[x,index]:='';
 end;

@@ -723,11 +723,11 @@ object frmMain: TfrmMain
   end
   object gbDetails: TGroupBox
     Left = 10
-    Height = 358
+    Height = 454
     Top = 358
     Width = 201
     Caption = 'Details'
-    ClientHeight = 336
+    ClientHeight = 432
     ClientWidth = 197
     Font.Color = clWindowText
     Font.Height = -14
@@ -915,6 +915,16 @@ object frmMain: TfrmMain
       ReadOnly = True
       TabOrder = 10
     end
+    object mComment: TMemo
+      Left = 8
+      Height = 89
+      Top = 334
+      Width = 180
+      Color = clBtnFace
+      ReadOnly = True
+      ScrollBars = ssAutoVertical
+      TabOrder = 11
+    end
   end
   object lvList: TListView
     AnchorSideLeft.Control = gbSearch
@@ -976,6 +986,10 @@ object frmMain: TfrmMain
       item
         Caption = 'QTH'
         Width = 100
+      end    
+      item
+        Caption = 'Comment'
+        Width = 200
       end>
     Font.Color = clWindowText
     Font.Height = -14
@@ -997,7 +1011,7 @@ object frmMain: TfrmMain
     Height = 29
     Top = 722
     Width = 26
-    ColCount = 11
+    ColCount = 12
     DefaultColWidth = 62
     DefaultRowHeight = 19
     FixedCols = 0
