@@ -4,12 +4,29 @@ unit functions;
 
 interface
 
-uses Dialogs,SysUtils;
+uses Classes,SysUtils,IdHTTP;
 
+function DownloadFile(const sURL, sLocalFileName:string): Boolean;
 function FormatDXFreq(strFreq:string):string;
 function NoSpace(strSpc:string):string;
 
 implementation
+
+function DownloadFile(const sURL, sLocalFileName:string): Boolean;
+var
+  stream:TStream;
+  httpClient:TIdHTTP;
+begin
+  Result:=False;
+  stream:=TFileStream.Create(sLocalFileName, fmCreate);
+  httpClient:=TIdHTTP.Create(nil);
+  try
+    httpClient.Get(sURL, stream);
+    Result:=True;
+  finally
+    stream.Free;
+  end;
+end;
 
 function FormatDXFreq(strFreq:string):string;
 var r:Real;

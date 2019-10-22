@@ -778,7 +778,7 @@ end;
 
 procedure TfrmMain.pmtDownloadDXCCFileClick(Sender: TObject);
 begin
-  if not(frmQRZ.DownloadFile(DXCCFile,'wl_cty.dat')) then ShowMessage('wl_cty.dat update failed.')
+  if not(DownloadFile(DXCCFile,'wl_cty.dat')) then ShowMessage('wl_cty.dat update failed.')
   else ShowMessage('wl_cty.dat update completed.');
 end;
 
