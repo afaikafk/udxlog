@@ -37,7 +37,7 @@ begin
   Result:=src;
   i:=Length(Result);
   UntilDotCount:=0;
-  while (Result[i]<>'.') and (i>0) do begin
+  while ((i>0) and not(Result[i]='.')) do begin
     Inc(UntilDotCount);
     Dec(i);
   end;
