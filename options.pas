@@ -9,10 +9,16 @@ uses
   Dialogs, StdCtrls, ExtCtrls, Buttons, ColorBox, IniFiles;
 
 type
+
+  { TfrmOptions }
+
   TfrmOptions = class(TForm)
+    eQRZUsername: TEdit;
+    eQRZPassword: TEdit;
     gbAutoSaveOptions: TGroupBox;
     cbEnableAutoSave: TCheckBox;
     cbTimerInterval: TComboBox;
+    gbQRZAuth: TGroupBox;
     lblAutoSaveT1: TLabel;
     lblAutoSaveT2: TLabel;
     gbDXClusterOptions: TGroupBox;
@@ -125,6 +131,10 @@ begin
     //autosave settings
     frmMain.SaveTimer.Enabled:=ReadBool('AutoSaveSettings','AutoSaveEnabled',False);
     frmMain.SaveTimer.Interval:=ReadInteger('AutoSaveSettings','AutoSaveInterval',frmMain.SaveTimer.Interval);
+    //qrz.com login
+    eQRZUsername.Text:=ReadString('QRZ','Username','');
+    eQRZPassword.Text:=ReadString('QRZ','Password','');
+    frmMain.sbQRZ.Enabled:=not(eQRZUsername.Text = '') and not(eQRZPassword.Text = '');
     Free;
   end;
 end;
@@ -154,6 +164,7 @@ begin
   //autosave settings
   frmMain.SaveTimer.Enabled:=cbEnableAutoSave.Checked;
   frmMain.SaveTimer.Interval:=StrToInt(cbTimerInterval.Text)*1000;
+  frmMain.sbQRZ.Enabled:=not(eQRZUsername.Text = '') and not(eQRZPassword.Text = '');
   WriteConfig;
   Close;
 end;
@@ -218,6 +229,9 @@ begin
     //autosave settings
     WriteBool('AutoSaveSettings','AutoSaveEnabled',frmMain.SaveTimer.Enabled);
     WriteInteger('AutoSaveSettings','AutoSaveInterval',frmMain.SaveTimer.Interval);
+    //qrz login
+    WriteString('QRZ','Username',eQRZUsername.Text);
+    WriteString('QRZ','Password',eQRZPassword.Text);
     Free;
   end;
 end;

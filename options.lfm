@@ -1,11 +1,11 @@
 object frmOptions: TfrmOptions
-  Left = 122
-  Height = 346
-  Top = 454
+  Left = 716
+  Height = 457
+  Top = 249
   Width = 331
   BorderStyle = bsToolWindow
   Caption = 'Options'
-  ClientHeight = 346
+  ClientHeight = 457
   ClientWidth = 331
   Color = clBtnFace
   DesignTimePPI = 120
@@ -18,7 +18,7 @@ object frmOptions: TfrmOptions
   object sbOptionsSave: TSpeedButton
     Left = 189
     Height = 28
-    Top = 309
+    Top = 416
     Width = 62
     Caption = 'Save'
     Flat = True
@@ -31,7 +31,7 @@ object frmOptions: TfrmOptions
   object sbOptionsCancel: TSpeedButton
     Left = 259
     Height = 28
-    Top = 309
+    Top = 416
     Width = 62
     Caption = 'Cancel'
     Flat = True
@@ -215,6 +215,47 @@ object frmOptions: TfrmOptions
         ParentFont = False
         TabOrder = 2
       end
+    end
+  end
+  object gbQRZAuth: TGroupBox
+    Left = 10
+    Height = 96
+    Top = 308
+    Width = 311
+    Caption = 'qrz.com login'
+    ClientHeight = 74
+    ClientWidth = 307
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Tahoma'
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 2
+    object eQRZUsername: TEdit
+      Left = 8
+      Height = 25
+      Top = 8
+      Width = 291
+      AutoSize = False
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
+      ParentFont = False
+      TabOrder = 0
+      TextHint = 'Username'
+    end
+    object eQRZPassword: TEdit
+      Left = 8
+      Height = 25
+      Top = 40
+      Width = 291
+      AutoSize = False
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
+      ParentFont = False
+      TabOrder = 1
+      TextHint = 'Password'
     end
   end
 end

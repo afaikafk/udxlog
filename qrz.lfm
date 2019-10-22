@@ -1,11 +1,11 @@
 object frmQRZ: TfrmQRZ
-  Left = 15
-  Height = 324
-  Top = 186
+  Left = 607
+  Height = 298
+  Top = 216
   Width = 571
   BorderStyle = bsToolWindow
   Caption = 'qrz.com lookup'
-  ClientHeight = 324
+  ClientHeight = 298
   ClientWidth = 571
   Color = clBtnFace
   DesignTimePPI = 120
@@ -18,7 +18,7 @@ object frmQRZ: TfrmQRZ
   object pControls: TPanel
     Left = 10
     Height = 48
-    Top = 269
+    Top = 240
     Width = 211
     ClientHeight = 48
     ClientWidth = 211
@@ -112,41 +112,22 @@ object frmQRZ: TfrmQRZ
   end
   object pData: TPanel
     Left = 10
-    Height = 251
+    Height = 222
     Top = 10
     Width = 554
-    ClientHeight = 251
+    ClientHeight = 222
     ClientWidth = 554
     Font.Color = clWindowText
     Font.Height = -14
     Font.Name = 'Tahoma'
     ParentFont = False
     TabOrder = 1
-    object imgMail: TImage
-      Left = 8
-      Height = 45
-      Top = 192
-      Width = 531
-    end
     object lblAddress: TLabel
       Left = 8
       Height = 17
       Top = 52
       Width = 65
       Caption = 'Address: '
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      Font.Style = [fsBold]
-      ParentColor = False
-      ParentFont = False
-    end
-    object lblCity: TLabel
-      Left = 8
-      Height = 17
-      Top = 86
-      Width = 36
-      Caption = 'City: '
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -180,36 +161,10 @@ object frmQRZ: TfrmQRZ
       ParentColor = False
       ParentFont = False
     end
-    object lblQSL: TLabel
-      Left = 8
-      Height = 17
-      Top = 154
-      Width = 37
-      Caption = 'QSL: '
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      Font.Style = [fsBold]
-      ParentColor = False
-      ParentFont = False
-    end
-    object lblLookups: TLabel
-      Left = 374
-      Height = 17
-      Top = 18
-      Width = 68
-      Caption = 'Lookups: '
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      Font.Style = [fsBold]
-      ParentColor = False
-      ParentFont = False
-    end
     object lblCallsign: TLabel
       Left = 374
       Height = 17
-      Top = 52
+      Top = 18
       Width = 61
       Caption = 'Callsign: '
       Font.Color = clWindowText
@@ -231,21 +186,7 @@ object frmQRZ: TfrmQRZ
       Font.Name = 'Tahoma'
       ParentFont = False
       ReadOnly = True
-      TabOrder = 0
-    end
-    object eCity: TEdit
-      Left = 88
-      Height = 25
-      Top = 82
-      Width = 251
-      AutoSize = False
-      Color = clBtnFace
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      ParentFont = False
-      ReadOnly = True
-      TabOrder = 1
+      TabOrder = 2
     end
     object eCountry: TEdit
       Left = 88
@@ -259,7 +200,7 @@ object frmQRZ: TfrmQRZ
       Font.Name = 'Tahoma'
       ParentFont = False
       ReadOnly = True
-      TabOrder = 2
+      TabOrder = 4
     end
     object eName: TEdit
       Left = 88
@@ -273,7 +214,32 @@ object frmQRZ: TfrmQRZ
       Font.Name = 'Tahoma'
       ParentFont = False
       ReadOnly = True
-      TabOrder = 3
+      TabOrder = 1
+    end
+    object eCallsign: TEdit
+      Left = 448
+      Height = 25
+      Top = 14
+      Width = 91
+      AutoSize = False
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
+      ParentFont = False
+      TabOrder = 0
+    end
+    object lblQSL: TLabel
+      Left = 8
+      Height = 17
+      Top = 154
+      Width = 37
+      Caption = 'QSL: '
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
     end
     object eQSL: TEdit
       Left = 88
@@ -287,13 +253,26 @@ object frmQRZ: TfrmQRZ
       Font.Name = 'Tahoma'
       ParentFont = False
       ReadOnly = True
-      TabOrder = 4
+      TabOrder = 5
     end
-    object eLookups: TEdit
-      Left = 448
+    object lblCity: TLabel
+      Left = 8
+      Height = 17
+      Top = 86
+      Width = 36
+      Caption = 'City: '
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object eCity: TEdit
+      Left = 88
       Height = 25
-      Top = 14
-      Width = 91
+      Top = 82
+      Width = 251
       AutoSize = False
       Color = clBtnFace
       Font.Color = clWindowText
@@ -301,51 +280,34 @@ object frmQRZ: TfrmQRZ
       Font.Name = 'Tahoma'
       ParentFont = False
       ReadOnly = True
-      TabOrder = 5
+      TabOrder = 3
     end
-    object eCallsign: TEdit
-      Left = 448
+    object eEmail: TEdit
+      Left = 88
       Height = 25
-      Top = 48
-      Width = 91
+      Top = 184
+      Width = 251
       AutoSize = False
+      Color = clBtnFace
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
       ParentFont = False
+      ReadOnly = True
       TabOrder = 6
     end
-  end
-  object mmTemp: TMemo
-    Left = 540
-    Height = 21
-    Top = 269
-    Width = 21
-    Font.Color = clWindowText
-    Font.Height = -14
-    Font.Name = 'Tahoma'
-    ParentFont = False
-    TabOrder = 2
-    Visible = False
-    WordWrap = False
-  end
-  object IdHTTPClient: TIdHTTP
-    ProxyParams.BasicAuthentication = False
-    ProxyParams.ProxyPort = 0
-    Request.ContentLength = -1
-    Request.ContentRangeEnd = -1
-    Request.ContentRangeStart = -1
-    Request.ContentRangeInstanceLength = -1
-    Request.Date = 0
-    Request.Expires = 0
-    Request.LastModified = 0
-    Request.Accept = 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
-    Request.BasicAuthentication = False
-    Request.UserAgent = 'Mozilla/3.0 (compatible; Indy Library)'
-    Request.Ranges.Units = 'bytes'
-    Request.Ranges = <>
-    HTTPOptions = [hoForceEncodeParams]
-    left = 496
-    top = 280
+    object lblEmail: TLabel
+      Left = 8
+      Height = 17
+      Top = 188
+      Width = 46
+      Caption = 'E-Mail:'
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
   end
 end
