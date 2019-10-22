@@ -93,6 +93,7 @@ begin
     frmMain.lvList.Columns.Items[9].Width:=ReadInteger('WindowSettings','LogCol9Width',frmMain.lvList.Columns.Items[9].Width);
     frmMain.lvList.Columns.Items[10].Width:=ReadInteger('WindowSettings','LogCol10Width',frmMain.lvList.Columns.Items[10].Width);
     frmMain.lvList.Columns.Items[11].Width:=ReadInteger('WindowSettings','LogCol11Width',frmMain.lvList.Columns.Items[11].Width);
+    frmMain.lvList.Columns.Items[12].Width:=ReadInteger('WindowSettings','LogCol12Width',frmMain.lvList.Columns.Items[12].Width);
     //dxdisplay column widths
     frmMain.lvDXDisplay.Columns.Items[0].Width:=ReadInteger('WindowSettings','DXDCol0Width',frmMain.lvDXDisplay.Columns.Items[0].Width);
     frmMain.lvDXDisplay.Columns.Items[1].Width:=ReadInteger('WindowSettings','DXDCol1Width',frmMain.lvDXDisplay.Columns.Items[1].Width);
@@ -182,6 +183,7 @@ begin
     WriteInteger('WindowSettings','LogCol9Width',frmMain.lvList.Columns.Items[9].Width);
     WriteInteger('WindowSettings','LogCol10Width',frmMain.lvList.Columns.Items[10].Width);
     WriteInteger('WindowSettings','LogCol11Width',frmMain.lvList.Columns.Items[11].Width);
+    WriteInteger('WindowSettings','LogCol12Width',frmMain.lvList.Columns.Items[12].Width);
 
     WriteBool('WindowSettings','DXCluster',frmMain.pmtDXCluster.Checked);
     WriteInteger('WindowSettings','DXDCol0Width',frmMain.lvDXDisplay.Columns.Items[0].Width);
