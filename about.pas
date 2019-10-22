@@ -41,7 +41,7 @@ end;
 procedure TfrmAbout.FormShow(Sender: TObject);
 var s:string;
 begin
-  gbAbout.Caption:=ProdName+ProdVer;
+  gbAbout.Caption:=ProdName+' '+ProdVer;
   s:='Meant to be small.'+CrLf;
   s:=s+'Coding by kwar [ http://kwar.vndv.com ]'+CrLf;
   s:=s+'Idea by YU7ORE [ http://www.yu7ore.cq.bz ]'+CrLf;

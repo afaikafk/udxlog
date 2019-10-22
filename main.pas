@@ -185,7 +185,7 @@ type
   end;
 
 const ProdName:string='uDXLogger';
-      ProdVer:string=' 1.1.0';
+      ProdVer:string='1.1.0';
       DXCCFile:string='http://www.country-files.com/cty/wl_cty.dat';
       CrLf:string=Chr(13)+Chr(10);
 
@@ -549,7 +549,7 @@ end;
 
 procedure TfrmMain.FormCreate(Sender: TObject);
 begin
-  frmMain.Caption:=ProdName+ProdVer;
+  frmMain.Caption:=ProdName+' '+ProdVer;
   LoadFNames;
   frmDXCC.LoadDXCCFile('wl_cty.dat');
 end;
