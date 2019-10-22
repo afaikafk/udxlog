@@ -169,7 +169,7 @@ var x,StartX:integer;
     i,DataLen:integer;
     n:string;
 begin
-  for i:=0 to 10 do begin
+  for i:=0 to Length(ADIFs)-1 do begin
     //locate the start of current data's position
     StartX:=MyPos(ADIFs[i],s,1);
     if StartX>0 then begin
