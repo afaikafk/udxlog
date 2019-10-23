@@ -4,7 +4,7 @@ unit functions;
 
 interface
 
-uses Classes,SysUtils,IdHTTP;
+uses Classes,SysUtils,IdHTTP,IdSSLOpenSSL;
 
 function DownloadFile(const sURL, sLocalFileName:string): Boolean;
 function FormatDXFreq(strFreq:string):string;
@@ -12,18 +12,35 @@ function NoSpace(strSpc:string):string;
 
 implementation
 
+uses main;
+
 function DownloadFile(const sURL, sLocalFileName:string): Boolean;
 var
   stream:TStream;
+  sslIOHandler:TIdSSLIOHandlerSocketOpenSSL;
   httpClient:TIdHTTP;
 begin
   Result:=False;
   stream:=TFileStream.Create(sLocalFileName, fmCreate);
-  httpClient:=TIdHTTP.Create(nil);
+  sslIOHandler:=TIdSSLIOHandlerSocketOpenSSL.Create;
+  sslIOHandler.SSLOptions.Mode:=sslmClient;
+  sslIOHandler.SSLOptions.SSLVersions:=[sslvSSLv2,sslvSSLv3,sslvTLSv1,sslvTLSv1_1,sslvTLSv1_2];
+  httpClient:=TIdHTTP.Create;
+  httpClient.IOHandler:=sslIOHandler;
+  httpClient.HandleRedirects:=True;
+  httpClient.Request.UserAgent:=ProdName+' '+ProdVer;
   try
-    httpClient.Get(sURL, stream);
-    Result:=True;
+    try
+      httpClient.Get(sURL, stream);
+      Result:=True;
+    except
+      on E: Exception do begin
+        Result:=False;
+      end;
+    end;
   finally
+    httpClient.Free;
+    sslIOHandler.Free;
     stream.Free;
   end;
 end;
