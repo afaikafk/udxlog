@@ -1272,8 +1272,8 @@ object frmMain: TfrmMain
     end
     object lvDXCC: TListView
       Left = 8
-      Height = 43
-      Top = 2
+      Height = 48
+      Top = 0
       Width = 349
       Columns = <      
         item
