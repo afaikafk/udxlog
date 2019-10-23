@@ -156,6 +156,7 @@ begin
     Dec(i);
   end;
   Result:=ReverseString(Result);
+  if Result.EndsWith('.') then SetLength(Result, Length(Result)-1);
 end;
 
 function CorrectADIFQSL(s:string):string;
