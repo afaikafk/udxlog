@@ -175,12 +175,7 @@ begin
     StartX:=MyPos(ADIFs[i],s,1);
     if StartX>0 then begin
       //depending on the dataname add specific length to startindex to get the start of the data length
-      case i of
-        1,11: Inc(StartX,9);
-        2,3,4,9: Inc(StartX,6);
-        0,5,6,7,8: Inc(StartX,10);
-        10: Inc(StartX,5);
-      end;
+      Inc(StartX,Length(ADIFs[i]));
       //read the data length until we reach the end of the '>'
       x:=StartX;
       n:='';
