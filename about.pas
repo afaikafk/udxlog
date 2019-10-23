@@ -49,6 +49,15 @@ begin
   lblAbout.Caption:=s;
 
   s:='';
+  s:=s+'v1.1.1 [ 23.10.2019 ]'+CrLf;
+  s:=s+'-Fixed qrz.com lookup'+CrLf;
+  s:=s+'-Fixed downloader of `wl_cty.dat` file'+CrLf;
+  s:=s+'-Fixed DXCC lookups'+CrLf;
+  s:=s+'-Fixed DX Cluster telnet message parsing'+CrLf;
+  s:=s+'-Fixed ADIF export feature'+CrLf;
+  s:=s+'-Fixed window layout saving for the new comment column'+CrLf;
+  s:=s+'+Added option to enter qrz.com login as lookups are now performed through the web api'+CrLf;
+  s:=s+CrLf;
   s:=s+'v1.1.0 [ 21.10.2019 ]'+CrLf;
   s:=s+'-Fixed a bunch of memory leaks'+CrLf;
   s:=s+'-Fixed various data corruption / data loss bugs due to improper index calculations'+CrLf;

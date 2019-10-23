@@ -5,6 +5,15 @@ Any suggestions you have, send to one of us.
 
 Changelog:
 
+v1.1.1 [ 23.10.2019 ]
+-Fixed qrz.com lookup
+-Fixed downloader of `wl_cty.dat` file
+-Fixed DXCC lookups
+-Fixed DX Cluster telnet message parsing
+-Fixed ADIF export feature
+-Fixed window layout saving for the new comment column
++Added option to enter qrz.com login as lookups are now performed through the web api
+
 v1.1.0 [ 21.10.2019 ]
 -Fixed a bunch of memory leaks
 -Fixed various data corruption / data loss bugs due to improper index calculations
