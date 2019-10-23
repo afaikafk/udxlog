@@ -72,6 +72,7 @@ end;
 
 procedure TfrmOptions.ReadConfig;
 var cIni:TIniFile;
+    i:integer;
 begin
   cIni:=TIniFile.Create(ChangeFileExt(Application.Exename,'.ini'));
   with cIni do begin
@@ -87,25 +88,13 @@ begin
       frmMain.Width:=ReadInteger('WindowSettings','Width',frmMain.Width);
     end;
     //logwin column widths
-    frmMain.lvList.Columns.Items[0].Width:=ReadInteger('WindowSettings','LogCol0Width',frmMain.lvList.Columns.Items[0].Width);
-    frmMain.lvList.Columns.Items[1].Width:=ReadInteger('WindowSettings','LogCol1Width',frmMain.lvList.Columns.Items[1].Width);
-    frmMain.lvList.Columns.Items[2].Width:=ReadInteger('WindowSettings','LogCol2Width',frmMain.lvList.Columns.Items[2].Width);
-    frmMain.lvList.Columns.Items[3].Width:=ReadInteger('WindowSettings','LogCol3Width',frmMain.lvList.Columns.Items[3].Width);
-    frmMain.lvList.Columns.Items[4].Width:=ReadInteger('WindowSettings','LogCol4Width',frmMain.lvList.Columns.Items[4].Width);
-    frmMain.lvList.Columns.Items[5].Width:=ReadInteger('WindowSettings','LogCol5Width',frmMain.lvList.Columns.Items[5].Width);
-    frmMain.lvList.Columns.Items[6].Width:=ReadInteger('WindowSettings','LogCol6Width',frmMain.lvList.Columns.Items[6].Width);
-    frmMain.lvList.Columns.Items[7].Width:=ReadInteger('WindowSettings','LogCol7Width',frmMain.lvList.Columns.Items[7].Width);
-    frmMain.lvList.Columns.Items[8].Width:=ReadInteger('WindowSettings','LogCol8Width',frmMain.lvList.Columns.Items[8].Width);
-    frmMain.lvList.Columns.Items[9].Width:=ReadInteger('WindowSettings','LogCol9Width',frmMain.lvList.Columns.Items[9].Width);
-    frmMain.lvList.Columns.Items[10].Width:=ReadInteger('WindowSettings','LogCol10Width',frmMain.lvList.Columns.Items[10].Width);
-    frmMain.lvList.Columns.Items[11].Width:=ReadInteger('WindowSettings','LogCol11Width',frmMain.lvList.Columns.Items[11].Width);
-    frmMain.lvList.Columns.Items[12].Width:=ReadInteger('WindowSettings','LogCol12Width',frmMain.lvList.Columns.Items[12].Width);
+    for i:=0 to frmMain.lvList.Columns.Count-1 do begin
+      frmMain.lvList.Columns.Items[i].Width:=ReadInteger('WindowSettings','LogCol'+IntToStr(i)+'Width',frmMain.lvList.Columns.Items[i].Width);
+    end;
     //dxdisplay column widths
-    frmMain.lvDXDisplay.Columns.Items[0].Width:=ReadInteger('WindowSettings','DXDCol0Width',frmMain.lvDXDisplay.Columns.Items[0].Width);
-    frmMain.lvDXDisplay.Columns.Items[1].Width:=ReadInteger('WindowSettings','DXDCol1Width',frmMain.lvDXDisplay.Columns.Items[1].Width);
-    frmMain.lvDXDisplay.Columns.Items[2].Width:=ReadInteger('WindowSettings','DXDCol2Width',frmMain.lvDXDisplay.Columns.Items[2].Width);
-    frmMain.lvDXDisplay.Columns.Items[3].Width:=ReadInteger('WindowSettings','DXDCol3Width',frmMain.lvDXDisplay.Columns.Items[3].Width);
-    frmMain.lvDXDisplay.Columns.Items[4].Width:=ReadInteger('WindowSettings','DXDCol4Width',frmMain.lvDXDisplay.Columns.Items[4].Width);
+    for i:=0 to frmMain.lvDXDisplay.Columns.Count-1 do begin
+      frmMain.lvDXDisplay.Columns.Items[i].Width:=ReadInteger('WindowSettings','DXDCol'+IntToStr(i)+'Width',frmMain.lvDXDisplay.Columns.Items[i].Width);
+    end;
     //dx terminal settings
     if ReadBool('DXTerminalSettings','StartMaximized',False) then frmDXTerminal.WindowState:=wsMaximized
     else begin
@@ -171,41 +160,27 @@ end;
 
 procedure TfrmOptions.WriteWindowSettings;
 var cIni:TIniFile;
-    Maximized:Boolean;
+    i:integer;
 begin
   cIni:=TIniFile.Create(ChangeFileExt(Application.Exename,'.ini'));
   with cIni do begin
-    Maximized:=False;
-    if frmMain.WindowState=wsMaximized then Maximized:=True;
-    WriteBool('WindowSettings','StartMaximized',Maximized);
+    WriteBool('WindowSettings','StartMaximized',(frmMain.WindowState=wsMaximized));
     WriteInteger('WindowSettings','Top',frmMain.Top);
     WriteInteger('WindowSettings','Left',frmMain.Left);
     WriteInteger('WindowSettings','Height',frmMain.Height);
     WriteInteger('WindowSettings','Width',frmMain.Width);
-    WriteInteger('WindowSettings','LogCol0Width',frmMain.lvList.Columns.Items[0].Width);
-    WriteInteger('WindowSettings','LogCol1Width',frmMain.lvList.Columns.Items[1].Width);
-    WriteInteger('WindowSettings','LogCol2Width',frmMain.lvList.Columns.Items[2].Width);
-    WriteInteger('WindowSettings','LogCol3Width',frmMain.lvList.Columns.Items[3].Width);
-    WriteInteger('WindowSettings','LogCol4Width',frmMain.lvList.Columns.Items[4].Width);
-    WriteInteger('WindowSettings','LogCol5Width',frmMain.lvList.Columns.Items[5].Width);
-    WriteInteger('WindowSettings','LogCol6Width',frmMain.lvList.Columns.Items[6].Width);
-    WriteInteger('WindowSettings','LogCol7Width',frmMain.lvList.Columns.Items[7].Width);
-    WriteInteger('WindowSettings','LogCol8Width',frmMain.lvList.Columns.Items[8].Width);
-    WriteInteger('WindowSettings','LogCol9Width',frmMain.lvList.Columns.Items[9].Width);
-    WriteInteger('WindowSettings','LogCol10Width',frmMain.lvList.Columns.Items[10].Width);
-    WriteInteger('WindowSettings','LogCol11Width',frmMain.lvList.Columns.Items[11].Width);
-    WriteInteger('WindowSettings','LogCol12Width',frmMain.lvList.Columns.Items[12].Width);
+
+    for i:=0 to frmMain.lvList.Columns.Count-1 do begin
+      WriteInteger('WindowSettings','LogCol'+IntToStr(i)+'Width',frmMain.lvList.Columns.Items[i].Width);
+    end;
 
     WriteBool('WindowSettings','DXCluster',frmMain.pmtDXCluster.Checked);
-    WriteInteger('WindowSettings','DXDCol0Width',frmMain.lvDXDisplay.Columns.Items[0].Width);
-    WriteInteger('WindowSettings','DXDCol1Width',frmMain.lvDXDisplay.Columns.Items[1].Width);
-    WriteInteger('WindowSettings','DXDCol2Width',frmMain.lvDXDisplay.Columns.Items[2].Width);
-    WriteInteger('WindowSettings','DXDCol3Width',frmMain.lvDXDisplay.Columns.Items[3].Width);
-    WriteInteger('WindowSettings','DXDCol4Width',frmMain.lvDXDisplay.Columns.Items[4].Width);
+
+    for i:=0 to frmMain.lvDXDisplay.Columns.Count-1 do begin
+      WriteInteger('WindowSettings','DXDCol'+IntToStr(i)+'Width',frmMain.lvDXDisplay.Columns.Items[i].Width);
+    end;
     //dx terminal settings
-    Maximized:=False;
-    if frmDXTerminal.WindowState=wsMaximized then Maximized:=True;
-    WriteBool('DXTerminalSettings','StartMaximized',Maximized);
+    WriteBool('DXTerminalSettings','StartMaximized',(frmDXTerminal.WindowState=wsMaximized));
     WriteInteger('DXTerminalSettings','Top',frmDXTerminal.Top);
     WriteInteger('DXTerminalSettings','Left',frmDXTerminal.Left);
     WriteInteger('DXTerminalSettings','Height',frmDXTerminal.Height);
