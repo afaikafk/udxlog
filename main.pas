@@ -459,7 +459,7 @@ begin
     if Stop=0 then Stop:=Length(Buffer)+1;
     while Start<=Length(Buffer) do begin
       mmTerminal.Lines.Strings[mmTerminal.Lines.Count-1]:=mmTerminal.Lines.Strings[mmTerminal.Lines.Count-1]+Copy(Buffer,Start,Stop-Start);
-      if Buffer[Stop]=CR then begin
+      if ((Stop<=Length(Buffer)) and (Buffer[Stop]=CR)) then begin
         mmTerminal.Lines.Add('');
         {$IFNDEF Linux}
         SendMessage(mmTerminal.Handle,WM_KEYDOWN,VK_UP,1);
@@ -469,7 +469,7 @@ begin
       if Start>Length(Buffer) then Break;
       if Buffer[Start]=LF then Start:=Start+1;
       Stop:=Start;
-      while (Buffer[Stop]<>CR) and (Stop<=Length(Buffer)) do Stop:=Stop+1;
+      while ((Stop<=Length(Buffer)) and (Buffer[Stop]<>CR)) do Stop:=Stop+1;
     end;
     if (Buffer[1]='D') and (Buffer[2]='X') then DisplayNews(Buffer);
     if frmDXTerminal.Visible then eCommand.SetFocus
