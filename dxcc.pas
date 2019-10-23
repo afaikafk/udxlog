@@ -6,7 +6,7 @@ interface
 
 uses
   LCLIntf, LCLType, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, StdCtrls, StrUtils, ComCtrls;
+  Dialogs, StdCtrls, StrUtils, ComCtrls, math;
 
 type
   CheckResult = record
@@ -95,7 +95,7 @@ begin
   Result:=False;
   FS:=FindSign;
   while (Length(FS)>Length(Base)-1) and (Result=False) do begin
-    l:=Length(FS);
+    l:=Min(Length(FS), Length(Base));
     s:='';
     for i:=1 to l do s:=s+Base[i];
     if AnsiCompareText(s,FS)=0 then begin
