@@ -1,11 +1,11 @@
 object frmMain: TfrmMain
-  Left = 560
-  Height = 892
-  Top = 7
+  Left = 450
+  Height = 899
+  Top = 21
   Width = 1138
   Anchors = []
   Caption = 'frmMain'
-  ClientHeight = 867
+  ClientHeight = 874
   ClientWidth = 1138
   Color = clBtnFace
   DesignTimePPI = 120
@@ -17,9 +17,10 @@ object frmMain: TfrmMain
   OnClose = FormClose
   OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate
+  OnResize = FormResize
   OnShow = FormShow
   Position = poDesktopCenter
-  LCLVersion = '2.0.4.0'
+  LCLVersion = '2.0.6.0'
   object pTBar: TPanel
     Left = 0
     Height = 32
@@ -32,7 +33,7 @@ object frmMain: TfrmMain
     Font.Height = -14
     Font.Name = 'Tahoma'
     ParentFont = False
-    TabOrder = 1
+    TabOrder = 0
     object sbSave: TSpeedButton
       Left = 98
       Height = 28
@@ -509,7 +510,7 @@ object frmMain: TfrmMain
     Font.Name = 'Tahoma'
     Font.Style = [fsBold]
     ParentFont = False
-    TabOrder = 2
+    TabOrder = 1
     object sbOpen: TSpeedButton
       Left = 122
       Height = 26
@@ -637,7 +638,7 @@ object frmMain: TfrmMain
     Font.Name = 'Tahoma'
     Font.Style = [fsBold]
     ParentFont = False
-    TabOrder = 3
+    TabOrder = 2
     object sbSearch: TSpeedButton
       Left = 98
       Height = 26
@@ -734,7 +735,7 @@ object frmMain: TfrmMain
     Font.Name = 'Tahoma'
     Font.Style = [fsBold]
     ParentFont = False
-    TabOrder = 4
+    TabOrder = 3
     object lblQSLs: TLabel
       Left = 8
       Height = 16
@@ -926,86 +927,6 @@ object frmMain: TfrmMain
       TabOrder = 11
     end
   end
-  object lvList: TListView
-    AnchorSideLeft.Control = gbSearch
-    AnchorSideLeft.Side = asrBottom
-    AnchorSideTop.Control = gbQuickInput
-    AnchorSideTop.Side = asrBottom
-    AnchorSideRight.Control = Owner
-    AnchorSideRight.Side = asrBottom
-    AnchorSideBottom.Control = gbSendDXSpot
-    Left = 221
-    Height = 562
-    Top = 124
-    Width = 907
-    Anchors = [akTop, akLeft, akRight, akBottom]
-    BorderSpacing.Left = 10
-    BorderSpacing.Top = 10
-    BorderSpacing.Right = 10
-    BorderSpacing.Bottom = 10
-    Columns = <    
-      item
-        Caption = 'No.'
-        Width = 94
-      end    
-      item
-        Caption = 'Date'
-        Width = 85
-      end    
-      item
-        Caption = 'UTC'
-      end    
-      item
-        Caption = 'MHz'
-        Width = 62
-      end    
-      item
-        Caption = 'Mode'
-        Width = 62
-      end    
-      item
-        Caption = 'Callsign'
-        Width = 81
-      end    
-      item
-        Caption = 'RSTs'
-      end    
-      item
-        Caption = 'RSTr'
-      end    
-      item
-        Caption = 'QSLs'
-      end    
-      item
-        Caption = 'QSLr'
-      end    
-      item
-        Caption = 'Name'
-        Width = 125
-      end    
-      item
-        Caption = 'QTH'
-        Width = 100
-      end    
-      item
-        Caption = 'Comment'
-        Width = 200
-      end>
-    Font.Color = clWindowText
-    Font.Height = -14
-    Font.Name = 'Tahoma'
-    GridLines = True
-    MultiSelect = True
-    ParentFont = False
-    PopupMenu = pmTools
-    ReadOnly = True
-    RowSelect = True
-    TabOrder = 0
-    ViewStyle = vsReport
-    OnColumnClick = lvListColumnClick
-    OnDblClick = lvListDblClick
-    OnSelectItem = lvListSelectItem
-  end
   object sgData: TStringGrid
     Left = 96
     Height = 29
@@ -1022,7 +943,7 @@ object frmMain: TfrmMain
     ParentFont = False
     RowCount = 0
     ScrollBars = ssNone
-    TabOrder = 5
+    TabOrder = 4
     TitleFont.Color = clWindowText
     TitleFont.Height = -14
     TitleFont.Name = 'Tahoma'
@@ -1041,7 +962,7 @@ object frmMain: TfrmMain
     Font.Name = 'Tahoma'
     Font.Style = [fsBold]
     ParentFont = False
-    TabOrder = 6
+    TabOrder = 5
     object lblCallsign: TLabel
       Left = 9
       Height = 17
@@ -1255,7 +1176,7 @@ object frmMain: TfrmMain
     Font.Name = 'Tahoma'
     Font.Style = [fsBold]
     ParentFont = False
-    TabOrder = 7
+    TabOrder = 6
     object sbExpandDXCC: TSpeedButton
       Left = 368
       Height = 26
@@ -1307,232 +1228,375 @@ object frmMain: TfrmMain
       ViewStyle = vsReport
     end
   end
-  object gbDXDisplay: TGroupBox
-    Left = 509
-    Height = 164
-    Top = 696
-    Width = 619
-    Anchors = [akLeft, akRight, akBottom]
-    Caption = 'DX Display'
-    ClientHeight = 142
-    ClientWidth = 615
-    Font.Color = clWindowText
-    Font.Height = -14
-    Font.Name = 'Tahoma'
-    Font.Style = [fsBold]
-    ParentFont = False
-    TabOrder = 8
-    object lvDXDisplay: TListView
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Side = asrBottom
-      Left = 8
-      Height = 127
-      Top = 8
-      Width = 600
-      Anchors = [akTop, akLeft, akRight, akBottom]
-      Columns = <      
-        item
-          Caption = 'Spotter'
-          Width = 81
-        end      
-        item
-          Caption = 'Freq.'
-          Width = 81
-        end      
-        item
-          Caption = 'DX'
-          Width = 81
-        end      
-        item
-          Caption = 'Comment'
-          Width = 238
-        end      
-        item
-          Caption = 'Time'
-          Width = 81
-        end>
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      GridLines = True
-      ParentFont = False
-      PopupMenu = pmDXCluster
-      ReadOnly = True
-      TabOrder = 0
-      ViewStyle = vsReport
+  object psMainAreaSplitter: TPairSplitter
+    AnchorSideLeft.Control = gbSearch
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = gbQuickInput
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Owner
+    AnchorSideBottom.Side = asrBottom
+    Cursor = crVSplit
+    Left = 221
+    Height = 740
+    Top = 124
+    Width = 907
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    BorderSpacing.Around = 10
+    Position = 562
+    SplitterType = pstVertical
+    object pssDXLog: TPairSplitterSide
+      Cursor = crArrow
+      Left = 0
+      Height = 562
+      Top = 0
+      Width = 907
+      ClientWidth = 907
+      ClientHeight = 562
+      object lvList: TListView
+        AnchorSideLeft.Control = pssDXLog
+        AnchorSideTop.Control = pssDXLog
+        AnchorSideRight.Control = pssDXLog
+        AnchorSideRight.Side = asrBottom
+        AnchorSideBottom.Control = pssDXLog
+        AnchorSideBottom.Side = asrBottom
+        Left = 0
+        Height = 562
+        Top = 0
+        Width = 907
+        Anchors = [akTop, akLeft, akRight, akBottom]
+        Columns = <        
+          item
+            Caption = 'No.'
+            Width = 94
+          end        
+          item
+            Caption = 'Date'
+            Width = 85
+          end        
+          item
+            Caption = 'UTC'
+          end        
+          item
+            Caption = 'MHz'
+            Width = 62
+          end        
+          item
+            Caption = 'Mode'
+            Width = 62
+          end        
+          item
+            Caption = 'Callsign'
+            Width = 81
+          end        
+          item
+            Caption = 'RSTs'
+          end        
+          item
+            Caption = 'RSTr'
+          end        
+          item
+            Caption = 'QSLs'
+          end        
+          item
+            Caption = 'QSLr'
+          end        
+          item
+            Caption = 'Name'
+            Width = 125
+          end        
+          item
+            Caption = 'QTH'
+            Width = 100
+          end        
+          item
+            Caption = 'Comment'
+            Width = 200
+          end>
+        Font.Color = clWindowText
+        Font.Height = -14
+        Font.Name = 'Tahoma'
+        GridLines = True
+        MultiSelect = True
+        ParentFont = False
+        PopupMenu = pmTools
+        ReadOnly = True
+        RowSelect = True
+        TabOrder = 0
+        ViewStyle = vsReport
+        OnColumnClick = lvListColumnClick
+        OnDblClick = lvListDblClick
+        OnSelectItem = lvListSelectItem
+      end
     end
-  end
-  object gbSendDXSpot: TGroupBox
-    Left = 219
-    Height = 164
-    Top = 696
-    Width = 282
-    Anchors = [akLeft, akBottom]
-    Caption = 'Send DX Spot'
-    ClientHeight = 142
-    ClientWidth = 278
-    Font.Color = clWindowText
-    Font.Height = -14
-    Font.Name = 'Tahoma'
-    Font.Style = [fsBold]
-    ParentFont = False
-    TabOrder = 9
-    object lblSpotFreq: TLabel
-      Left = 8
-      Height = 17
-      Top = 11
-      Width = 73
-      Caption = 'Freq.[KHz]: '
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      ParentColor = False
-      ParentFont = False
-    end
-    object lblSpotDX: TLabel
-      Left = 8
-      Height = 17
-      Top = 45
-      Width = 53
-      Caption = 'Callsign: '
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      ParentColor = False
-      ParentFont = False
-    end
-    object lbxSpotComment: TLabel
-      Left = 8
-      Height = 17
-      Top = 79
-      Width = 70
-      Caption = 'Comment: '
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      ParentColor = False
-      ParentFont = False
-    end
-    object sbDXSend: TSpeedButton
-      Left = 118
-      Height = 26
-      Top = 109
-      Width = 72
-      Caption = 'Send'
-      Flat = True
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      Glyph.Data = {
-        36030000424D3603000000000000360000002800000010000000100000000100
-        1800000000000003000000000000000000000000000000000000C8C8C8C8C8C8
-        C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C6C6C6B7B7B79C9C9C8B8B8B9494
-        94A8A8A8BCBCBCC6C6C6C8C8C8C8C8C8C8C8C8C8C8C8C7C7C7C4C4C4C1C1C1C0
-        C0C0B9BAB9729A763F954D4A76515767577E7E7EA5A5A5C1C1C1C8C8C8C8C8C8
-        C7C7C7C1C1C1B5B5B5A8A8A89E9E9E9B9B9B77947A3EC95D49E97347DE6F3EB2
-        59516A53959595BDBDBDC8C8C8C7C7C7BDBDBDA6A6A691898691756C90746B83
-        6C6776755721D14A3BDD5F48E9735AFA8B407244909090BBBBBBC7C7C7BFBFBF
-        ABA09CCA8A74E18261DD5C39F89570FB8D708276320DBF2D30D3503BDD6048E8
-        723E6D41848484AFAFAFC4C4C4B8A9A4E69475FCA984F39A74D6522FF0785782
-        A14F10B22417BE2D25CA4030D3503DE0623569397070709C9C9CC0BCBBE59D80
-        FCB08BFEC39CF7B18BDD6541E3593A777E2E1FD3491DC33517BE2D25C94131D5
-        522EBF4A448049A3A3A3CCAFA3FCB08BFEC59FFFD5AEEA8D68E27450E26F4CE2
-        664561A84B39E86B16BD2C17BF2E23CC4130B3467D997FBCBCBCE1AD95FEC29C
-        FECDA6F1A37EDD6642E2734EEC9672FAAC8ABF5A2F50D06B40EC7009BE25278B
-        2B7A867BB5B5B5C7C7C7EAB598FDC59EE88762DB5E3BDD6440E8916CF8C9A4FC
-        D3ADE96B4B9C75394CDA756C8A36895842919191BBBBBBC8C8C8ECBDA1EC926D
-        E06E4AEB8F6AEC926DF1B792FEEBC5FEE1BCF9C29CDB5C39C25B30DB52319D5C
-        4D9C9C9CC0C0C0C8C8C8E3C1ACE57D58E37753EA8F6AF1A37DEA8C68F2BF9BFF
-        ECC6FAC8A2DF6A47E05D3BD956338E6F67AAAAAAC4C4C4C8C8C8CEBEB7DC6340
-        E37954E37652E6845FED9773EFAB86F1AF8AEFA17BE57F5BD95936CB54359D94
-        92BBBBBBC7C7C7C8C8C8C8C7C7D4846CE06C48E47955E27450E27551E78762E1
-        6F4ADF6C47F9BD96E88C68AB8076B7B7B7C5C5C5C8C8C8C8C8C8C8C8C8C8C4C3
-        D3826ADB5D3ADC613DDD6542E06D49E1734EE27551F4C09DBDA89DBABABAC5C5
-        C5C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8CCA99FD2866ED76646DD7857CC
-        6C51CD927EC3BBB5C1C1C1C7C7C7C8C8C8C8C8C8C8C8C8C8C8C8
-      }
-      OnClick = sbDXSendClick
-      ParentFont = False
-    end
-    object sbDXClear: TSpeedButton
-      Left = 198
-      Height = 26
-      Top = 109
-      Width = 72
-      Caption = 'Clear'
-      Flat = True
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      Glyph.Data = {
-        36030000424D3603000000000000360000002800000010000000100000000100
-        1800000000000003000000000000000000000000000000000000C8C8C8C7C7C7
-        BDBDBDA1A1A18282827474747D7D7D939393AEAEAEC0C0C0C6C6C6C8C8C8C8C8
-        C8C8C8C8C8C8C8C8C8C8C7C7C7BDBDBD8898881D932617A72A2298313C6D4064
-        6664808080A3A3A3BFBFBFC8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C0C0C08C9D8D
-        28A83921CB3C24CA3F31D75138D75B349745516251878787B5B5B5C8C8C8C8C8
-        C8C8C8C8C8C8C8C8C8C89FAE9F45BD624FE97B45DF6D46E76E40E06649E77258
-        F98940B35B7F7F7FA3A3A3B5B5B5BCBCBCC2C2C2C6C6C6C8C8C85BAB6858F187
-        4CDB742D873833944035D6574DEF795EF890478A517376737B7B7B8686869292
-        92A1A1A1B5B5B5C4C4C451AA5E47D86E66FF9B3DAA555C5F5C497D4D1EAC3042
-        914D3186361E8C272C7C32396C3B516552727372989898BCBCBC66A86E3CCF5E
-        53E77E52EB7C4394565F8471277F2D5A765A26BE3F13C12915BA281ABE301CB0
-        303278378A8A8AB8B8B8A6B8A62ABA433ACB5B4DE37548D96D51D7762A9B394E
-        6F5137C75518C02E1BC13221C83C26C940366C397D7D7DADADADC8C8C86BA36F
-        1BB02F35C5523BD05B30C54924AF3744654442B0592BD1491DC33627CB422ED1
-        4D2B8135686868959595C8C8C893AC9311961D34C54F33C64D28BA3C1EAE2E37
-        6638489C593EE06431D45138D85A36D85739D65B3E66417F7F7FC8C8C8539D57
-        17AF2925B13B26B23A1EAD2E109F1A3283384F865845DA6B1D9E2C31CF4F42E0
-        6748EB73339D46737373C8C8C8B1BDB17AA57C59A66343AB542BA33E1E9A2D52
-        915B499D5B3BC56129883C1DA12D49EA734FEE7B3DC45D737373C8C8C8C8C8C8
-        C8C8C8C8C8C8C0C4C0B5C2B7A8BDAB449D4F4EE28148E18532C46819A23241DC
-        665DFB8E44CE67858585C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8BFC3BF2E
-        A03818B6302AB8561AAA3C048B0E3FD36267FF9C4BB162A6A6A6C8C8C8C8C8C8
-        C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8B3BEB348A55124BA3C26B53E20A8325BF6
-        8B52BC6D9DA79FBFBFBFC8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8
-        C8C8C8C8C889B38D5EAD6953AE635EAE6DABB5ADC1C1C1C7C7C7
-      }
-      OnClick = sbDXClearClick
-      ParentFont = False
-    end
-    object eSpotFreq: TEdit
-      Left = 89
-      Height = 25
-      Hint = 'Input format: xx.x (ie.: 14100.5)'
-      Top = 8
-      Width = 181
-      AutoSize = False
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      ParentFont = False
-      ParentShowHint = False
-      ShowHint = True
-      TabOrder = 0
-    end
-    object eSpotDX: TEdit
-      Left = 89
-      Height = 25
-      Top = 41
-      Width = 181
-      AutoSize = False
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      ParentFont = False
-      TabOrder = 1
-    end
-    object eSpotComment: TEdit
-      Left = 89
-      Height = 25
-      Top = 75
-      Width = 181
-      AutoSize = False
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      ParentFont = False
-      TabOrder = 2
+    object pssDXCluster: TPairSplitterSide
+      Cursor = crArrow
+      Left = 0
+      Height = 173
+      Top = 567
+      Width = 907
+      ClientWidth = 907
+      ClientHeight = 173
+      object gbDXDisplay: TGroupBox
+        AnchorSideLeft.Control = gbSendDXSpot
+        AnchorSideLeft.Side = asrBottom
+        AnchorSideTop.Control = pssDXCluster
+        AnchorSideRight.Control = pssDXCluster
+        AnchorSideRight.Side = asrBottom
+        AnchorSideBottom.Control = pssDXCluster
+        AnchorSideBottom.Side = asrBottom
+        Left = 288
+        Height = 173
+        Top = 0
+        Width = 619
+        Anchors = [akTop, akLeft, akRight, akBottom]
+        Caption = 'DX Display'
+        ClientHeight = 151
+        ClientWidth = 615
+        Font.Color = clWindowText
+        Font.Height = -14
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 0
+        object lvDXDisplay: TListView
+          AnchorSideLeft.Control = gbDXDisplay
+          AnchorSideTop.Control = gbDXDisplay
+          AnchorSideRight.Control = gbDXDisplay
+          AnchorSideRight.Side = asrBottom
+          AnchorSideBottom.Control = gbDXDisplay
+          AnchorSideBottom.Side = asrBottom
+          Left = 5
+          Height = 141
+          Top = 5
+          Width = 605
+          Anchors = [akTop, akLeft, akRight, akBottom]
+          BorderSpacing.Left = 5
+          BorderSpacing.Top = 5
+          BorderSpacing.Right = 5
+          BorderSpacing.Bottom = 5
+          Columns = <          
+            item
+              Caption = 'Spotter'
+              Width = 81
+            end          
+            item
+              Caption = 'Freq.'
+              Width = 81
+            end          
+            item
+              Caption = 'DX'
+              Width = 81
+            end          
+            item
+              Caption = 'Comment'
+              Width = 238
+            end          
+            item
+              Caption = 'Time'
+              Width = 81
+            end>
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Tahoma'
+          GridLines = True
+          ParentFont = False
+          PopupMenu = pmDXCluster
+          ReadOnly = True
+          TabOrder = 0
+          ViewStyle = vsReport
+        end
+      end
+      object pSendDXSpot: TPanel
+        AnchorSideLeft.Control = pssDXCluster
+        AnchorSideTop.Control = pssDXCluster
+        AnchorSideBottom.Control = pssDXCluster
+        AnchorSideBottom.Side = asrBottom
+        Left = 0
+        Height = 173
+        Top = 0
+        Width = 288
+        Anchors = [akTop, akLeft, akBottom]
+        BevelOuter = bvNone
+        ClientHeight = 173
+        ClientWidth = 288
+        TabOrder = 1
+        object gbSendDXSpot: TGroupBox
+          AnchorSideLeft.Control = pSendDXSpot
+          AnchorSideTop.Control = pSendDXSpot
+          Left = 0
+          Height = 160
+          Top = 0
+          Width = 282
+          Caption = 'Send DX Spot'
+          ClientHeight = 138
+          ClientWidth = 278
+          Font.Color = clWindowText
+          Font.Height = -14
+          Font.Name = 'Tahoma'
+          Font.Style = [fsBold]
+          ParentFont = False
+          TabOrder = 0
+          object lblSpotFreq: TLabel
+            Left = 8
+            Height = 17
+            Top = 9
+            Width = 73
+            Caption = 'Freq.[KHz]: '
+            Font.Color = clWindowText
+            Font.Height = -14
+            Font.Name = 'Tahoma'
+            ParentColor = False
+            ParentFont = False
+          end
+          object lblSpotDX: TLabel
+            Left = 8
+            Height = 17
+            Top = 39
+            Width = 53
+            Caption = 'Callsign: '
+            Font.Color = clWindowText
+            Font.Height = -14
+            Font.Name = 'Tahoma'
+            ParentColor = False
+            ParentFont = False
+          end
+          object lbxSpotComment: TLabel
+            Left = 8
+            Height = 17
+            Top = 69
+            Width = 70
+            Caption = 'Comment: '
+            Font.Color = clWindowText
+            Font.Height = -14
+            Font.Name = 'Tahoma'
+            ParentColor = False
+            ParentFont = False
+          end
+          object sbDXSend: TSpeedButton
+            Left = 120
+            Height = 26
+            Top = 101
+            Width = 72
+            Caption = 'Send'
+            Flat = True
+            Font.Color = clWindowText
+            Font.Height = -14
+            Font.Name = 'Tahoma'
+            Glyph.Data = {
+              36030000424D3603000000000000360000002800000010000000100000000100
+              1800000000000003000000000000000000000000000000000000C8C8C8C8C8C8
+              C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C6C6C6B7B7B79C9C9C8B8B8B9494
+              94A8A8A8BCBCBCC6C6C6C8C8C8C8C8C8C8C8C8C8C8C8C7C7C7C4C4C4C1C1C1C0
+              C0C0B9BAB9729A763F954D4A76515767577E7E7EA5A5A5C1C1C1C8C8C8C8C8C8
+              C7C7C7C1C1C1B5B5B5A8A8A89E9E9E9B9B9B77947A3EC95D49E97347DE6F3EB2
+              59516A53959595BDBDBDC8C8C8C7C7C7BDBDBDA6A6A691898691756C90746B83
+              6C6776755721D14A3BDD5F48E9735AFA8B407244909090BBBBBBC7C7C7BFBFBF
+              ABA09CCA8A74E18261DD5C39F89570FB8D708276320DBF2D30D3503BDD6048E8
+              723E6D41848484AFAFAFC4C4C4B8A9A4E69475FCA984F39A74D6522FF0785782
+              A14F10B22417BE2D25CA4030D3503DE0623569397070709C9C9CC0BCBBE59D80
+              FCB08BFEC39CF7B18BDD6541E3593A777E2E1FD3491DC33517BE2D25C94131D5
+              522EBF4A448049A3A3A3CCAFA3FCB08BFEC59FFFD5AEEA8D68E27450E26F4CE2
+              664561A84B39E86B16BD2C17BF2E23CC4130B3467D997FBCBCBCE1AD95FEC29C
+              FECDA6F1A37EDD6642E2734EEC9672FAAC8ABF5A2F50D06B40EC7009BE25278B
+              2B7A867BB5B5B5C7C7C7EAB598FDC59EE88762DB5E3BDD6440E8916CF8C9A4FC
+              D3ADE96B4B9C75394CDA756C8A36895842919191BBBBBBC8C8C8ECBDA1EC926D
+              E06E4AEB8F6AEC926DF1B792FEEBC5FEE1BCF9C29CDB5C39C25B30DB52319D5C
+              4D9C9C9CC0C0C0C8C8C8E3C1ACE57D58E37753EA8F6AF1A37DEA8C68F2BF9BFF
+              ECC6FAC8A2DF6A47E05D3BD956338E6F67AAAAAAC4C4C4C8C8C8CEBEB7DC6340
+              E37954E37652E6845FED9773EFAB86F1AF8AEFA17BE57F5BD95936CB54359D94
+              92BBBBBBC7C7C7C8C8C8C8C7C7D4846CE06C48E47955E27450E27551E78762E1
+              6F4ADF6C47F9BD96E88C68AB8076B7B7B7C5C5C5C8C8C8C8C8C8C8C8C8C8C4C3
+              D3826ADB5D3ADC613DDD6542E06D49E1734EE27551F4C09DBDA89DBABABAC5C5
+              C5C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8CCA99FD2866ED76646DD7857CC
+              6C51CD927EC3BBB5C1C1C1C7C7C7C8C8C8C8C8C8C8C8C8C8C8C8
+            }
+            OnClick = sbDXSendClick
+            ParentFont = False
+          end
+          object sbDXClear: TSpeedButton
+            Left = 200
+            Height = 26
+            Top = 101
+            Width = 72
+            Caption = 'Clear'
+            Flat = True
+            Font.Color = clWindowText
+            Font.Height = -14
+            Font.Name = 'Tahoma'
+            Glyph.Data = {
+              36030000424D3603000000000000360000002800000010000000100000000100
+              1800000000000003000000000000000000000000000000000000C8C8C8C7C7C7
+              BDBDBDA1A1A18282827474747D7D7D939393AEAEAEC0C0C0C6C6C6C8C8C8C8C8
+              C8C8C8C8C8C8C8C8C8C8C7C7C7BDBDBD8898881D932617A72A2298313C6D4064
+              6664808080A3A3A3BFBFBFC8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C0C0C08C9D8D
+              28A83921CB3C24CA3F31D75138D75B349745516251878787B5B5B5C8C8C8C8C8
+              C8C8C8C8C8C8C8C8C8C89FAE9F45BD624FE97B45DF6D46E76E40E06649E77258
+              F98940B35B7F7F7FA3A3A3B5B5B5BCBCBCC2C2C2C6C6C6C8C8C85BAB6858F187
+              4CDB742D873833944035D6574DEF795EF890478A517376737B7B7B8686869292
+              92A1A1A1B5B5B5C4C4C451AA5E47D86E66FF9B3DAA555C5F5C497D4D1EAC3042
+              914D3186361E8C272C7C32396C3B516552727372989898BCBCBC66A86E3CCF5E
+              53E77E52EB7C4394565F8471277F2D5A765A26BE3F13C12915BA281ABE301CB0
+              303278378A8A8AB8B8B8A6B8A62ABA433ACB5B4DE37548D96D51D7762A9B394E
+              6F5137C75518C02E1BC13221C83C26C940366C397D7D7DADADADC8C8C86BA36F
+              1BB02F35C5523BD05B30C54924AF3744654442B0592BD1491DC33627CB422ED1
+              4D2B8135686868959595C8C8C893AC9311961D34C54F33C64D28BA3C1EAE2E37
+              6638489C593EE06431D45138D85A36D85739D65B3E66417F7F7FC8C8C8539D57
+              17AF2925B13B26B23A1EAD2E109F1A3283384F865845DA6B1D9E2C31CF4F42E0
+              6748EB73339D46737373C8C8C8B1BDB17AA57C59A66343AB542BA33E1E9A2D52
+              915B499D5B3BC56129883C1DA12D49EA734FEE7B3DC45D737373C8C8C8C8C8C8
+              C8C8C8C8C8C8C0C4C0B5C2B7A8BDAB449D4F4EE28148E18532C46819A23241DC
+              665DFB8E44CE67858585C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8BFC3BF2E
+              A03818B6302AB8561AAA3C048B0E3FD36267FF9C4BB162A6A6A6C8C8C8C8C8C8
+              C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8B3BEB348A55124BA3C26B53E20A8325BF6
+              8B52BC6D9DA79FBFBFBFC8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8
+              C8C8C8C8C889B38D5EAD6953AE635EAE6DABB5ADC1C1C1C7C7C7
+            }
+            OnClick = sbDXClearClick
+            ParentFont = False
+          end
+          object eSpotFreq: TEdit
+            Left = 81
+            Height = 25
+            Hint = 'Input format: xx.x (ie.: 14100.5)'
+            Top = 5
+            Width = 191
+            AutoSize = False
+            Font.Color = clWindowText
+            Font.Height = -14
+            Font.Name = 'Tahoma'
+            ParentFont = False
+            ParentShowHint = False
+            ShowHint = True
+            TabOrder = 0
+          end
+          object eSpotDX: TEdit
+            Left = 81
+            Height = 25
+            Top = 35
+            Width = 191
+            AutoSize = False
+            Font.Color = clWindowText
+            Font.Height = -14
+            Font.Name = 'Tahoma'
+            ParentFont = False
+            TabOrder = 1
+          end
+          object eSpotComment: TEdit
+            Left = 81
+            Height = 25
+            Top = 65
+            Width = 191
+            AutoSize = False
+            Font.Color = clWindowText
+            Font.Height = -14
+            Font.Name = 'Tahoma'
+            ParentFont = False
+            TabOrder = 2
+          end
+        end
+      end
     end
   end
   object mmMain: TMainMenu

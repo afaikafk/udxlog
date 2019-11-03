@@ -79,6 +79,8 @@ begin
     //main form settings
     frmMain.pmtDXCluster.Checked:=ReadBool('WindowSettings','DXCluster',False);
     frmMain.ShowDXCluster(frmMain.pmtDXCluster.Checked);
+    frmMain.pssDXLog.Height:=ReadInteger('WindowSettings','DXLogHeight',frmMain.pssDXLog.Height);
+    frmMain.pssDXCluster.Height:=ReadInteger('WindowSettings','DXClusterHeight',frmMain.pssDXCluster.Height);
     if ReadBool('WindowSettings','StartMaximized',False) then frmMain.WindowState:=wsMaximized
     else begin
       frmMain.WindowState:=wsNormal;
@@ -175,6 +177,8 @@ begin
     end;
 
     WriteBool('WindowSettings','DXCluster',frmMain.pmtDXCluster.Checked);
+    WriteInteger('WindowSettings','DXLogHeight',frmMain.pssDXLog.Height);
+    WriteInteger('WindowSettings','DXClusterHeight',frmMain.pssDXCluster.Height);
 
     for i:=0 to frmMain.lvDXDisplay.Columns.Count-1 do begin
       WriteInteger('WindowSettings','DXDCol'+IntToStr(i)+'Width',frmMain.lvDXDisplay.Columns.Items[i].Width);

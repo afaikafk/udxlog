@@ -5,9 +5,10 @@ unit main;
 interface
 
 uses
-  LCLIntf, LCLType, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, Menus, ExtCtrls, Grids, ComCtrls, StdCtrls, Buttons, StrUtils,
-  IdComponent, IdTCPConnection, IdTCPClient, IdTelnet, fileutil;
+  LCLIntf, LCLType, Messages, SysUtils, Variants, Classes, Graphics, Controls,
+  Forms, Dialogs, Menus, ExtCtrls, Grids, ComCtrls, StdCtrls, Buttons,
+  PairSplitter, StrUtils, IdComponent, IdTCPConnection, IdTCPClient, IdTelnet,
+  fileutil;
 
 type
 
@@ -16,6 +17,10 @@ type
   TfrmMain = class(TForm)
     mComment: TMemo;
     mmMain: TMainMenu;
+    pSendDXSpot: TPanel;
+    psMainAreaSplitter: TPairSplitter;
+    pssDXLog: TPairSplitterSide;
+    pssDXCluster: TPairSplitterSide;
     pmTools: TPopupMenu;
     pTBar: TPanel;
     mmFile: TMenuItem;
@@ -110,6 +115,7 @@ type
     pmtSaveWindowSettings: TMenuItem;
     pmtStatistics: TMenuItem;
     idTelnet: TIdTelnet;
+    procedure FormResize(Sender: TObject);
     procedure ShowDXCluster(IsVisible:Boolean);
     procedure RefreshQuickInput;
     procedure ChangeQSL(item:integer;Flag:string);
@@ -558,6 +564,8 @@ procedure TfrmMain.FormShow(Sender: TObject);
 begin
   frmOptions.ReadConfig;
   eQICallsign.SetFocus;
+  frmMain.Constraints.MinHeight:=gbDetails.Top + gbDetails.Height + 34;
+  frmMain.Constraints.MinWidth:=gbDXCC.Left + gbDXCC.Width + 10;
 end;
 
 procedure TfrmMain.ChangeDisplay(ToWhat:Byte);
@@ -624,16 +632,23 @@ end;
 
 procedure TfrmMain.ShowDXCluster(IsVisible:Boolean);
 begin
+  pssDXCluster.Visible:=IsVisible;
   if IsVisible then begin
-    lvList.AnchorSideBottom.Control:=gbSendDXSpot;
-    lvList.AnchorSideBottom.Side:=asrTop;
+    pssDXCluster.Constraints.MinHeight:=gbSendDXSpot.Height;
+    pssDXLog.Height:=psMainAreaSplitter.Height - pssDXCluster.Height - 5;
   end else begin
-    lvList.AnchorSideBottom.Control:=frmMain;
-    lvList.AnchorSideBottom.Side:=asrBottom;
+    pssDXCluster.Constraints.MinHeight:=0;
+    pssDXCluster.Height:=0;
+    pssDXLog.Height:=psMainAreaSplitter.Height;
     if idTelnet.Connected then pmdxcDisconnect.Click;
   end;
-  gbDXDisplay.Visible:=IsVisible;
-  gbSendDXSpot.Visible:=IsVisible;
+end;
+
+procedure TfrmMain.FormResize(Sender: TObject);
+begin
+  if not(pssDXCluster.Visible) then begin
+    pssDXLog.Height:=psMainAreaSplitter.Height;
+  end;
 end;
 
 procedure TfrmMain.pmtDXClusterClick(Sender: TObject);
