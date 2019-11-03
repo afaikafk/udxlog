@@ -180,9 +180,9 @@ type
     procedure pmtOptionsClick(Sender: TObject);
     procedure pmtSaveWindowSettingsClick(Sender: TObject);
     procedure pmtStatisticsClick(Sender: TObject);
-    procedure idTelnetConnect(Sender: TObject);
+    procedure idTelnetConnected(Sender: TObject);
     procedure idTelnetDataAvailable(Sender: TIdTelnet; const Buffer: string);
-    procedure idTelnetDisconnect(Sender: TObject);
+    procedure idTelnetDisconnected(Sender: TObject);
     procedure FormActivate(Sender: TObject);
   private
     { Private declarations }
@@ -445,7 +445,7 @@ begin
   Result:=ExtractDelimited(iData+1,line,[';']);
 end;
 
-procedure TfrmMain.idTelnetConnect(Sender: TObject);
+procedure TfrmMain.idTelnetConnected(Sender: TObject);
 begin
   gbDXDisplay.Caption:=DXCStatus+' - Connected.';
   frmDXTerminal.Show;
@@ -482,7 +482,7 @@ begin
   if not(frmDXTerminal.Visible) then LastFocusedForm.SetFocus;
 end;
 
-procedure TfrmMain.idTelnetDisconnect(Sender: TObject);
+procedure TfrmMain.idTelnetDisconnected(Sender: TObject);
 begin
   gbDXDisplay.Caption:=DXCStatus+' - Disconnected.';
 end;

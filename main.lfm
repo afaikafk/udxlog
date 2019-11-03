@@ -1848,6 +1848,8 @@ object frmMain: TfrmMain
     top = 720
   end
   object idTelnet: TIdTelnet
+    OnDisconnected = idTelnetDisconnected
+    OnConnected = idTelnetConnected
     OnDataAvailable = idTelnetDataAvailable
     Terminal = 'dumb'
     left = 130
