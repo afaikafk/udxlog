@@ -611,6 +611,9 @@ begin
         if idTelnet.Connected then idTelnet.Disconnect;
         idTelnet.Connect;
       except
+        on E: Exception do begin
+          // Ignore
+        end;
       end;
     end;
   end;
