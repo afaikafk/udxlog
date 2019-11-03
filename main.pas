@@ -476,7 +476,7 @@ begin
       Stop:=Start;
       while ((Stop<=Length(Buffer)) and (Buffer[Stop]<>CR)) do Stop:=Stop+1;
     end;
-    if (Buffer[1]='D') and (Buffer[2]='X') then DisplayNews(Buffer);
+    if (Length(Buffer) > 2) and (Buffer[1]='D') and (Buffer[2]='X') then DisplayNews(Buffer);
     if frmDXTerminal.Visible then eCommand.SetFocus
   end;
   if not(frmDXTerminal.Visible) then LastFocusedForm.SetFocus;
