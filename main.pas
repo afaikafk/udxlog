@@ -192,7 +192,6 @@ type
 
 const ProdName:string='uDXLogger';
       ProdVer:string='1.1.1';
-      DXCCFile:string='https://www.country-files.com/cty/wl_cty.dat';
       CrLf:string=Chr(13)+Chr(10);
 
 var
@@ -793,7 +792,7 @@ end;
 
 procedure TfrmMain.pmtDownloadDXCCFileClick(Sender: TObject);
 begin
-  if not(DownloadFile(DXCCFile,'wl_cty.dat')) then ShowMessage('wl_cty.dat update failed.')
+  if not(DownloadFile(frmOptions.eCountryFileURL.Text,'wl_cty.dat')) then ShowMessage('wl_cty.dat update failed.')
   else ShowMessage('wl_cty.dat update completed.');
 end;
 

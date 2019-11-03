@@ -15,10 +15,12 @@ type
   TfrmOptions = class(TForm)
     eQRZUsername: TEdit;
     eQRZPassword: TEdit;
+    eCountryFileURL: TEdit;
     gbAutoSaveOptions: TGroupBox;
     cbEnableAutoSave: TCheckBox;
     cbTimerInterval: TComboBox;
     gbQRZAuth: TGroupBox;
+    gbCountryFileURL: TGroupBox;
     lblAutoSaveT1: TLabel;
     lblAutoSaveT2: TLabel;
     gbDXClusterOptions: TGroupBox;
@@ -43,6 +45,9 @@ type
   public
     { Public declarations }
   end;
+
+const
+  CountryFileURL:string='http://www.country-files.com/cty/wl_cty.dat';
 
 var
   frmOptions: TfrmOptions;
@@ -122,6 +127,8 @@ begin
     //autosave settings
     frmMain.SaveTimer.Enabled:=ReadBool('AutoSaveSettings','AutoSaveEnabled',False);
     frmMain.SaveTimer.Interval:=ReadInteger('AutoSaveSettings','AutoSaveInterval',frmMain.SaveTimer.Interval);
+    //country file
+    eCountryFileURL.Text:=ReadString('DXCC','CountryFileURL',CountryFileURL);
     //qrz.com login
     eQRZUsername.Text:=ReadString('QRZ','Username','');
     eQRZPassword.Text:=ReadString('QRZ','Password','');
@@ -208,6 +215,8 @@ begin
     //autosave settings
     WriteBool('AutoSaveSettings','AutoSaveEnabled',frmMain.SaveTimer.Enabled);
     WriteInteger('AutoSaveSettings','AutoSaveInterval',frmMain.SaveTimer.Interval);
+    //country file url
+    WriteString('DXCC','CountryFileURL',eCountryFileURL.Text);
     //qrz login
     WriteString('QRZ','Username',eQRZUsername.Text);
     WriteString('QRZ','Password',eQRZPassword.Text);

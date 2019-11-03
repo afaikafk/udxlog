@@ -1,12 +1,12 @@
 object frmOptions: TfrmOptions
-  Left = 716
-  Height = 457
-  Top = 249
-  Width = 331
+  Left = 720
+  Height = 525
+  Top = 209
+  Width = 329
   BorderStyle = bsToolWindow
   Caption = 'Options'
-  ClientHeight = 457
-  ClientWidth = 331
+  ClientHeight = 525
+  ClientWidth = 329
   Color = clBtnFace
   DesignTimePPI = 120
   Font.Color = clWindowText
@@ -14,11 +14,11 @@ object frmOptions: TfrmOptions
   Font.Name = 'Tahoma'
   OnActivate = FormActivate
   OnShow = FormShow
-  LCLVersion = '2.0.4.0'
+  LCLVersion = '2.0.6.0'
   object sbOptionsSave: TSpeedButton
     Left = 189
     Height = 28
-    Top = 416
+    Top = 488
     Width = 62
     Caption = 'Save'
     Flat = True
@@ -31,7 +31,7 @@ object frmOptions: TfrmOptions
   object sbOptionsCancel: TSpeedButton
     Left = 259
     Height = 28
-    Top = 416
+    Top = 488
     Width = 62
     Caption = 'Cancel'
     Flat = True
@@ -220,7 +220,7 @@ object frmOptions: TfrmOptions
   object gbQRZAuth: TGroupBox
     Left = 10
     Height = 96
-    Top = 308
+    Top = 384
     Width = 311
     Caption = 'qrz.com login'
     ClientHeight = 74
@@ -256,6 +256,34 @@ object frmOptions: TfrmOptions
       ParentFont = False
       TabOrder = 1
       TextHint = 'Password'
+    end
+  end
+  object gbCountryFileURL: TGroupBox
+    Left = 10
+    Height = 64
+    Top = 312
+    Width = 311
+    Caption = 'Country file URL'
+    ClientHeight = 42
+    ClientWidth = 307
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Tahoma'
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 3
+    object eCountryFileURL: TEdit
+      Left = 8
+      Height = 25
+      Top = 8
+      Width = 291
+      AutoSize = False
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
+      ParentFont = False
+      TabOrder = 0
+      TextHint = 'URL'
     end
   end
 end
