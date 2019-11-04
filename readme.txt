@@ -5,6 +5,11 @@ Any suggestions you have, send to one of us.
 
 Changelog:
 
+v1.1.2 [ 04.11.2019 ]
+-Fixed telnet message handling in release build (for DX Cluster)
+-Added configuration option to change the country file download URL
++Added splitter between DX log and DX Cluster sections
+
 v1.1.1 [ 23.10.2019 ]
 -Fixed qrz.com lookup
 -Fixed downloader of `wl_cty.dat` file

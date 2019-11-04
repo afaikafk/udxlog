@@ -49,6 +49,11 @@ begin
   lblAbout.Caption:=s;
 
   s:='';
+  s:=s+'v1.1.2 [ 04.11.2019 ]'+CrLf;
+  s:=s+'-Fixed telnet message handling in release build (for DX Cluster)'+CrLf;
+  s:=s+'+Added configuration option to change the country file download URL'+CrLf;
+  s:=s+'+Added splitter between DX log and DX Cluster sections'+CrLf;
+  s:=s+CrLf;
   s:=s+'v1.1.1 [ 23.10.2019 ]'+CrLf;
   s:=s+'-Fixed qrz.com lookup'+CrLf;
   s:=s+'-Fixed downloader of `wl_cty.dat` file'+CrLf;

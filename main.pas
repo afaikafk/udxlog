@@ -191,7 +191,7 @@ type
   end;
 
 const ProdName:string='uDXLogger';
-      ProdVer:string='1.1.1';
+      ProdVer:string='1.1.2';
       CrLf:string=Chr(13)+Chr(10);
 
 var
