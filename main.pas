@@ -8,7 +8,7 @@ uses
   LCLIntf, LCLType, Messages, SysUtils, Variants, Classes, Graphics, Controls,
   Forms, Dialogs, Menus, ExtCtrls, Grids, ComCtrls, StdCtrls, Buttons,
   PairSplitter, StrUtils, IdComponent, IdTCPConnection, IdTCPClient, IdTelnet,
-  fileutil;
+  fileutil, IdGlobal;
 
 type
 
@@ -181,7 +181,7 @@ type
     procedure pmtSaveWindowSettingsClick(Sender: TObject);
     procedure pmtStatisticsClick(Sender: TObject);
     procedure idTelnetConnected(Sender: TObject);
-    procedure idTelnetDataAvailable(Sender: TIdTelnet; const Buffer: string);
+    procedure idTelnetDataAvailable(Sender: TIdTelnet; const Buffer: TIdBytes);
     procedure idTelnetDisconnected(Sender: TObject);
     procedure FormActivate(Sender: TObject);
   private
@@ -451,35 +451,39 @@ begin
   frmDXTerminal.Show;
 end;
 
-procedure TfrmMain.idTelnetDataAvailable(Sender: TIdTelnet;
-  const Buffer: string);
+procedure TfrmMain.idTelnetDataAvailable(Sender: TIdTelnet; const Buffer: TIdBytes);
 const CR=#13;
       LF=#10;
 var Start,Stop:integer;
+    Data:string;
 begin
+  Data:=BytesToString(Buffer);
   with frmDXTerminal do begin
     if mmTerminal.Lines.Count=0 then mmTerminal.Lines.Add('');
     Start:=1;
-    Stop:=Pos(CR,Buffer);
-    if Stop=0 then Stop:=Length(Buffer)+1;
-    while Start<=Length(Buffer) do begin
-      mmTerminal.Lines.Strings[mmTerminal.Lines.Count-1]:=mmTerminal.Lines.Strings[mmTerminal.Lines.Count-1]+Copy(Buffer,Start,Stop-Start);
-      if ((Stop<=Length(Buffer)) and (Buffer[Stop]=CR)) then begin
+    Stop:=Pos(CR,Data);
+    if Stop=0 then Stop:=Length(Data)+1;
+    while Start<=Length(Data) do begin
+      mmTerminal.Lines.Strings[mmTerminal.Lines.Count-1]:=mmTerminal.Lines.Strings[mmTerminal.Lines.Count-1]+Copy(Data,Start,Stop-Start);
+      if (Stop<=Length(Data)) and (Data[Stop]=CR) then begin
         mmTerminal.Lines.Add('');
         {$IFNDEF Linux}
         SendMessage(mmTerminal.Handle,WM_KEYDOWN,VK_UP,1);
         {$ENDIF}
       end;
       Start:=Stop+1;
-      if Start>Length(Buffer) then Break;
-      if Buffer[Start]=LF then Start:=Start+1;
+      if Start>Length(Data) then Break;
+      if Data[Start]=LF then Start:=Start+1;
       Stop:=Start;
-      while ((Stop<=Length(Buffer)) and (Buffer[Stop]<>CR)) do Stop:=Stop+1;
+      while ((Stop<=Length(Data)) and (Data[Stop]<>CR)) do Stop:=Stop+1;
     end;
-    if (Length(Buffer) > 2) and (Buffer[1]='D') and (Buffer[2]='X') then DisplayNews(Buffer);
-    if frmDXTerminal.Visible then eCommand.SetFocus
+    if (Length(Data) > 2) and (Data[1]='D') and (Data[2]='X') then DisplayNews(Data);
+    if Visible then begin
+      eCommand.SetFocus
+    end else begin
+      LastFocusedForm.SetFocus;
+    end;
   end;
-  if not(frmDXTerminal.Visible) then LastFocusedForm.SetFocus;
 end;
 
 procedure TfrmMain.idTelnetDisconnected(Sender: TObject);
