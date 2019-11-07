@@ -1,24 +1,30 @@
 object frmDXTerminal: TfrmDXTerminal
-  Left = 22
-  Height = 310
-  Top = 206
+  Left = 652
+  Height = 301
+  Top = 330
   Width = 532
   Caption = 'DX Cluster Terminal'
-  ClientHeight = 310
+  ClientHeight = 301
   ClientWidth = 532
   Color = clBtnFace
   DesignTimePPI = 120
   Font.Color = clWindowText
   Font.Height = -14
   Font.Name = 'Tahoma'
-  OnResize = FormResize
   OnShow = FormShow
-  LCLVersion = '2.0.4.0'
+  LCLVersion = '2.0.6.0'
   object mmTerminal: TMemo
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Owner
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = gbTerminal
     Left = 10
-    Height = 221
+    Height = 217
     Top = 10
     Width = 512
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    BorderSpacing.Around = 10
     Font.CharSet = OEM_CHARSET
     Font.Color = clWindowText
     Font.Height = -15
@@ -29,12 +35,19 @@ object frmDXTerminal: TfrmDXTerminal
     TabOrder = 0
   end
   object gbTerminal: TGroupBox
+    AnchorSideLeft.Control = Owner
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Owner
+    AnchorSideBottom.Side = asrBottom
     Left = 10
-    Height = 62
-    Top = 239
+    Height = 54
+    Top = 237
     Width = 512
+    Anchors = [akLeft, akRight, akBottom]
+    BorderSpacing.Around = 10
     Caption = 'Send Command'
-    ClientHeight = 40
+    ClientHeight = 32
     ClientWidth = 508
     Font.Color = clWindowText
     Font.Height = -14
@@ -43,10 +56,16 @@ object frmDXTerminal: TfrmDXTerminal
     ParentFont = False
     TabOrder = 1
     object sbSendCommand: TSpeedButton
-      Left = 446
+      AnchorSideRight.Control = gbTerminal
+      AnchorSideRight.Side = asrBottom
+      AnchorSideBottom.Side = asrBottom
+      Left = 451
       Height = 25
-      Top = 8
+      Top = 0
       Width = 52
+      Anchors = [akRight]
+      BorderSpacing.Left = 5
+      BorderSpacing.Right = 5
       Caption = 'Send'
       Flat = True
       Font.Color = clWindowText
@@ -56,11 +75,17 @@ object frmDXTerminal: TfrmDXTerminal
       ParentFont = False
     end
     object eCommand: TEdit
-      Left = 8
+      AnchorSideLeft.Control = gbTerminal
+      AnchorSideRight.Control = sbSendCommand
+      AnchorSideBottom.Side = asrBottom
+      Left = 5
       Height = 25
-      Top = 8
-      Width = 431
+      Top = 0
+      Width = 441
+      Anchors = [akLeft, akRight]
       AutoSize = False
+      BorderSpacing.Left = 5
+      BorderSpacing.Right = 5
       Font.CharSet = OEM_CHARSET
       Font.Color = clWindowText
       Font.Height = -15

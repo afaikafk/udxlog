@@ -17,9 +17,6 @@ type
     sbSendCommand: TSpeedButton;
     procedure DisplayNews(buff:string);
     procedure SendCommand(strSend:string);
-    procedure FormCanResize(Sender: TObject; var NewWidth, NewHeight: Integer;
-      var Resize: Boolean);
-    procedure FormResize(Sender: TObject);
     procedure eCommandKeyPress(Sender: TObject; var Key: Char);
     procedure sbSendCommandClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -53,23 +50,6 @@ end;
 procedure TfrmDXTerminal.eCommandKeyPress(Sender: TObject; var Key: Char);
 begin
   if Key=#13 then SendCommand(eCommand.Text);
-end;
-
-procedure TfrmDXTerminal.FormCanResize(Sender: TObject; var NewWidth,
-  NewHeight: Integer; var Resize: Boolean);
-begin
-  if NewWidth<434 then NewWidth:=434;
-  if NewHeight<275 then NewHeight:=275;
-end;
-
-procedure TfrmDXTerminal.FormResize(Sender: TObject);
-begin
-  mmTerminal.Width:=frmDXTerminal.Width-23;
-  mmTerminal.Height:=frmDXTerminal.Height-97;
-  gbTerminal.Top:=(mmTerminal.Top+mmTerminal.Height)+6;
-  gbTerminal.Width:=mmTerminal.Width;
-  eCommand.Width:=gbTerminal.Width-65;
-  sbSendCommand.Left:=(eCommand.Left+eCommand.Width)+6;
 end;
 
 procedure TfrmDXTerminal.FormShow(Sender: TObject);
