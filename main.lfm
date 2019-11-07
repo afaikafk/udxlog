@@ -1,11 +1,11 @@
 object frmMain: TfrmMain
-  Left = 430
-  Height = 899
-  Top = 201
+  Left = 453
+  Height = 732
+  Top = 145
   Width = 1138
   Anchors = []
   Caption = 'frmMain'
-  ClientHeight = 874
+  ClientHeight = 707
   ClientWidth = 1138
   Color = clBtnFace
   DesignTimePPI = 120
@@ -724,11 +724,11 @@ object frmMain: TfrmMain
   end
   object gbDetails: TGroupBox
     Left = 10
-    Height = 454
+    Height = 154
     Top = 358
     Width = 201
     Caption = 'Details'
-    ClientHeight = 432
+    ClientHeight = 132
     ClientWidth = 197
     Font.Color = clWindowText
     Font.Height = -14
@@ -736,38 +736,10 @@ object frmMain: TfrmMain
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 3
-    object lblQSLs: TLabel
-      Left = 8
-      Height = 16
-      Top = 216
-      Width = 74
-      AutoSize = False
-      Caption = 'QSL Sent:'
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      Font.Style = [fsBold]
-      ParentColor = False
-      ParentFont = False
-    end
-    object lblQSLr: TLabel
-      Left = 8
-      Height = 16
-      Top = 245
-      Width = 102
-      AutoSize = False
-      Caption = 'QSL Received: '
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      Font.Style = [fsBold]
-      ParentColor = False
-      ParentFont = False
-    end
-    object eDate: TEdit
+    object eCallsign: TEdit
       Left = 8
       Height = 25
-      Top = 2
+      Top = 0
       Width = 181
       AutoSize = False
       Color = clBtnFace
@@ -778,159 +750,21 @@ object frmMain: TfrmMain
       ReadOnly = True
       TabOrder = 0
     end
-    object eUTC: TEdit
-      Left = 8
-      Height = 25
-      Top = 32
-      Width = 181
-      AutoSize = False
-      Color = clBtnFace
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      ParentFont = False
-      ReadOnly = True
-      TabOrder = 1
-    end
-    object eMHz: TEdit
-      Left = 8
-      Height = 25
-      Top = 62
-      Width = 181
-      AutoSize = False
-      Color = clBtnFace
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      ParentFont = False
-      ReadOnly = True
-      TabOrder = 2
-    end
-    object stQSLs: TStaticText
-      Left = 118
-      Height = 21
-      Top = 216
-      Width = 71
-      BorderStyle = sbsSunken
-      Font.Color = clBlack
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      Font.Style = [fsBold]
-      ParentFont = False
-      TabOrder = 3
-    end
-    object eCallsign: TEdit
-      Left = 8
-      Height = 25
-      Top = 122
-      Width = 181
-      AutoSize = False
-      Color = clBtnFace
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      ParentFont = False
-      ReadOnly = True
-      TabOrder = 4
-    end
-    object eMode: TEdit
-      Left = 8
-      Height = 25
-      Top = 92
-      Width = 181
-      AutoSize = False
-      Color = clBtnFace
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      ParentFont = False
-      ReadOnly = True
-      TabOrder = 5
-    end
-    object stQSLr: TStaticText
-      Left = 118
-      Height = 21
-      Top = 245
-      Width = 71
-      BorderStyle = sbsSunken
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      Font.Style = [fsBold]
-      ParentFont = False
-      TabOrder = 6
-    end
-    object eName: TEdit
-      Left = 8
-      Height = 25
-      Top = 274
-      Width = 181
-      AutoSize = False
-      Color = clBtnFace
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      ParentFont = False
-      ReadOnly = True
-      TabOrder = 7
-    end
-    object eQTH: TEdit
-      Left = 8
-      Height = 25
-      Top = 304
-      Width = 181
-      AutoSize = False
-      Color = clBtnFace
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      ParentFont = False
-      ReadOnly = True
-      TabOrder = 8
-    end
-    object eRSTs: TEdit
-      Left = 8
-      Height = 25
-      Top = 152
-      Width = 181
-      AutoSize = False
-      Color = clBtnFace
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      ParentFont = False
-      ReadOnly = True
-      TabOrder = 9
-    end
-    object eRSTr: TEdit
-      Left = 8
-      Height = 25
-      Top = 182
-      Width = 181
-      AutoSize = False
-      Color = clBtnFace
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      ParentFont = False
-      ReadOnly = True
-      TabOrder = 10
-    end
     object mComment: TMemo
       Left = 8
       Height = 89
-      Top = 334
+      Top = 32
       Width = 180
       Color = clBtnFace
       ReadOnly = True
       ScrollBars = ssAutoVertical
-      TabOrder = 11
+      TabOrder = 1
     end
   end
   object sgData: TStringGrid
     Left = 96
     Height = 29
-    Top = 722
+    Top = 522
     Width = 26
     ColCount = 12
     DefaultColWidth = 62
@@ -1239,21 +1073,21 @@ object frmMain: TfrmMain
     AnchorSideBottom.Side = asrBottom
     Cursor = crVSplit
     Left = 221
-    Height = 740
+    Height = 573
     Top = 124
     Width = 907
     Anchors = [akTop, akLeft, akRight, akBottom]
     BorderSpacing.Around = 10
-    Position = 562
+    Position = 408
     SplitterType = pstVertical
     object pssDXLog: TPairSplitterSide
       Cursor = crArrow
       Left = 0
-      Height = 562
+      Height = 408
       Top = 0
       Width = 907
       ClientWidth = 907
-      ClientHeight = 562
+      ClientHeight = 408
       object lvList: TListView
         AnchorSideLeft.Control = pssDXLog
         AnchorSideTop.Control = pssDXLog
@@ -1262,7 +1096,7 @@ object frmMain: TfrmMain
         AnchorSideBottom.Control = pssDXLog
         AnchorSideBottom.Side = asrBottom
         Left = 0
-        Height = 562
+        Height = 408
         Top = 0
         Width = 907
         Anchors = [akTop, akLeft, akRight, akBottom]
@@ -1333,11 +1167,11 @@ object frmMain: TfrmMain
     object pssDXCluster: TPairSplitterSide
       Cursor = crArrow
       Left = 0
-      Height = 173
-      Top = 567
+      Height = 160
+      Top = 413
       Width = 907
       ClientWidth = 907
-      ClientHeight = 173
+      ClientHeight = 160
       object gbDXDisplay: TGroupBox
         AnchorSideLeft.Control = gbSendDXSpot
         AnchorSideLeft.Side = asrBottom
@@ -1347,12 +1181,12 @@ object frmMain: TfrmMain
         AnchorSideBottom.Control = pssDXCluster
         AnchorSideBottom.Side = asrBottom
         Left = 288
-        Height = 173
+        Height = 160
         Top = 0
         Width = 619
         Anchors = [akTop, akLeft, akRight, akBottom]
         Caption = 'DX Display'
-        ClientHeight = 151
+        ClientHeight = 138
         ClientWidth = 615
         Font.Color = clWindowText
         Font.Height = -14
@@ -1368,7 +1202,7 @@ object frmMain: TfrmMain
           AnchorSideBottom.Control = gbDXDisplay
           AnchorSideBottom.Side = asrBottom
           Left = 5
-          Height = 141
+          Height = 128
           Top = 5
           Width = 605
           Anchors = [akTop, akLeft, akRight, akBottom]
@@ -1414,12 +1248,12 @@ object frmMain: TfrmMain
         AnchorSideBottom.Control = pssDXCluster
         AnchorSideBottom.Side = asrBottom
         Left = 0
-        Height = 173
+        Height = 160
         Top = 0
         Width = 288
         Anchors = [akTop, akLeft, akBottom]
         BevelOuter = bvNone
-        ClientHeight = 173
+        ClientHeight = 160
         ClientWidth = 288
         TabOrder = 1
         object gbSendDXSpot: TGroupBox
@@ -1601,7 +1435,7 @@ object frmMain: TfrmMain
   end
   object mmMain: TMainMenu
     left = 11
-    top = 720
+    top = 520
     object mmFile: TMenuItem
       Caption = '&File'
       object mmExit: TMenuItem
@@ -1616,7 +1450,7 @@ object frmMain: TfrmMain
   end
   object pmTools: TPopupMenu
     left = 51
-    top = 720
+    top = 520
     object pmtExport: TMenuItem
       Caption = 'Export to'
       Bitmap.Data = {
@@ -1817,7 +1651,7 @@ object frmMain: TfrmMain
   end
   object pmDXCluster: TPopupMenu
     left = 50
-    top = 760
+    top = 560
     object pmdxcConnect: TMenuItem
       Caption = 'Connect'
       OnClick = pmdxcConnectClick
@@ -1845,7 +1679,7 @@ object frmMain: TfrmMain
     Interval = 60000
     OnTimer = SaveTimerTimer
     left = 130
-    top = 720
+    top = 520
   end
   object idTelnet: TIdTelnet
     OnDisconnected = idTelnetDisconnected
@@ -1853,6 +1687,6 @@ object frmMain: TfrmMain
     OnDataAvailable = idTelnetDataAvailable
     Terminal = 'dumb'
     left = 130
-    top = 760
+    top = 560
   end
 end

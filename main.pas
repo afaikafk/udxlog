@@ -38,31 +38,19 @@ type
     cbSearch: TComboBox;
     sbSearch: TSpeedButton;
     gbDetails: TGroupBox;
-    eDate: TEdit;
-    eUTC: TEdit;
     lvList: TListView;
     stSplit1: TStaticText;
     sbAdd: TSpeedButton;
     sbDelete: TSpeedButton;
     sgData: TStringGrid;
-    eMHz: TEdit;
-    stQSLs: TStaticText;
-    lblQSLs: TLabel;
     sbQSLs: TSpeedButton;
     stSplit2: TStaticText;
     eCallsign: TEdit;
     sbQSLns: TSpeedButton;
     sbQSLr: TSpeedButton;
     sbQSLnr: TSpeedButton;
-    eMode: TEdit;
-    lblQSLr: TLabel;
-    stQSLr: TStaticText;
-    eName: TEdit;
-    eQTH: TEdit;
     sbQRZ: TSpeedButton;
     stSplit3: TStaticText;
-    eRSTs: TEdit;
-    eRSTr: TEdit;
     sbTools: TSpeedButton;
     sbNew: TSpeedButton;
     gbQuickInput: TGroupBox;
@@ -402,24 +390,30 @@ begin
 end;
 
 procedure TfrmMain.lvListDblClick(Sender: TObject);
+var index: Integer;
 begin
   if lvList.ItemIndex>-1 then begin
+    index:=StrToInt(lvList.Selected.Caption) - 1;
+
+    eCallsign.Text:=sgData.Cells[4,index];
+    mComment.Text:=sgData.Cells[11,index];
+
+    frmDXCC.FindDXCCInfo(eCallsign.Text);
+
     frmAdd.Caption:='Modify';
     frmAdd.sbAdd.Caption:='Modify';
-    frmAdd.eDate.Text:=eDate.Text;
-    frmAdd.eUTC.Text:=eUTC.Text;
-    frmAdd.cbMHz.Text:=eMHz.Text;
-    frmAdd.cbMode.Text:=eMode.Text;
-    frmAdd.eCallsign.Text:=eCallsign.Text;
-    frmAdd.eRSTs.Text:=eRSTs.Text;
-    frmAdd.eRSTr.Text:=eRSTr.Text;
-    if QSLSent(lvList.Selected.Index) then frmAdd.cbQSLs.Checked:=True
-    else frmAdd.cbQSLs.Checked:=False;
-    if QSLReceived(lvList.Selected.Index) then frmAdd.cbQSLr.Checked:=True
-    else frmAdd.cbQSLr.Checked:=False;
-    frmAdd.eName.Text:=eName.Text;
-    frmAdd.eQTH.Text:=eQTH.Text;
-    frmAdd.eComment.Text:=mComment.Text;
+    frmAdd.eDate.Text:=sgData.Cells[0,index];
+    frmAdd.eUTC.Text:=sgData.Cells[1,index];
+    frmAdd.cbMHz.Text:=sgData.Cells[2,index];
+    frmAdd.cbMode.Text:=sgData.Cells[3,index];
+    frmAdd.eCallsign.Text:=sgData.Cells[4,index];
+    frmAdd.eRSTs.Text:=sgData.Cells[5,index];
+    frmAdd.eRSTr.Text:=sgData.Cells[6,index];
+    frmAdd.cbQSLs.Checked:=QSLSent(index);
+    frmAdd.cbQSLr.Checked:=QSLReceived(index);
+    frmAdd.eName.Text:=sgData.Cells[9,index];
+    frmAdd.eQTH.Text:=sgData.Cells[10,index];
+    frmAdd.eComment.Text:=sgData.Cells[11,index];
     frmAdd.ShowModal;
   end;
 end;
@@ -723,30 +717,8 @@ procedure TfrmMain.ShowDetails(index:integer);
 begin
   cID:=IntToStr(index+1);
   gbDetails.Caption:='Details ['+cID+']';
-  eDate.Text:=sgData.Cells[0,index];
-  eUTC.Text:=sgData.Cells[1,index];
-  eMHz.Text:=sgData.Cells[2,index];
-  eMode.Text:=sgData.Cells[3,index];
   eCallsign.Text:=sgData.Cells[4,index];
   frmDXCC.FindDXCCInfo(eCallsign.Text);
-  eRSTs.Text:=sgData.Cells[5,index];
-  eRSTr.Text:=sgData.Cells[6,index];
-  if QSLSent(index) then begin
-    stQSLs.Font.Color:=clGreen;
-    stQSLs.Caption:='Yes';
-  end else begin
-    stQSLs.Font.Color:=clMaroon;
-    stQSLs.Caption:='No';
-  end;
-  if QSLReceived(index) then begin
-    stQSLr.Font.Color:=clGreen;
-    stQSLr.Caption:='Yes';
-  end else begin
-    stQSLr.Font.Color:=clMaroon;
-    stQSLr.Caption:='No';
-  end;
-  eName.Text:=sgData.Cells[9,index];
-  eQTH.Text:=sgData.Cells[10,index];
   mComment.Text:=sgData.Cells[11,index];
 end;
 
