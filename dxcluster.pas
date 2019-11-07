@@ -26,6 +26,7 @@ type
     sbDeleteHost: TSpeedButton;
     procedure LoadData(FileName:TFileName;Columns:integer;lvName:TListView);
     procedure SaveData(FileName:TFileName;lvName:TListView);
+    procedure UseHost(const Name,Host:String;Port:Integer);
     procedure sbCancelClick(Sender: TObject);
     procedure sbClearHostClick(Sender: TObject);
     procedure sbAddHostClick(Sender: TObject);
@@ -45,10 +46,9 @@ var
 
 implementation
 
-uses main, dxterminal;
+uses main,options;
 
 {$R *.lfm}
-
 
 procedure TfrmDXClusterSetup.FormActivate(Sender: TObject);
 begin
@@ -111,6 +111,13 @@ begin
   end;
 end;
 
+procedure TfrmDXClusterSetup.UseHost(const Name,Host:String;Port:Integer);
+begin
+  frmMain.idTelnet.Host:=Host;
+  frmMain.idTelnet.Port:=Port;
+  frmMain.gbDXDisplay.Caption:='DX Display - Selected host: [ '+Name+' ] - Disconnected.';
+end;
+
 procedure TfrmDXClusterSetup.sbAddHostClick(Sender: TObject);
 var li:TListItem;
 begin
@@ -141,12 +148,10 @@ end;
 procedure TfrmDXClusterSetup.sbUseSelectedHostClick(Sender: TObject);
 begin
   if lvHosts.SelCount>0 then begin
-    with frmDXTerminal do begin
-      frmMain.idTelnet.Host:=lvHosts.Selected.SubItems.Strings[0];
-      frmMain.idTelnet.Port:=StrToIntDef(lvHosts.Selected.SubItems.Strings[1],0);
-      DXCStatus:='DX Display - Selected host: [ '+lvHosts.Selected.Caption+' ]';
-      frmMain.gbDXDisplay.Caption:=DXCStatus+' - Disconnected.';
-    end;
+    UseHost(lvHosts.Selected.Caption,
+            lvHosts.Selected.SubItems.Strings[0],
+            StrToIntDef(lvHosts.Selected.SubItems.Strings[1],0));
+    frmOptions.WriteConfig;
     Close;
   end;
 end;

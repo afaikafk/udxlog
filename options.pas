@@ -42,6 +42,7 @@ type
     procedure FormActivate(Sender: TObject);
   private
     { Private declarations }
+    function GetDXClusterHostName: String;
   public
     { Public declarations }
   end;
@@ -54,7 +55,7 @@ var
 
 implementation
 
-uses dxterminal, main;
+uses dxcluster, dxterminal, main;
 
 {$R *.lfm}
 
@@ -77,12 +78,14 @@ end;
 
 procedure TfrmOptions.ReadConfig;
 var cIni:TIniFile;
-    i:integer;
+    i,DXCPort:integer;
+    DXCName,DXCHost:string;
 begin
   cIni:=TIniFile.Create(ChangeFileExt(Application.Exename,'.ini'));
   with cIni do begin
     //main form settings
-    frmMain.pmtDXCluster.Checked:=ReadBool('WindowSettings','DXCluster',False);
+    cbEnableDXCluster.Checked:=ReadBool('WindowSettings','DXCluster',False);
+    frmMain.pmtDXCluster.Checked:=cbEnableDXCluster.Checked;
     frmMain.ShowDXCluster(frmMain.pmtDXCluster.Checked);
     frmMain.pssDXLog.Height:=ReadInteger('WindowSettings','DXLogHeight',frmMain.pssDXLog.Height);
     frmMain.pssDXCluster.Height:=ReadInteger('WindowSettings','DXClusterHeight',frmMain.pssDXCluster.Height);
@@ -101,6 +104,13 @@ begin
     //dxdisplay column widths
     for i:=0 to frmMain.lvDXDisplay.Columns.Count-1 do begin
       frmMain.lvDXDisplay.Columns.Items[i].Width:=ReadInteger('WindowSettings','DXDCol'+IntToStr(i)+'Width',frmMain.lvDXDisplay.Columns.Items[i].Width);
+    end;
+    //dx cluster default host
+    DXCName:=ReadString('DXCluster','Name','');
+    DXCHost:=ReadString('DXCluster','Host','');
+    DXCPort:=ReadInteger('DXCluster','Port',23);
+    if not DXCHost.IsEmpty then begin
+      frmDXClusterSetup.UseHost(DXCName, DXCHost, DXCPort);
     end;
     //dx terminal settings
     if ReadBool('DXTerminalSettings','StartMaximized',False) then frmDXTerminal.WindowState:=wsMaximized
@@ -200,6 +210,16 @@ begin
   end;
 end;
 
+function TfrmOptions.GetDXClusterHostName: String;
+var Left,Right: integer;
+    Data:String;
+begin
+  Data:=frmMain.gbDXDisplay.Caption;
+  Left:=Data.IndexOf('[', 0);
+  Right:=Data.LastIndexOf(']',Data.Length-1);
+  { Trim by 2 on both sides to strip the whitespace off }
+  Result:=Data.Substring(Left + 2,Right - Left - 2);
+end;
 
 procedure TfrmOptions.WriteConfig;
 var cIni:TIniFile;
@@ -208,6 +228,9 @@ begin
   with cIni do begin
     //dx cluster settings
     WriteBool('WindowSettings','DXCluster',cbEnableDXCluster.Checked);
+    WriteString('DXCluster','Name',GetDXClusterHostName);
+    WriteString('DXCluster','Host',frmMain.idTelnet.Host);
+    WriteInteger('DXCluster','Port',frmMain.idTelnet.Port);
     //main form settings
     WriteInteger('DXTermianlSettings','BackColor',frmDXTerminal.mmTerminal.Color);
     WriteInteger('DXTermianlSettings','TextColor',frmDXTerminal.mmTerminal.Font.Color);

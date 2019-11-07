@@ -202,7 +202,6 @@ var
   Modified:Boolean;
   LastSortedColumn: integer;
   Ascending: boolean;
-  DXCStatus:string;
   LastFocusedForm:TForm;
 
 implementation
@@ -447,7 +446,7 @@ end;
 
 procedure TfrmMain.idTelnetConnected(Sender: TObject);
 begin
-  gbDXDisplay.Caption:=DXCStatus+' - Connected.';
+  gbDXDisplay.Caption:=StringReplace(gbDXDisplay.Caption, 'Disconnected', 'Connected', []);
   frmDXTerminal.Show;
 end;
 
@@ -488,7 +487,7 @@ end;
 
 procedure TfrmMain.idTelnetDisconnected(Sender: TObject);
 begin
-  gbDXDisplay.Caption:=DXCStatus+' - Disconnected.';
+  gbDXDisplay.Caption:=StringReplace(gbDXDisplay.Caption, 'Connected', 'Disconnected', []);
 end;
 
 procedure TfrmMain.FillList(index:integer);
