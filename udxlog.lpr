@@ -3,7 +3,9 @@ program udxlog;
 {$MODE Delphi}
 
 uses
-  Forms, Interfaces, indylaz,
+  Forms,
+  Interfaces,
+  indylaz,
   main in 'main.pas' {frmMain},
   add in 'add.pas' {frmAdd},
   saveas in 'saveas.pas' {frmSaveAs},

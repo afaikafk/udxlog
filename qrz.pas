@@ -36,23 +36,23 @@ type
     procedure FormShow(Sender: TObject);
     procedure FormActivate(Sender: TObject);
   private
-    function HttpGet(const sURL: string): string;
-    function FindNodeText(const name: string; node: TDOMNode): string;
-    function GetSessionKey(const response: string): string;
+    function HttpGet(const sURL: String): String;
+    function FindNodeText(const Name: String; node: TDOMNode): String;
+    function GetSessionKey(const response: String): String;
     function CreateSession(): Boolean;
-    procedure ParseCallsign(const response: string);
-    procedure LookupCallsign(const callsign: string);
+    procedure ParseCallsign(const response: String);
+    procedure LookupCallsign(const callsign: String);
 
   public
     { Public declarations }
   end;
 
 const
-  baseURL:string='https://xmldata.qrz.com/xml/1.40/';
+  baseURL: String = 'https://xmldata.qrz.com/xml/1.40/';
 
 var
   frmQRZ: TfrmQRZ;
-  sessionKey: string;
+  sessionKey: String;
 
 implementation
 
@@ -60,39 +60,41 @@ uses main, options;
 
 {$R *.lfm}
 
-function TfrmQRZ.HttpGet(const sURL: string): string;
+function TfrmQRZ.HttpGet(const sURL: String): String;
 var
   httpClient: TIdHTTP;
 begin
-  httpClient:=TIdHTTP.Create(nil);
+  httpClient := TIdHTTP.Create(nil);
   try
-    Result:=httpClient.Get(sURL);
+    Result := httpClient.Get(sURL);
   finally
     httpClient.Free;
   end;
 end;
 
-function TfrmQRZ.FindNodeText(const name: string; node: TDOMNode): string;
+function TfrmQRZ.FindNodeText(const Name: String; node: TDOMNode): String;
 begin
-  Result:='';
-  if (node<>nil) then begin
-    node:=node.FindNode(name);
-    if (node<>nil) then Result:=node.TextContent;
+  Result := '';
+  if (node <> nil) then
+  begin
+    node := node.FindNode(Name);
+    if (node <> nil) then
+      Result := node.TextContent;
   end;
 end;
 
-function TfrmQRZ.GetSessionKey(const response: string): string;
+function TfrmQRZ.GetSessionKey(const response: String): String;
 var
   stream: TStringStream;
   xml: TXMLDocument;
   node: TDOMNode;
 begin
-  Result:='';
-  stream:=TStringStream.Create(response);
+  Result := '';
+  stream := TStringStream.Create(response);
   try
-    ReadXMLFile(xml,stream);
-    node:=xml.DocumentElement.FindNode('Session');
-    Result:=FindNodeText('Key', node);
+    ReadXMLFile(xml, stream);
+    node := xml.DocumentElement.FindNode('Session');
+    Result := FindNodeText('Key', node);
   finally
     xml.Free;
     stream.Free;
@@ -101,39 +103,42 @@ end;
 
 function TfrmQRZ.CreateSession(): Boolean;
 const
-  agentParam:string='agent=';
-  usernameParam:string='username=';
-  passwordParam:string='password=';
+  agentParam: String = 'agent=';
+  usernameParam: String = 'username=';
+  passwordParam: String = 'password=';
 var
-  url, response: string;
+  url, response: String;
 begin
-  url:=baseURL + '?' + usernameParam + frmOptions.eQRZUsername.Text + ';'
-                     + passwordParam + frmOptions.eQRZPassword.Text + ';'
-                     + agentParam + ProdName + ProdVer;
-  response:=HttpGet(url);
-  sessionKey:=GetSessionKey(response);
-  Result:=not(sessionKey = '');
+  url := baseURL + '?' + usernameParam + frmOptions.eQRZUsername.Text +
+    ';' + passwordParam + frmOptions.eQRZPassword.Text +
+    ';' + agentParam + ProdName + ProdVer;
+  response := HttpGet(url);
+  sessionKey := GetSessionKey(response);
+  Result := not (sessionKey = '');
 end;
 
-procedure TfrmQRZ.ParseCallsign(const response: string);
+procedure TfrmQRZ.ParseCallsign(const response: String);
 var
   stream: TStringStream;
   xml: TXMLDocument;
   node: TDOMNode;
 begin
-  stream:=TStringStream.Create(response);
+  stream := TStringStream.Create(response);
   try
-    ReadXMLFile(xml,stream);
-    node:=xml.DocumentElement.FindNode('Callsign');
-    if (node<>nil) then begin
-      eName.Text:=FindNodeText('fname', node);
-      eName.Text:=eName.Text + ' ' + FindNodeText('name', node);
-      eAddress.Text:=FindNodeText('addr1', node);
-      eCity.Text:=FindNodeText('addr2', node);
-      eCountry.Text:=FindNodeText('country', node);
-      eQSL.Text:=FindNodeText('qslmgr', node);
-      eEmail.Text:=FindNodeText('email', node);
-    end else begin
+    ReadXMLFile(xml, stream);
+    node := xml.DocumentElement.FindNode('Callsign');
+    if (node <> nil) then
+    begin
+      eName.Text := FindNodeText('fname', node);
+      eName.Text := eName.Text + ' ' + FindNodeText('name', node);
+      eAddress.Text := FindNodeText('addr1', node);
+      eCity.Text := FindNodeText('addr2', node);
+      eCountry.Text := FindNodeText('country', node);
+      eQSL.Text := FindNodeText('qslmgr', node);
+      eEmail.Text := FindNodeText('email', node);
+    end
+    else
+    begin
       ShowMessage('Callsign not found.');
     end;
   finally
@@ -142,33 +147,36 @@ begin
   end;
 end;
 
-procedure TfrmQRZ.LookupCallsign(const callsign:string);
+procedure TfrmQRZ.LookupCallsign(const callsign: String);
 const
-  sessionParam:string='s=';
-  callsignParam:string='callsign=';
+  sessionParam: String = 's=';
+  callsignParam: String = 'callsign=';
 var
-  url, response: string;
+  url, response: String;
 begin
-  url:=baseURL + '?' + sessionParam + sessionKey + ';'
-                     + callsignParam + callsign;
-  response:=HttpGet(url);
+  url := baseURL + '?' + sessionParam + sessionKey + ';' +
+    callsignParam + callsign;
+  response := HttpGet(url);
   { Check if session key was present in response and if not, reset the session variable }
   { This will make subsequent requests recreate the session }
-  if GetSessionKey(response) = '' then begin
-    sessionKey:='';
-  end else begin
+  if GetSessionKey(response) = '' then
+  begin
+    sessionKey := '';
+  end
+  else
+  begin
     ParseCallsign(response);
   end;
 end;
 
 procedure TfrmQRZ.FormActivate(Sender: TObject);
 begin
-  LastFocusedForm:=frmQRZ;
+  LastFocusedForm := frmQRZ;
 end;
 
 procedure TfrmQRZ.FormShow(Sender: TObject);
 begin
-  eCallsign.Text:=frmMain.eCallsign.Text;
+  eCallsign.Text := frmMain.eCallsign.Text;
   sbRefresh.Click;
 end;
 
@@ -187,8 +195,10 @@ begin
   eEmail.Clear;
   eName.Clear;
 
-  if sessionKey = '' then begin
-    if not(CreateSession) then begin
+  if sessionKey = '' then
+  begin
+    if not (CreateSession) then
+    begin
       ShowMessage('Login to qrz.com failed.');
       Exit;
     end;

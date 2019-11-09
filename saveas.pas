@@ -34,7 +34,7 @@ uses main;
 
 procedure TfrmSaveAs.FormActivate(Sender: TObject);
 begin
-  LastFocusedForm:=frmSaveAs;
+  LastFocusedForm := frmSaveAs;
 end;
 
 procedure TfrmSaveAs.sbCancelClick(Sender: TObject);
@@ -44,9 +44,9 @@ end;
 
 procedure TfrmSaveAs.sbSaveClick(Sender: TObject);
 begin
-  CFName:=eFileName.Text+'.dxb';
+  CFName := eFileName.Text + '.dxb';
   Close;
-  ShowMessage('Saved under name: [ '+CFName+' ]');
+  ShowMessage('Saved under name: [ ' + CFName + ' ]');
 end;
 
 end.

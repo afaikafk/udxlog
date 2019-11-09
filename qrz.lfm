@@ -14,7 +14,7 @@ object frmQRZ: TfrmQRZ
   Font.Name = 'Tahoma'
   OnActivate = FormActivate
   OnShow = FormShow
-  LCLVersion = '2.0.4.0'
+  LCLVersion = '2.0.6.0'
   object pControls: TPanel
     Left = 10
     Height = 48

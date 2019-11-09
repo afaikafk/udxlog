@@ -48,7 +48,7 @@ type
   end;
 
 const
-  CountryFileURL:string='http://www.country-files.com/cty/wl_cty.dat';
+  CountryFileURL: String = 'http://www.country-files.com/cty/wl_cty.dat';
 
 var
   frmOptions: TfrmOptions;
@@ -61,88 +61,110 @@ uses dxcluster, dxterminal, main;
 
 procedure TfrmOptions.FormActivate(Sender: TObject);
 begin
-  LastFocusedForm:=frmOptions;
+  LastFocusedForm := frmOptions;
 end;
 
 procedure TfrmOptions.FormShow(Sender: TObject);
 begin
   //dxcluster settings
-  cbEnableDXCluster.Checked:=frmMain.pmtDXCluster.Checked;
+  cbEnableDXCluster.Checked := frmMain.pmtDXCluster.Checked;
   //dx terminal settings
-  cbTerminalBackColor.Selected:=frmDXTerminal.mmTerminal.Color;
-  cbTerminalTextColor.Selected:=frmDXTerminal.mmTerminal.Font.Color;
+  cbTerminalBackColor.Selected := frmDXTerminal.mmTerminal.Color;
+  cbTerminalTextColor.Selected := frmDXTerminal.mmTerminal.Font.Color;
   //autosave settings
-  cbEnableAutoSave.Checked:=frmMain.SaveTimer.Enabled;
-  cbTimerInterval.Text:=IntToStr(frmMain.SaveTimer.Interval div 1000);
+  cbEnableAutoSave.Checked := frmMain.SaveTimer.Enabled;
+  cbTimerInterval.Text := IntToStr(frmMain.SaveTimer.Interval div 1000);
 end;
 
 procedure TfrmOptions.ReadConfig;
-var cIni:TIniFile;
-    i,DXCPort:integer;
-    DXCName,DXCHost:string;
+var
+  cIni: TIniFile;
+  i, DXCPort: Integer;
+  DXCName, DXCHost: String;
 begin
-  cIni:=TIniFile.Create(ChangeFileExt(Application.Exename,'.ini'));
-  with cIni do begin
+  cIni := TIniFile.Create(ChangeFileExt(Application.Exename, '.ini'));
+  with cIni do
+  begin
     //main form settings
-    cbEnableDXCluster.Checked:=ReadBool('WindowSettings','DXCluster',False);
-    frmMain.pmtDXCluster.Checked:=cbEnableDXCluster.Checked;
+    cbEnableDXCluster.Checked := ReadBool('WindowSettings', 'DXCluster', False);
+    frmMain.pmtDXCluster.Checked := cbEnableDXCluster.Checked;
     frmMain.ShowDXCluster(frmMain.pmtDXCluster.Checked);
-    frmMain.pssDXLog.Height:=ReadInteger('WindowSettings','DXLogHeight',frmMain.pssDXLog.Height);
-    frmMain.pssDXCluster.Height:=ReadInteger('WindowSettings','DXClusterHeight',frmMain.pssDXCluster.Height);
-    if ReadBool('WindowSettings','StartMaximized',False) then frmMain.WindowState:=wsMaximized
-    else begin
-      frmMain.WindowState:=wsNormal;
-      frmMain.Top:=ReadInteger('WindowSettings','Top',frmMain.Top);
-      frmMain.Left:=ReadInteger('WindowSettings','Left',frmMain.Left);
-      frmMain.Height:=ReadInteger('WindowSettings','Height',frmMain.Height);
-      frmMain.Width:=ReadInteger('WindowSettings','Width',frmMain.Width);
+    frmMain.pssDXLog.Height := ReadInteger('WindowSettings', 'DXLogHeight',
+      frmMain.pssDXLog.Height);
+    frmMain.pssDXCluster.Height :=
+      ReadInteger('WindowSettings', 'DXClusterHeight', frmMain.pssDXCluster.Height);
+    if ReadBool('WindowSettings', 'StartMaximized', False) then
+      frmMain.WindowState := wsMaximized
+    else
+    begin
+      frmMain.WindowState := wsNormal;
+      frmMain.Top := ReadInteger('WindowSettings', 'Top', frmMain.Top);
+      frmMain.Left := ReadInteger('WindowSettings', 'Left', frmMain.Left);
+      frmMain.Height := ReadInteger('WindowSettings', 'Height', frmMain.Height);
+      frmMain.Width := ReadInteger('WindowSettings', 'Width', frmMain.Width);
     end;
     //logwin column widths
-    for i:=0 to frmMain.lvList.Columns.Count-1 do begin
-      frmMain.lvList.Columns.Items[i].Width:=ReadInteger('WindowSettings','LogCol'+IntToStr(i)+'Width',frmMain.lvList.Columns.Items[i].Width);
+    for i := 0 to frmMain.lvList.Columns.Count - 1 do
+    begin
+      frmMain.lvList.Columns.Items[i].Width :=
+        ReadInteger('WindowSettings', 'LogCol' + IntToStr(i) + 'Width',
+        frmMain.lvList.Columns.Items[i].Width);
     end;
     //dxdisplay column widths
-    for i:=0 to frmMain.lvDXDisplay.Columns.Count-1 do begin
-      frmMain.lvDXDisplay.Columns.Items[i].Width:=ReadInteger('WindowSettings','DXDCol'+IntToStr(i)+'Width',frmMain.lvDXDisplay.Columns.Items[i].Width);
+    for i := 0 to frmMain.lvDXDisplay.Columns.Count - 1 do
+    begin
+      frmMain.lvDXDisplay.Columns.Items[i].Width :=
+        ReadInteger('WindowSettings', 'DXDCol' + IntToStr(i) + 'Width',
+        frmMain.lvDXDisplay.Columns.Items[i].Width);
     end;
     //dx cluster default host
-    DXCName:=ReadString('DXCluster','Name','');
-    DXCHost:=ReadString('DXCluster','Host','');
-    DXCPort:=ReadInteger('DXCluster','Port',23);
-    if not DXCHost.IsEmpty then begin
+    DXCName := ReadString('DXCluster', 'Name', '');
+    DXCHost := ReadString('DXCluster', 'Host', '');
+    DXCPort := ReadInteger('DXCluster', 'Port', 23);
+    if not DXCHost.IsEmpty then
+    begin
       frmDXClusterSetup.UseHost(DXCName, DXCHost, DXCPort);
     end;
     //dx terminal settings
-    if ReadBool('DXTerminalSettings','StartMaximized',False) then frmDXTerminal.WindowState:=wsMaximized
-    else begin
-      frmDXTerminal.WindowState:=wsNormal;
-      frmDXTerminal.Top:=ReadInteger('DXTerminalSettings','Top',frmDXTerminal.Top);
-      frmDXTerminal.Left:=ReadInteger('DXTerminalSettings','Left',frmDXTerminal.Left);
-      frmDXTerminal.Height:=ReadInteger('DXTerminalSettings','Height',frmDXTerminal.Height);
-      frmDXTerminal.Width:=ReadInteger('DXTerminalSettings','Width',frmDXTerminal.Width);
+    if ReadBool('DXTerminalSettings', 'StartMaximized', False) then
+      frmDXTerminal.WindowState := wsMaximized
+    else
+    begin
+      frmDXTerminal.WindowState := wsNormal;
+      frmDXTerminal.Top := ReadInteger('DXTerminalSettings', 'Top', frmDXTerminal.Top);
+      frmDXTerminal.Left := ReadInteger('DXTerminalSettings', 'Left', frmDXTerminal.Left);
+      frmDXTerminal.Height := ReadInteger('DXTerminalSettings', 'Height',
+        frmDXTerminal.Height);
+      frmDXTerminal.Width := ReadInteger('DXTerminalSettings', 'Width', frmDXTerminal.Width);
     end;
-    frmDXTerminal.mmTerminal.Color:=ReadInteger('DXTermianlSettings','BackColor',frmDXTerminal.mmTerminal.Color);
-    frmDXTerminal.mmTerminal.Font.Color:=ReadInteger('DXTermianlSettings','TextColor',frmDXTerminal.mmTerminal.Font.Color);
-    frmDXTerminal.eCommand.Color:=frmDXTerminal.mmTerminal.Color;
-    frmDXTerminal.eCommand.Font.Color:=frmDXTerminal.mmTerminal.Font.Color;
-    if ReadBool('DXTerminalSettings','BoldText',False) then begin
-      frmDXTerminal.mmTerminal.Font.Style:=frmDXTerminal.mmTerminal.Font.Style+[fsBold];
-      frmDXTerminal.eCommand.Font.Style:=frmDXTerminal.eCommand.Font.Style+[fsBold];
-      cbTerminalTextBold.Checked:=True;
-    end else begin
-      frmDXTerminal.mmTerminal.Font.Style:=frmDXTerminal.mmTerminal.Font.Style-[fsBold];
-      frmDXTerminal.eCommand.Font.Style:=frmDXTerminal.eCommand.Font.Style-[fsBold];
-      cbTerminalTextBold.Checked:=False;
+    frmDXTerminal.mmTerminal.Color :=
+      ReadInteger('DXTermianlSettings', 'BackColor', frmDXTerminal.mmTerminal.Color);
+    frmDXTerminal.mmTerminal.Font.Color :=
+      ReadInteger('DXTermianlSettings', 'TextColor', frmDXTerminal.mmTerminal.Font.Color);
+    frmDXTerminal.eCommand.Color := frmDXTerminal.mmTerminal.Color;
+    frmDXTerminal.eCommand.Font.Color := frmDXTerminal.mmTerminal.Font.Color;
+    if ReadBool('DXTerminalSettings', 'BoldText', False) then
+    begin
+      frmDXTerminal.mmTerminal.Font.Style := frmDXTerminal.mmTerminal.Font.Style + [fsBold];
+      frmDXTerminal.eCommand.Font.Style := frmDXTerminal.eCommand.Font.Style + [fsBold];
+      cbTerminalTextBold.Checked := True;
+    end
+    else
+    begin
+      frmDXTerminal.mmTerminal.Font.Style := frmDXTerminal.mmTerminal.Font.Style - [fsBold];
+      frmDXTerminal.eCommand.Font.Style := frmDXTerminal.eCommand.Font.Style - [fsBold];
+      cbTerminalTextBold.Checked := False;
     end;
     //autosave settings
-    frmMain.SaveTimer.Enabled:=ReadBool('AutoSaveSettings','AutoSaveEnabled',False);
-    frmMain.SaveTimer.Interval:=ReadInteger('AutoSaveSettings','AutoSaveInterval',frmMain.SaveTimer.Interval);
+    frmMain.SaveTimer.Enabled := ReadBool('AutoSaveSettings', 'AutoSaveEnabled', False);
+    frmMain.SaveTimer.Interval :=
+      ReadInteger('AutoSaveSettings', 'AutoSaveInterval', frmMain.SaveTimer.Interval);
     //country file
-    eCountryFileURL.Text:=ReadString('DXCC','CountryFileURL',CountryFileURL);
+    eCountryFileURL.Text := ReadString('DXCC', 'CountryFileURL', CountryFileURL);
     //qrz.com login
-    eQRZUsername.Text:=ReadString('QRZ','Username','');
-    eQRZPassword.Text:=ReadString('QRZ','Password','');
-    frmMain.sbQRZ.Enabled:=not(eQRZUsername.Text = '') and not(eQRZPassword.Text = '');
+    eQRZUsername.Text := ReadString('QRZ', 'Username', '');
+    eQRZPassword.Text := ReadString('QRZ', 'Password', '');
+    frmMain.sbQRZ.Enabled := not (eQRZUsername.Text = '') and not (eQRZPassword.Text = '');
     Free;
   end;
 end;
@@ -155,94 +177,107 @@ end;
 procedure TfrmOptions.sbOptionsSaveClick(Sender: TObject);
 begin
   //dxcluster settings
-  frmMain.pmtDXCluster.Checked:=cbEnableDXCluster.Checked;
+  frmMain.pmtDXCluster.Checked := cbEnableDXCluster.Checked;
   frmMain.ShowDXCluster(frmMain.pmtDXCluster.Checked);
   //dx terminal settings
-  frmDXTerminal.mmTerminal.Color:=cbTerminalBackColor.Selected;
-  frmDXTerminal.mmTerminal.Font.Color:=cbTerminalTextColor.Selected;
-  frmDXTerminal.eCommand.Color:=frmDXTerminal.mmTerminal.Color;
-  frmDXTerminal.eCommand.Font.Color:=frmDXTerminal.mmTerminal.Font.Color;
-  if cbTerminalTextBold.Checked then begin
-    frmDXTerminal.mmTerminal.Font.Style:=frmDXTerminal.mmTerminal.Font.Style+[fsBold];
-    frmDXTerminal.eCommand.Font.Style:=frmDXTerminal.eCommand.Font.Style+[fsBold];
-  end else begin
-    frmDXTerminal.mmTerminal.Font.Style:=frmDXTerminal.mmTerminal.Font.Style-[fsBold];
-    frmDXTerminal.eCommand.Font.Style:=frmDXTerminal.eCommand.Font.Style-[fsBold];
+  frmDXTerminal.mmTerminal.Color := cbTerminalBackColor.Selected;
+  frmDXTerminal.mmTerminal.Font.Color := cbTerminalTextColor.Selected;
+  frmDXTerminal.eCommand.Color := frmDXTerminal.mmTerminal.Color;
+  frmDXTerminal.eCommand.Font.Color := frmDXTerminal.mmTerminal.Font.Color;
+  if cbTerminalTextBold.Checked then
+  begin
+    frmDXTerminal.mmTerminal.Font.Style := frmDXTerminal.mmTerminal.Font.Style + [fsBold];
+    frmDXTerminal.eCommand.Font.Style := frmDXTerminal.eCommand.Font.Style + [fsBold];
+  end
+  else
+  begin
+    frmDXTerminal.mmTerminal.Font.Style := frmDXTerminal.mmTerminal.Font.Style - [fsBold];
+    frmDXTerminal.eCommand.Font.Style := frmDXTerminal.eCommand.Font.Style - [fsBold];
   end;
   //autosave settings
-  frmMain.SaveTimer.Enabled:=cbEnableAutoSave.Checked;
-  frmMain.SaveTimer.Interval:=StrToInt(cbTimerInterval.Text)*1000;
-  frmMain.sbQRZ.Enabled:=not(eQRZUsername.Text = '') and not(eQRZPassword.Text = '');
+  frmMain.SaveTimer.Enabled := cbEnableAutoSave.Checked;
+  frmMain.SaveTimer.Interval := StrToInt(cbTimerInterval.Text) * 1000;
+  frmMain.sbQRZ.Enabled := not (eQRZUsername.Text = '') and not (eQRZPassword.Text = '');
   WriteConfig;
   Close;
 end;
 
 procedure TfrmOptions.WriteWindowSettings;
-var cIni:TIniFile;
-    i:integer;
+var
+  cIni: TIniFile;
+  i: Integer;
 begin
-  cIni:=TIniFile.Create(ChangeFileExt(Application.Exename,'.ini'));
-  with cIni do begin
-    WriteBool('WindowSettings','StartMaximized',(frmMain.WindowState=wsMaximized));
-    WriteInteger('WindowSettings','Top',frmMain.Top);
-    WriteInteger('WindowSettings','Left',frmMain.Left);
-    WriteInteger('WindowSettings','Height',frmMain.Height);
-    WriteInteger('WindowSettings','Width',frmMain.Width);
+  cIni := TIniFile.Create(ChangeFileExt(Application.Exename, '.ini'));
+  with cIni do
+  begin
+    WriteBool('WindowSettings', 'StartMaximized', (frmMain.WindowState = wsMaximized));
+    WriteInteger('WindowSettings', 'Top', frmMain.Top);
+    WriteInteger('WindowSettings', 'Left', frmMain.Left);
+    WriteInteger('WindowSettings', 'Height', frmMain.Height);
+    WriteInteger('WindowSettings', 'Width', frmMain.Width);
 
-    for i:=0 to frmMain.lvList.Columns.Count-1 do begin
-      WriteInteger('WindowSettings','LogCol'+IntToStr(i)+'Width',frmMain.lvList.Columns.Items[i].Width);
+    for i := 0 to frmMain.lvList.Columns.Count - 1 do
+    begin
+      WriteInteger('WindowSettings', 'LogCol' + IntToStr(i) + 'Width',
+        frmMain.lvList.Columns.Items[i].Width);
     end;
 
-    WriteBool('WindowSettings','DXCluster',frmMain.pmtDXCluster.Checked);
-    WriteInteger('WindowSettings','DXLogHeight',frmMain.pssDXLog.Height);
-    WriteInteger('WindowSettings','DXClusterHeight',frmMain.pssDXCluster.Height);
+    WriteBool('WindowSettings', 'DXCluster', frmMain.pmtDXCluster.Checked);
+    WriteInteger('WindowSettings', 'DXLogHeight', frmMain.pssDXLog.Height);
+    WriteInteger('WindowSettings', 'DXClusterHeight', frmMain.pssDXCluster.Height);
 
-    for i:=0 to frmMain.lvDXDisplay.Columns.Count-1 do begin
-      WriteInteger('WindowSettings','DXDCol'+IntToStr(i)+'Width',frmMain.lvDXDisplay.Columns.Items[i].Width);
+    for i := 0 to frmMain.lvDXDisplay.Columns.Count - 1 do
+    begin
+      WriteInteger('WindowSettings', 'DXDCol' + IntToStr(i) + 'Width',
+        frmMain.lvDXDisplay.Columns.Items[i].Width);
     end;
     //dx terminal settings
-    WriteBool('DXTerminalSettings','StartMaximized',(frmDXTerminal.WindowState=wsMaximized));
-    WriteInteger('DXTerminalSettings','Top',frmDXTerminal.Top);
-    WriteInteger('DXTerminalSettings','Left',frmDXTerminal.Left);
-    WriteInteger('DXTerminalSettings','Height',frmDXTerminal.Height);
-    WriteInteger('DXTerminalSettings','Width',frmDXTerminal.Width);
+    WriteBool('DXTerminalSettings', 'StartMaximized',
+      (frmDXTerminal.WindowState = wsMaximized));
+    WriteInteger('DXTerminalSettings', 'Top', frmDXTerminal.Top);
+    WriteInteger('DXTerminalSettings', 'Left', frmDXTerminal.Left);
+    WriteInteger('DXTerminalSettings', 'Height', frmDXTerminal.Height);
+    WriteInteger('DXTerminalSettings', 'Width', frmDXTerminal.Width);
     Free;
   end;
 end;
 
 function TfrmOptions.GetDXClusterHostName: String;
-var Left,Right: integer;
-    Data:String;
+var
+  Left, Right: Integer;
+  Data: String;
 begin
-  Data:=frmMain.gbDXDisplay.Caption;
-  Left:=Data.IndexOf('[', 0);
-  Right:=Data.LastIndexOf(']',Data.Length-1);
+  Data := frmMain.gbDXDisplay.Caption;
+  Left := Data.IndexOf('[', 0);
+  Right := Data.LastIndexOf(']', Data.Length - 1);
   { Trim by 2 on both sides to strip the whitespace off }
-  Result:=Data.Substring(Left + 2,Right - Left - 2);
+  Result := Data.Substring(Left + 2, Right - Left - 2);
 end;
 
 procedure TfrmOptions.WriteConfig;
-var cIni:TIniFile;
+var
+  cIni: TIniFile;
 begin
-  cIni:=TIniFile.Create(ChangeFileExt(Application.Exename,'.ini'));
-  with cIni do begin
+  cIni := TIniFile.Create(ChangeFileExt(Application.Exename, '.ini'));
+  with cIni do
+  begin
     //dx cluster settings
-    WriteBool('WindowSettings','DXCluster',cbEnableDXCluster.Checked);
-    WriteString('DXCluster','Name',GetDXClusterHostName);
-    WriteString('DXCluster','Host',frmMain.idTelnet.Host);
-    WriteInteger('DXCluster','Port',frmMain.idTelnet.Port);
+    WriteBool('WindowSettings', 'DXCluster', cbEnableDXCluster.Checked);
+    WriteString('DXCluster', 'Name', GetDXClusterHostName);
+    WriteString('DXCluster', 'Host', frmMain.idTelnet.Host);
+    WriteInteger('DXCluster', 'Port', frmMain.idTelnet.Port);
     //main form settings
-    WriteInteger('DXTermianlSettings','BackColor',frmDXTerminal.mmTerminal.Color);
-    WriteInteger('DXTermianlSettings','TextColor',frmDXTerminal.mmTerminal.Font.Color);
-    WriteBool('DXTerminalSettings','BoldText',cbTerminalTextBold.Checked);
+    WriteInteger('DXTermianlSettings', 'BackColor', frmDXTerminal.mmTerminal.Color);
+    WriteInteger('DXTermianlSettings', 'TextColor', frmDXTerminal.mmTerminal.Font.Color);
+    WriteBool('DXTerminalSettings', 'BoldText', cbTerminalTextBold.Checked);
     //autosave settings
-    WriteBool('AutoSaveSettings','AutoSaveEnabled',frmMain.SaveTimer.Enabled);
-    WriteInteger('AutoSaveSettings','AutoSaveInterval',frmMain.SaveTimer.Interval);
+    WriteBool('AutoSaveSettings', 'AutoSaveEnabled', frmMain.SaveTimer.Enabled);
+    WriteInteger('AutoSaveSettings', 'AutoSaveInterval', frmMain.SaveTimer.Interval);
     //country file url
-    WriteString('DXCC','CountryFileURL',eCountryFileURL.Text);
+    WriteString('DXCC', 'CountryFileURL', eCountryFileURL.Text);
     //qrz login
-    WriteString('QRZ','Username',eQRZUsername.Text);
-    WriteString('QRZ','Password',eQRZPassword.Text);
+    WriteString('QRZ', 'Username', eQRZUsername.Text);
+    WriteString('QRZ', 'Password', eQRZPassword.Text);
     Free;
   end;
 end;
