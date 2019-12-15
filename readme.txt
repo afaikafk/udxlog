@@ -5,6 +5,10 @@ Any suggestions you have, send to one of us.
 
 Changelog:
 
+v1.1.3 [ 07.12.2019 ]
+-Fixed UI size on lower resolutions by removing redundant UI elements
++Added feature to save last selected DX Cluster host and load it on program startup
+
 v1.1.2 [ 04.11.2019 ]
 -Fixed telnet message handling in release build (for DX Cluster)
 -Added configuration option to change the country file download URL

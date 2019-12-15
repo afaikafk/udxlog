@@ -50,6 +50,10 @@ begin
   lblAbout.Caption := s;
 
   s := '';
+  s := s + 'v1.1.3 [ 07.12.2019 ]' + CrLf;
+  s := s + '-Fixed UI size on lower resolutions by removing redundant UI elements' + CrLf;
+  s := s + '+Added feature to save last selected DX Cluster host and load it on program startup' + CrLf;
+  s := s + CrLf;
   s := s + 'v1.1.2 [ 04.11.2019 ]' + CrLf;
   s := s + '-Fixed telnet message handling in release build (for DX Cluster)' + CrLf;
   s := s + '+Added configuration option to change the country file download URL' + CrLf;
