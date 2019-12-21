@@ -26,7 +26,7 @@ type
     sbDeleteHost: TSpeedButton;
     procedure LoadData(FileName: TFileName; Columns: Integer; lvName: TListView);
     procedure SaveData(FileName: TFileName; lvName: TListView);
-    procedure UseHost(const Name, Host: String; Port: Integer);
+    procedure UseHost(const Name, Host: string; Port: Integer);
     procedure sbCancelClick(Sender: TObject);
     procedure sbClearHostClick(Sender: TObject);
     procedure sbAddHostClick(Sender: TObject);
@@ -70,7 +70,7 @@ procedure TfrmDXClusterSetup.SaveData(FileName: TFileName; lvName: TListView);
 var
   x, y: Integer;
   tmp: TStringList;
-  s: String;
+  s: string;
 begin
   tmp := TStringList.Create;
   tmp.Clear;
@@ -92,7 +92,7 @@ end;
 procedure TfrmDXClusterSetup.LoadData(FileName: TFileName; Columns: Integer;
   lvName: TListView);
 var
-  line: String;
+  line: string;
   x, y: Integer;
   tmp: TStringList;
   tli: TListItem;
@@ -118,7 +118,7 @@ begin
   end;
 end;
 
-procedure TfrmDXClusterSetup.UseHost(const Name, Host: String; Port: Integer);
+procedure TfrmDXClusterSetup.UseHost(const Name, Host: string; Port: Integer);
 begin
   frmMain.idTelnet.Host := Host;
   frmMain.idTelnet.Port := Port;

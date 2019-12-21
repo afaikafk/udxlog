@@ -106,21 +106,21 @@ type
     procedure FormResize(Sender: TObject);
     procedure ShowDXCluster(IsVisible: Boolean);
     procedure RefreshQuickInput;
-    procedure ChangeQSL(item: Integer; Flag: String);
+    procedure ChangeQSL(item: Integer; Flag: string);
     function SaveWarn: Integer;
     procedure DeleteFromBase(index: Integer);
-    procedure LV_FindAndSelectItems(lv: TListView; const S: String; column: Integer);
+    procedure LV_FindAndSelectItems(lv: TListView; const S: string; column: Integer);
     procedure ChangeItemCount(Increment: Boolean);
     function QSLSent(index: Integer): Boolean;
     function QSLReceived(index: Integer): Boolean;
-    procedure ChangeData(ListIndex, ItemIndex: Integer; NewItem: String);
+    procedure ChangeData(ListIndex, ItemIndex: Integer; NewItem: string);
     procedure ShowDetails(index: Integer);
     procedure ChangeDisplay(ToWhat: Byte);
     procedure FillList(index: Integer);
     procedure ClearData;
     procedure LoadData(FileName: TFileName);
     procedure SaveData(FileName: TFileName);
-    function GetMyData(line: String; iData: Integer): String;
+    function GetMyData(line: string; iData: Integer): string;
     procedure LoadFNames;
     procedure sbAddClick(Sender: TObject);
     procedure lvListSelectItem(Sender: TObject; Item: TListItem; Selected: Boolean);
@@ -178,15 +178,15 @@ type
   end;
 
 const
-  ProdName: String = 'uDXLogger';
-  ProdVer: String = '1.1.2';
-  CrLf: String = Chr(13) + Chr(10);
+  ProdName: string = 'uDXLogger';
+  ProdVer: string = '1.1.2';
+  CrLf: string = Chr(13) + Chr(10);
 
 var
   frmMain: TfrmMain;
-  cID: String;
+  cID: string;
   LastIndex: Integer = 0;
-  CFName: String;
+  CFName: string;
   Modified: Boolean;
   LastSortedColumn: Integer;
   Ascending: Boolean;
@@ -195,8 +195,7 @@ var
 implementation
 
 uses add, saveas, qrz, about, exporter, adif, dxcc, dxcluster,
-  dxterminal, functions, options,
-  stats;
+  dxterminal, functions, options, stats, CountryFile;
 
 {$R *.lfm}
 
@@ -256,7 +255,7 @@ begin
   end;
 end;
 
-procedure TfrmMain.LV_FindAndSelectItems(lv: TListView; const S: String;
+procedure TfrmMain.LV_FindAndSelectItems(lv: TListView; const S: string;
   column: Integer);
 var
   i: Integer;
@@ -326,7 +325,7 @@ procedure TfrmMain.SaveData(FileName: TFileName);
 var
   x, y: Integer;
   tmp: TStringList;
-  s: String;
+  s: string;
 begin
   tmp := TStringList.Create;
   tmp.Clear;
@@ -357,7 +356,7 @@ end;
 
 procedure TfrmMain.LoadData(FileName: TFileName);
 var
-  line: String;
+  line: string;
   i, k, x, y: Integer;
   tmp: TStringList;
 begin
@@ -471,7 +470,7 @@ begin
     ShowDetails(StrToInt(Item.Caption) - 1);
 end;
 
-function TfrmMain.GetMyData(line: String; iData: Integer): String;
+function TfrmMain.GetMyData(line: string; iData: Integer): string;
 begin
   Result := ExtractDelimited(iData + 1, line, [';']);
 end;
@@ -489,7 +488,7 @@ const
   LF = #10;
 var
   Start, Stop: Integer;
-  Data: String;
+  Data: string;
 begin
   Data := BytesToString(Buffer);
   with frmDXTerminal do
@@ -784,7 +783,7 @@ begin
     SaveWarn;
 end;
 
-procedure TfrmMain.ChangeData(ListIndex, ItemIndex: Integer; NewItem: String);
+procedure TfrmMain.ChangeData(ListIndex, ItemIndex: Integer; NewItem: string);
 var
   li: TListItem;
   i: Integer;
@@ -919,7 +918,7 @@ end;
 
 procedure TfrmMain.sbDXSendClick(Sender: TObject);
 var
-  sf: String;
+  sf: string;
 begin
   sf := FormatDXFreq(eSpotFreq.Text);
   if (not (sf = '')) and (not (eSpotDX.Text = '')) then
@@ -998,10 +997,10 @@ begin
   ChangeQSL(7, '+');
 end;
 
-procedure TfrmMain.ChangeQSL(item: Integer; Flag: String);
+procedure TfrmMain.ChangeQSL(item: Integer; Flag: string);
 var
   y, index: Integer;
-  FText: String;
+  FText: string;
 begin
   FText := 'Not';
   if Flag = '+' then
@@ -1019,7 +1018,7 @@ end;
 
 procedure TfrmMain.sbSaveClick(Sender: TObject);
 var
-  BackupName: String;
+  BackupName: string;
 begin
   if CFName = '' then
   begin

@@ -36,23 +36,23 @@ type
     procedure FormShow(Sender: TObject);
     procedure FormActivate(Sender: TObject);
   private
-    function HttpGet(const sURL: String): String;
-    function FindNodeText(const Name: String; node: TDOMNode): String;
-    function GetSessionKey(const response: String): String;
+    function HttpGet(const sURL: string): string;
+    function FindNodeText(const Name: string; node: TDOMNode): string;
+    function GetSessionKey(const response: string): string;
     function CreateSession(): Boolean;
-    procedure ParseCallsign(const response: String);
-    procedure LookupCallsign(const callsign: String);
+    procedure ParseCallsign(const response: string);
+    procedure LookupCallsign(const callsign: string);
 
   public
     { Public declarations }
   end;
 
 const
-  baseURL: String = 'https://xmldata.qrz.com/xml/1.40/';
+  baseURL: string = 'https://xmldata.qrz.com/xml/1.40/';
 
 var
   frmQRZ: TfrmQRZ;
-  sessionKey: String;
+  sessionKey: string;
 
 implementation
 
@@ -60,7 +60,7 @@ uses main, options;
 
 {$R *.lfm}
 
-function TfrmQRZ.HttpGet(const sURL: String): String;
+function TfrmQRZ.HttpGet(const sURL: string): string;
 var
   httpClient: TIdHTTP;
 begin
@@ -72,7 +72,7 @@ begin
   end;
 end;
 
-function TfrmQRZ.FindNodeText(const Name: String; node: TDOMNode): String;
+function TfrmQRZ.FindNodeText(const Name: string; node: TDOMNode): string;
 begin
   Result := '';
   if (node <> nil) then
@@ -83,7 +83,7 @@ begin
   end;
 end;
 
-function TfrmQRZ.GetSessionKey(const response: String): String;
+function TfrmQRZ.GetSessionKey(const response: string): string;
 var
   stream: TStringStream;
   xml: TXMLDocument;
@@ -103,21 +103,21 @@ end;
 
 function TfrmQRZ.CreateSession(): Boolean;
 const
-  agentParam: String = 'agent=';
-  usernameParam: String = 'username=';
-  passwordParam: String = 'password=';
+  agentParam: string = 'agent=';
+  usernameParam: string = 'username=';
+  passwordParam: string = 'password=';
 var
-  url, response: String;
+  url, response: string;
 begin
   url := baseURL + '?' + usernameParam + frmOptions.eQRZUsername.Text +
-    ';' + passwordParam + frmOptions.eQRZPassword.Text +
-    ';' + agentParam + ProdName + ProdVer;
+    ';' + passwordParam + frmOptions.eQRZPassword.Text + ';' +
+    agentParam + ProdName + ProdVer;
   response := HttpGet(url);
   sessionKey := GetSessionKey(response);
   Result := not (sessionKey = '');
 end;
 
-procedure TfrmQRZ.ParseCallsign(const response: String);
+procedure TfrmQRZ.ParseCallsign(const response: string);
 var
   stream: TStringStream;
   xml: TXMLDocument;
@@ -147,15 +147,15 @@ begin
   end;
 end;
 
-procedure TfrmQRZ.LookupCallsign(const callsign: String);
+procedure TfrmQRZ.LookupCallsign(const callsign: string);
 const
-  sessionParam: String = 's=';
-  callsignParam: String = 'callsign=';
+  sessionParam: string = 's=';
+  callsignParam: string = 'callsign=';
 var
-  url, response: String;
+  url, response: string;
 begin
-  url := baseURL + '?' + sessionParam + sessionKey + ';' +
-    callsignParam + callsign;
+  url := baseURL + '?' + sessionParam + sessionKey + ';' + callsignParam + callsign;
+
   response := HttpGet(url);
   { Check if session key was present in response and if not, reset the session variable }
   { This will make subsequent requests recreate the session }

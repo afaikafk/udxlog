@@ -19,7 +19,7 @@ type
     ToolButton1: TToolButton;
     stfDialog: TSaveDialog;
     procedure GenText;
-    function StrFill(len: Integer; src: String): String;
+    function StrFill(len: Integer; src: string): string;
     function GetLongestItem(col: Integer): Integer;
     procedure FormShow(Sender: TObject);
     procedure ToolButton1Click(Sender: TObject);
@@ -41,7 +41,7 @@ uses main;
 
 {$R *.lfm}
 
-function TfrmEditor.StrFill(len: Integer; src: String): String;
+function TfrmEditor.StrFill(len: Integer; src: string): string;
 var
   i, n: Integer;
 begin
@@ -75,7 +75,7 @@ end;
 
 procedure TfrmEditor.tbSaveClick(Sender: TObject);
 var
-  cext: String;
+  cext: string;
   saveDialog: TSaveDialog;
 begin
   saveDialog := TSaveDialog.Create(self);
@@ -119,7 +119,7 @@ end;
 procedure TfrmEditor.GenText;
 var
   y, x, ci, MaxLen: Integer;
-  tmp: String;
+  tmp: string;
 begin
   with frmMain do
   begin

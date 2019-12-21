@@ -44,14 +44,14 @@ type
     eQTH: TEdit;
     sbHints: TSpeedButton;
     procedure eCommentKeyPress(Sender: TObject; var Key: Char);
-    function GetCurrentDate: String;
-    function GetCurrentTime: String;
+    function GetCurrentDate: string;
+    function GetCurrentTime: string;
     procedure QuickInput;
     procedure SelectNextEdit(Key: Char; Sender: TWinControl);
-    function GetListIndexByID(ID: String): Integer;
-    procedure FindDuplicate(Callsign: String);
+    function GetListIndexByID(ID: string): Integer;
+    procedure FindDuplicate(Callsign: string);
     procedure ResetFields;
-    function IDGen(len, index: Integer): String;
+    function IDGen(len, index: Integer): string;
     procedure sbGetCurrentDateClick(Sender: TObject);
     procedure sbGetCurrentTimeClick(Sender: TObject);
     procedure sbCancelClick(Sender: TObject);
@@ -102,7 +102,7 @@ begin
   eComment.Text := '';
 end;
 
-function TfrmAdd.IDGen(len, index: Integer): String;
+function TfrmAdd.IDGen(len, index: Integer): string;
 var
   i, n: Integer;
 begin
@@ -164,7 +164,7 @@ begin
   end;
 end;
 
-function TfrmAdd.GetListIndexByID(ID: String): Integer;
+function TfrmAdd.GetListIndexByID(ID: string): Integer;
 var
   y: Integer;
 begin
@@ -332,10 +332,10 @@ begin
   SelectNextEdit(Key, eComment);
 end;
 
-procedure TfrmAdd.FindDuplicate(Callsign: String);
+procedure TfrmAdd.FindDuplicate(Callsign: string);
 var
   y: Integer;
-  s: String;
+  s: string;
   Found: Boolean;
 begin
   s := 'Callsign found in your base: ' + CrLf;
@@ -366,7 +366,7 @@ begin
   Close;
 end;
 
-function TfrmAdd.GetCurrentDate: String;
+function TfrmAdd.GetCurrentDate: string;
 var
   st: TSystemTime;
 begin
@@ -374,7 +374,7 @@ begin
   Result := IDGen(4, st.wYear) + '.' + IDGen(2, st.wMonth) + '.' + IDGen(2, st.wDay);
 end;
 
-function TfrmAdd.GetCurrentTime: String;
+function TfrmAdd.GetCurrentTime: string;
 var
   st: TSystemTime;
 begin
@@ -394,7 +394,7 @@ end;
 
 procedure TfrmAdd.sbHintsClick(Sender: TObject);
 var
-  s: String;
+  s: string;
 begin
   s := 'Some hotkeys that should speed up the input process:' + CrLf + CrLf;
   s := s + 'Navigate with Tab and Shift+Tab or Enter and Shift+Enter.' + CrLf;

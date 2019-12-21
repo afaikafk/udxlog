@@ -12,8 +12,8 @@ type
   CheckResult = record
     Found: Boolean;
     OverRideNow: Boolean;
-    SearchFrom: String;
-    Sign: String;
+    SearchFrom: string;
+    Sign: string;
   end;
 
   TfrmDXCC = class(TForm)
@@ -35,12 +35,12 @@ type
     lblPrefix: TLabel;
     gbPrefixes: TGroupBox;
     mmPrefixes: TMemo;
-    function CompareSigns(Base, FindSign: String): Boolean;
-    function RemoveSpaces(s: String): String;
-    function CheckRecord(DataRec, Callsign: String): CheckResult;
-    procedure LoadDXCCFile(FName: String);
+    function CompareSigns(Base, FindSign: string): Boolean;
+    function RemoveSpaces(s: string): string;
+    function CheckRecord(DataRec, Callsign: string): CheckResult;
+    procedure LoadDXCCFile(FName: string);
     procedure CloseDXCCFile();
-    procedure FindDXCCInfo(Callsign: String);
+    procedure FindDXCCInfo(Callsign: string);
     procedure ExtractAndFillData(cr: CheckResult);
     procedure FormActivate(Sender: TObject);
   private
@@ -61,10 +61,10 @@ uses main, adif;
 
 {$R *.lfm}
 
-function TfrmDXCC.RemoveSpaces(s: String): String;
+function TfrmDXCC.RemoveSpaces(s: string): string;
 var
   x, x2: Integer;
-  t: String;
+  t: string;
   LastArrived: Boolean;
 begin
   Result := '';
@@ -99,10 +99,10 @@ begin
   Result := ReverseString(t) + Result;
 end;
 
-function TfrmDXCC.CompareSigns(Base, FindSign: String): Boolean;
+function TfrmDXCC.CompareSigns(Base, FindSign: string): Boolean;
 var
   i, l: Integer;
-  s, FS: String;
+  s, FS: string;
 begin
   Result := False;
   FS := FindSign;
@@ -122,10 +122,10 @@ begin
   end;
 end;
 
-function TfrmDXCC.CheckRecord(DataRec, Callsign: String): CheckResult;
+function TfrmDXCC.CheckRecord(DataRec, Callsign: string): CheckResult;
 var
   i, k, ItemCnt: Integer;
-  cData, Sign, ORedSign: String;
+  cData, Sign, ORedSign: string;
 begin
   //here we extract all possible prefixes from the current record
   i := 1;
@@ -180,7 +180,7 @@ end;
 procedure TfrmDXCC.ExtractAndFillData(cr: CheckResult);
 var
   i, ItemCnt, OvrR, EOvrR: Integer;
-  cData: String;
+  cData: string;
   li: TListItem;
 begin
   i := 1;
@@ -238,9 +238,9 @@ begin
   end;
 end;
 
-procedure TfrmDXCC.FindDXCCInfo(Callsign: String);
+procedure TfrmDXCC.FindDXCCInfo(Callsign: string);
 var
-  line, RecordToAnalyse: String;
+  line, RecordToAnalyse: string;
   y, Len: Integer;
   StillOverRide, Found: Boolean;
   ChkRes: CheckResult;
@@ -299,7 +299,7 @@ begin
   LastFocusedForm := frmDXCC;
 end;
 
-procedure TfrmDXCC.LoadDXCCFile(FName: String);
+procedure TfrmDXCC.LoadDXCCFile(FName: string);
 begin
   DXCCAvailable := False;
   tsDXCC := nil;

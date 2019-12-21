@@ -8,17 +8,17 @@ uses LCLIntf, LCLType, SysUtils, Classes, Dialogs, StrUtils;
 
 type
   swl = record
-    str: String;
-    len: String;
+    str: string;
+    len: string;
   end;
 
-function FormatFreq(src: String): String;
-function MyPos(find, src: String; Start: Integer): Integer;
+function FormatFreq(src: string): string;
+function MyPos(find, src: string; Start: Integer): Integer;
 procedure SaveToADIF;
 procedure ImportADIF;
 
 const
-  ADIFs: array [0..11] of String =
+  ADIFs: array [0..11] of string =
     ('<qso_date:', '<time_on:', '<freq:', '<mode:', '<call:', '<rst_sent:',
     '<rst_rcvd:', '<qsl_sent:', '<qsl_rcvd:', '<name:', '<qth:', '<comment:');
 
@@ -26,7 +26,7 @@ implementation
 
 uses main;
 
-function ExtractNum(s: String): String;
+function ExtractNum(s: string): string;
 var
   i: Integer;
 begin
@@ -38,7 +38,7 @@ begin
   end;
 end;
 
-function FormatFreq(src: String): String;
+function FormatFreq(src: string): string;
 var
   i, UntilDotCount: Integer;
 begin
@@ -65,7 +65,7 @@ end;
 
 function GetSWL(x, y: Integer): swl;
 var
-  s: String;
+  s: string;
 begin
   s := frmMain.lvList.Items.Item[y].SubItems.Strings[x];
   if x < 2 then
@@ -83,10 +83,10 @@ begin
   Result.len := IntToStr(Length(s));
 end;
 
-procedure GenAndSaveFile(FName: String);
+procedure GenAndSaveFile(FName: string);
 var
   x, y: Integer;
-  s: String;
+  s: string;
   ts: TStringList;
 begin
   ts := TStringList.Create;
@@ -129,10 +129,10 @@ begin
     GenAndSaveFile(saveDialog.FileName);
 end;
 
-function MyPos(find, src: String; Start: Integer): Integer;
+function MyPos(find, src: string; Start: Integer): Integer;
 var
   x, x2: Integer;
-  s: String;
+  s: string;
 begin
   Result := 0;
   for x := Start to Length(src) do
@@ -153,7 +153,7 @@ begin
   end;
 end;
 
-function CorrectADIFDate(s: String): String;
+function CorrectADIFDate(s: string): string;
 var
   i: Integer;
 begin
@@ -168,7 +168,7 @@ begin
   Result := Result + s[8];
 end;
 
-function CorrectADIFTime(s: String): String;
+function CorrectADIFTime(s: string): string;
 begin
   Result := s[1];
   Result := Result + s[2];
@@ -177,7 +177,7 @@ begin
   Result := Result + s[4];
 end;
 
-function CorrectADIFFreq(s: String): String;
+function CorrectADIFFreq(s: string): string;
 var
   i: Integer;
   Collect: Boolean;
@@ -198,7 +198,7 @@ begin
     SetLength(Result, Length(Result) - 1);
 end;
 
-function CorrectADIFQSL(s: String): String;
+function CorrectADIFQSL(s: string): string;
 begin
   if (s = 'y') or (s = 'Y') then
     Result := '+'
@@ -206,11 +206,11 @@ begin
     Result := '-';
 end;
 
-procedure ExtractRecordData(s: String; RecordIndex: Integer);
+procedure ExtractRecordData(s: string; RecordIndex: Integer);
 var
   x, StartX: Integer;
   i, DataLen: Integer;
-  n: String;
+  n: string;
 begin
   for i := 0 to Length(ADIFs) - 1 do
   begin
@@ -251,7 +251,7 @@ begin
   end;
 end;
 
-procedure ReadAndViewFile(FName: String);
+procedure ReadAndViewFile(FName: string);
 var
   ts: TStringList;
   StartFound: Boolean;
@@ -259,7 +259,7 @@ var
   CurrStartX, CurrEndX: Integer;
   x, y, y2: Integer;
   RecordCount: Integer;
-  line, s, tmp: String;
+  line, s, tmp: string;
 begin
   ts := TStringList.Create;
   ts.Clear;

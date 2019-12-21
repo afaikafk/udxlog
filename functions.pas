@@ -6,15 +6,15 @@ interface
 
 uses Classes, SysUtils, IdHTTP, IdSSLOpenSSL;
 
-function DownloadFile(const sURL, sLocalFileName: String): Boolean;
-function FormatDXFreq(strFreq: String): String;
-function NoSpace(strSpc: String): String;
+function DownloadFile(const sURL, sLocalFileName: string): Boolean;
+function FormatDXFreq(strFreq: string): string;
+function NoSpace(strSpc: string): string;
 
 implementation
 
 uses main;
 
-function DownloadFile(const sURL, sLocalFileName: String): Boolean;
+function DownloadFile(const sURL, sLocalFileName: string): Boolean;
 var
   stream: TStream;
   sslIOHandler: TIdSSLIOHandlerSocketOpenSSL;
@@ -47,7 +47,7 @@ begin
   end;
 end;
 
-function FormatDXFreq(strFreq: String): String;
+function FormatDXFreq(strFreq: string): string;
 var
   r: Real;
 begin
@@ -67,7 +67,7 @@ begin
   end;
 end;
 
-function NoSpace(strSpc: String): String;
+function NoSpace(strSpc: string): string;
 var
   i: Integer;
 begin

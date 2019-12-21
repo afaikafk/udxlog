@@ -10,7 +10,7 @@ uses
 
 type
   TStatsData = record
-    Item: String;
+    Item: string;
     Count: Integer;
   end;
 
@@ -26,9 +26,10 @@ type
     sbGenerateStats: TSpeedButton;
     pbStatus: TProgressBar;
     procedure DisplayStats;
-    function CheckIfItemExists(ItemName: String): TCheckResult;
+    function CheckIfItemExists(ItemName: string): TCheckResult;
     procedure GenerateStats(lvName: TListView; ReadCaption: Boolean;
-      SubItemIndex: Integer; UseDXCC: Boolean; CountSigns: Boolean; WatchSignDetail: Boolean);
+      SubItemIndex: Integer; UseDXCC: Boolean; CountSigns: Boolean;
+      WatchSignDetail: Boolean);
     procedure sbGenerateStatsClick(Sender: TObject);
     procedure lvStatsColumnClick(Sender: TObject; Column: TListColumn);
     procedure FormCanResize(Sender: TObject; var NewWidth, NewHeight: Integer;
@@ -59,7 +60,7 @@ begin
   lvStats.Columns.Items[0].Caption := cbCategory.Text;
 end;
 
-function TfrmStatistics.CheckIfItemExists(ItemName: String): TCheckResult;
+function TfrmStatistics.CheckIfItemExists(ItemName: string): TCheckResult;
 var
   i: Integer;
 begin
@@ -77,12 +78,13 @@ begin
 end;
 
 procedure TfrmStatistics.GenerateStats(lvName: TListView; ReadCaption: Boolean;
-  SubItemIndex: Integer; UseDXCC: Boolean; CountSigns: Boolean; WatchSignDetail: Boolean);
+  SubItemIndex: Integer; UseDXCC: Boolean; CountSigns: Boolean;
+  WatchSignDetail: Boolean);
 var
   y: Integer;
   MyChkRes: TCheckResult;
   LookFrom: Integer;
-  SearchFor: String;
+  SearchFor: string;
 begin
   pbStatus.Max := frmMain.lvList.Items.Count - 1;
   for y := 0 to frmMain.lvList.Items.Count - 1 do

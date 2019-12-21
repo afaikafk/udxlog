@@ -40,7 +40,7 @@ end;
 
 procedure TfrmAbout.FormShow(Sender: TObject);
 var
-  s: String;
+  s: string;
 begin
   gbAbout.Caption := ProdName + ' ' + ProdVer;
   s := 'Meant to be small.' + CrLf;
@@ -51,8 +51,10 @@ begin
 
   s := '';
   s := s + 'v1.1.3 [ 07.12.2019 ]' + CrLf;
-  s := s + '-Fixed UI size on lower resolutions by removing redundant UI elements' + CrLf;
-  s := s + '+Added feature to save last selected DX Cluster host and load it on program startup' + CrLf;
+  s := s + '-Fixed UI size on lower resolutions by removing redundant UI elements'
+    + CrLf;
+  s := s + '+Added feature to save last selected DX Cluster host and load it on program startup'
+    + CrLf;
   s := s + CrLf;
   s := s + 'v1.1.2 [ 04.11.2019 ]' + CrLf;
   s := s + '-Fixed telnet message handling in release build (for DX Cluster)' + CrLf;
@@ -76,7 +78,8 @@ begin
   s := s + '-Fixed DPI awareness of application' + CrLf;
   s := s + '-Fixed various minor UI issues' + CrLf;
   s := s + '-Fixed occasional crash when selecting list items' + CrLf;
-  s := s + '+Added new comment field to allow storing arbitrary extra information' + CrLf;
+  s := s + '+Added new comment field to allow storing arbitrary extra information'
+    + CrLf;
   s := s + '+Converted project from Delphi to Lazarus' + CrLf;
   s := s + CrLf;
   s := s + 'v1.0 rc2 [ 14.08.2008 ]' + CrLf;
@@ -92,7 +95,8 @@ begin
   s := s + '+Changed: Mode and MHz parameters now have predefined values' + CrLf;
   s := s + '+Added AutoSave option' + CrLf;
   s := s + '+Added statistics window' + CrLf;
-  s := s + '+Added option to save windows position and size, and terminal appearance' + CrLf;
+  s := s + '+Added option to save windows position and size, and terminal appearance'
+    + CrLf;
   s := s + '+Added default 599/599 RST' + CrLf;
   s := s + '+Added some hotkeys' + CrLf;
   s := s + '+Added DX Cluster' + CrLf;

@@ -42,13 +42,13 @@ type
     procedure FormActivate(Sender: TObject);
   private
     { Private declarations }
-    function GetDXClusterHostName: String;
+    function GetDXClusterHostName: string;
   public
     { Public declarations }
   end;
 
 const
-  CountryFileURL: String = 'http://www.country-files.com/cty/wl_cty.dat';
+  CountryFileURL: string = 'http://www.country-files.com/cty/wl_cty.dat';
 
 var
   frmOptions: TfrmOptions;
@@ -80,7 +80,7 @@ procedure TfrmOptions.ReadConfig;
 var
   cIni: TIniFile;
   i, DXCPort: Integer;
-  DXCName, DXCHost: String;
+  DXCName, DXCHost: string;
 begin
   cIni := TIniFile.Create(ChangeFileExt(Application.Exename, '.ini'));
   with cIni do
@@ -89,8 +89,8 @@ begin
     cbEnableDXCluster.Checked := ReadBool('WindowSettings', 'DXCluster', False);
     frmMain.pmtDXCluster.Checked := cbEnableDXCluster.Checked;
     frmMain.ShowDXCluster(frmMain.pmtDXCluster.Checked);
-    frmMain.pssDXLog.Height := ReadInteger('WindowSettings', 'DXLogHeight',
-      frmMain.pssDXLog.Height);
+    frmMain.pssDXLog.Height :=
+      ReadInteger('WindowSettings', 'DXLogHeight', frmMain.pssDXLog.Height);
     frmMain.pssDXCluster.Height :=
       ReadInteger('WindowSettings', 'DXClusterHeight', frmMain.pssDXCluster.Height);
     if ReadBool('WindowSettings', 'StartMaximized', False) then
@@ -242,10 +242,10 @@ begin
   end;
 end;
 
-function TfrmOptions.GetDXClusterHostName: String;
+function TfrmOptions.GetDXClusterHostName: string;
 var
   Left, Right: Integer;
-  Data: String;
+  Data: string;
 begin
   Data := frmMain.gbDXDisplay.Caption;
   Left := Data.IndexOf('[', 0);

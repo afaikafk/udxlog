@@ -15,8 +15,8 @@ type
     gbTerminal: TGroupBox;
     eCommand: TEdit;
     sbSendCommand: TSpeedButton;
-    procedure DisplayNews(buff: String);
-    procedure SendCommand(strSend: String);
+    procedure DisplayNews(buff: string);
+    procedure SendCommand(strSend: string);
     procedure eCommandKeyPress(Sender: TObject; var Key: Char);
     procedure sbSendCommandClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -35,7 +35,7 @@ uses main, functions;
 
 {$R *.lfm}
 
-procedure TfrmDXTerminal.SendCommand(strSend: String);
+procedure TfrmDXTerminal.SendCommand(strSend: string);
 var
   i: Integer;
 begin
@@ -62,10 +62,10 @@ begin
   eCommand.SetFocus;
 end;
 
-procedure TfrmDXTerminal.DisplayNews(buff: String);
+procedure TfrmDXTerminal.DisplayNews(buff: string);
 var
   i, k: Integer;
-  s: String;
+  s: string;
   li: TListItem;
 begin
   li := frmMain.lvDXDisplay.Items.Insert(0);
