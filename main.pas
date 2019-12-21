@@ -195,7 +195,7 @@ var
 implementation
 
 uses add, saveas, qrz, about, exporter, adif, dxcc, dxcluster,
-  dxterminal, functions, options, stats, CountryFile;
+  dxterminal, functions, options, stats;
 
 {$R *.lfm}
 
