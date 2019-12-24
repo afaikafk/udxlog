@@ -1,6 +1,6 @@
 unit exporter;
 
-{$MODE Delphi}
+{$mode objfpc}{$H+}
 
 interface
 

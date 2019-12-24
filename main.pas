@@ -1,6 +1,6 @@
 unit main;
 
-{$MODE Delphi}
+{$mode objfpc}{$H+}
 
 interface
 
@@ -104,7 +104,7 @@ type
     pmtStatistics: TMenuItem;
     idTelnet: TIdTelnet;
     procedure FormResize(Sender: TObject);
-    procedure ShowDXCluster(IsVisible: Boolean);
+    procedure ShowDXCluster(DXWindowVisible: Boolean);
     procedure RefreshQuickInput;
     procedure ChangeQSL(item: Integer; Flag: string);
     function SaveWarn: Integer;
@@ -155,7 +155,7 @@ type
     procedure eQICallsignChange(Sender: TObject);
     procedure pmtDXClusterClick(Sender: TObject);
     procedure pmdxcTelnetSetupClick(Sender: TObject);
-    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure pmdxcConnectClick(Sender: TObject);
     procedure pmdxcDisconnectClick(Sender: TObject);
     procedure pmdxcShowTerminalClick(Sender: TObject);
@@ -390,7 +390,7 @@ begin
   end;
 end;
 
-function SortByColumn(Item1, Item2: TListItem; Data: Integer): Integer; stdcall;
+function SortByColumn(Item1, Item2: TListItem; Data: Int64): Integer; stdcall;
 begin
   if Data = 0 then
     Result := AnsiCompareText(Item1.Caption, Item2.Caption)
@@ -602,7 +602,7 @@ begin
   LastFocusedForm := frmMain;
 end;
 
-procedure TfrmMain.FormClose(Sender: TObject; var Action: TCloseAction);
+procedure TfrmMain.FormClose(Sender: TObject; var CloseAction: TCloseAction);
 begin
   if idTelnet.Connected then
     pmdxcDisconnect.Click;
@@ -720,10 +720,10 @@ begin
   frmDXClusterSetup.ShowModal;
 end;
 
-procedure TfrmMain.ShowDXCluster(IsVisible: Boolean);
+procedure TfrmMain.ShowDXCluster(DXWindowVisible: Boolean);
 begin
-  pssDXCluster.Visible := IsVisible;
-  if IsVisible then
+  pssDXCluster.Visible := DXWindowVisible;
+  if DXWindowVisible then
   begin
     pssDXCluster.Constraints.MinHeight := gbSendDXSpot.Height;
     pssDXLog.Height := psMainAreaSplitter.Height - pssDXCluster.Height - 5;

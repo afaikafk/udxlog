@@ -1,6 +1,6 @@
 unit dxcc;
 
-{$MODE Delphi}
+{$mode objfpc}{$H+}
 
 interface
 

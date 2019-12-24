@@ -1,6 +1,6 @@
 unit options;
 
-{$MODE Delphi}
+{$mode objfpc}{$H+}
 
 interface
 
@@ -244,14 +244,14 @@ end;
 
 function TfrmOptions.GetDXClusterHostName: string;
 var
-  Left, Right: Integer;
+  LeftIndex, RightIndex: Integer;
   Data: string;
 begin
   Data := frmMain.gbDXDisplay.Caption;
-  Left := Data.IndexOf('[', 0);
-  Right := Data.LastIndexOf(']', Data.Length - 1);
+  LeftIndex := Data.IndexOf('[', 0);
+  RightIndex := Data.LastIndexOf(']', Data.Length - 1);
   { Trim by 2 on both sides to strip the whitespace off }
-  Result := Data.Substring(Left + 2, Right - Left - 2);
+  Result := Data.Substring(LeftIndex + 2, RightIndex - LeftIndex - 2);
 end;
 
 procedure TfrmOptions.WriteConfig;

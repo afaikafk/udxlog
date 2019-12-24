@@ -1,6 +1,6 @@
 unit functions;
 
-{$MODE Delphi}
+{$mode objfpc}{$H+}
 
 interface
 

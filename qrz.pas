@@ -1,6 +1,6 @@
 unit qrz;
 
-{$MODE Delphi}
+{$mode objfpc}{$H+}
 
 interface
 
@@ -37,7 +37,7 @@ type
     procedure FormActivate(Sender: TObject);
   private
     function HttpGet(const sURL: string): string;
-    function FindNodeText(const Name: string; node: TDOMNode): string;
+    function FindNodeText(const NodeName: string; node: TDOMNode): string;
     function GetSessionKey(const response: string): string;
     function CreateSession(): Boolean;
     procedure ParseCallsign(const response: string);
@@ -72,12 +72,12 @@ begin
   end;
 end;
 
-function TfrmQRZ.FindNodeText(const Name: string; node: TDOMNode): string;
+function TfrmQRZ.FindNodeText(const NodeName: string; node: TDOMNode): string;
 begin
   Result := '';
   if (node <> nil) then
   begin
-    node := node.FindNode(Name);
+    node := node.FindNode(NodeName);
     if (node <> nil) then
       Result := node.TextContent;
   end;

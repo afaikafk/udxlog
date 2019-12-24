@@ -1,6 +1,6 @@
 unit dxcluster;
 
-{$MODE Delphi}
+{$mode objfpc}{$H+}
 
 interface
 
@@ -26,14 +26,14 @@ type
     sbDeleteHost: TSpeedButton;
     procedure LoadData(FileName: TFileName; Columns: Integer; lvName: TListView);
     procedure SaveData(FileName: TFileName; lvName: TListView);
-    procedure UseHost(const Name, Host: string; Port: Integer);
+    procedure UseHost(const HostName, HostAddr: string; Port: Integer);
     procedure sbCancelClick(Sender: TObject);
     procedure sbClearHostClick(Sender: TObject);
     procedure sbAddHostClick(Sender: TObject);
     procedure sbUseSelectedHostClick(Sender: TObject);
     procedure sbDeleteHostClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
-    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure FormActivate(Sender: TObject);
   private
     { Private declarations }
@@ -55,7 +55,7 @@ begin
   LastFocusedForm := frmDXClusterSetup;
 end;
 
-procedure TfrmDXClusterSetup.FormClose(Sender: TObject; var Action: TCloseAction);
+procedure TfrmDXClusterSetup.FormClose(Sender: TObject; var CloseAction: TCloseAction);
 begin
   SaveData('hosts.dat', lvHosts);
 end;
@@ -118,12 +118,12 @@ begin
   end;
 end;
 
-procedure TfrmDXClusterSetup.UseHost(const Name, Host: string; Port: Integer);
+procedure TfrmDXClusterSetup.UseHost(const HostName, HostAddr: string; Port: Integer);
 begin
-  frmMain.idTelnet.Host := Host;
+  frmMain.idTelnet.Host := HostAddr;
   frmMain.idTelnet.Port := Port;
   frmMain.gbDXDisplay.Caption :=
-    'DX Display - Selected host: [ ' + Name + ' ] - Disconnected.';
+    'DX Display - Selected host: [ ' + HostName + ' ] - Disconnected.';
 end;
 
 procedure TfrmDXClusterSetup.sbAddHostClick(Sender: TObject);

@@ -1,6 +1,6 @@
 unit stats;
 
-{$MODE Delphi}
+{$mode objfpc}{$H+}
 
 interface
 
@@ -33,7 +33,7 @@ type
     procedure sbGenerateStatsClick(Sender: TObject);
     procedure lvStatsColumnClick(Sender: TObject; Column: TListColumn);
     procedure FormCanResize(Sender: TObject; var NewWidth, NewHeight: Integer;
-      var Resize: Boolean);
+      var CanResize: Boolean);
     procedure FormResize(Sender: TObject);
     procedure cbCategoryChange(Sender: TObject);
     procedure FormActivate(Sender: TObject);
@@ -126,7 +126,7 @@ begin
   DisplayStats;
 end;
 
-function SortByColumn(Item1, Item2: TListItem; Data: Integer): Integer; stdcall;
+function SortByColumn(Item1, Item2: TListItem; Data: Int64): Integer; stdcall;
 begin
   if Data = 0 then
     Result := AnsiCompareText(Item1.Caption, Item2.Caption)
@@ -164,7 +164,7 @@ begin
 end;
 
 procedure TfrmStatistics.FormCanResize(Sender: TObject;
-  var NewWidth, NewHeight: Integer; var Resize: Boolean);
+  var NewWidth, NewHeight: Integer; var CanResize: Boolean);
 begin
   if NewWidth < 401 then
     NewWidth := 401;

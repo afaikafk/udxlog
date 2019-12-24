@@ -1,6 +1,6 @@
 unit saveas;
 
-{$MODE Delphi}
+{$mode objfpc}{$H+}
 
 interface
 

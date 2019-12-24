@@ -1,6 +1,6 @@
 unit adif;
 
-{$MODE Delphi}
+{$mode objfpc}{$H+}
 
 interface
 

@@ -1,6 +1,6 @@
 program udxlog;
 
-{$MODE Delphi}
+{$mode objfpc}{$H+}
 
 uses
   Forms,
