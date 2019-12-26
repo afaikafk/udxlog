@@ -101,7 +101,6 @@ type
     SaveTimer: TTimer;
     pmtOptions: TMenuItem;
     pmtSaveWindowSettings: TMenuItem;
-    pmtStatistics: TMenuItem;
     idTelnet: TIdTelnet;
     procedure FormResize(Sender: TObject);
     procedure ShowDXCluster(DXWindowVisible: Boolean);
@@ -166,7 +165,6 @@ type
     procedure SaveTimerTimer(Sender: TObject);
     procedure pmtOptionsClick(Sender: TObject);
     procedure pmtSaveWindowSettingsClick(Sender: TObject);
-    procedure pmtStatisticsClick(Sender: TObject);
     procedure idTelnetConnected(Sender: TObject);
     procedure idTelnetDataAvailable(Sender: TIdTelnet; const Buffer: TIdBytes);
     procedure idTelnetDisconnected(Sender: TObject);
@@ -195,7 +193,7 @@ var
 implementation
 
 uses add, saveas, qrz, about, exporter, adif, dxcc, dxcluster,
-  dxterminal, functions, options, stats;
+  dxterminal, functions, options;
 
 {$R *.lfm}
 
@@ -812,11 +810,6 @@ procedure TfrmMain.pmtSelectAllClick(Sender: TObject);
 begin
   lvList.SelectAll;
   lvList.SetFocus;
-end;
-
-procedure TfrmMain.pmtStatisticsClick(Sender: TObject);
-begin
-  frmStatistics.Show;
 end;
 
 procedure TfrmMain.ShowDetails(index: Integer);

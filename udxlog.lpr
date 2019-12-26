@@ -17,8 +17,7 @@ uses
   dxcluster in 'dxcluster.pas' {frmDXClusterSetup},
   dxterminal in 'dxterminal.pas' {frmDXTerminal},
   functions in 'functions.pas',
-  options in 'options.pas' {frmOptions},
-  stats in 'stats.pas' {frmStatistics};
+  options in 'options.pas' {frmOptions};
 
 {$R *.res}
 
@@ -36,6 +35,5 @@ begin
   Application.CreateForm(TfrmDXClusterSetup, frmDXClusterSetup);
   Application.CreateForm(TfrmDXTerminal, frmDXTerminal);
   Application.CreateForm(TfrmOptions, frmOptions);
-  Application.CreateForm(TfrmStatistics, frmStatistics);
   Application.Run;
 end.

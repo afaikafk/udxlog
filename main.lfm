@@ -1597,10 +1597,6 @@ object frmMain: TfrmMain
     object N2: TMenuItem
       Caption = '-'
     end
-    object pmtStatistics: TMenuItem
-      Caption = 'Statistics'
-      OnClick = pmtStatisticsClick
-    end
     object pmtDXCluster: TMenuItem
       Caption = 'DX Cluster'
       OnClick = pmtDXClusterClick
