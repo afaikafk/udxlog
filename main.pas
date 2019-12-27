@@ -104,7 +104,7 @@ type
     idTelnet: TIdTelnet;
     procedure FormResize(Sender: TObject);
     procedure ShowDXCluster(DXWindowVisible: Boolean);
-    procedure RefreshQuickInput;
+    procedure FillQuickInputWithLastEntry;
     procedure ChangeQSL(item: Integer; Flag: string);
     function SaveWarn: Integer;
     procedure DeleteFromBase(index: Integer);
@@ -384,7 +384,7 @@ begin
     tmp.Free;
     rgDisplay.ItemIndex := 0;
     ChangeDisplay(0);
-    RefreshQuickInput;
+    FillQuickInputWithLastEntry;
   end;
 end;
 
@@ -398,14 +398,17 @@ begin
     Result := -Result;
 end;
 
-procedure TfrmMain.RefreshQuickInput;
+procedure TfrmMain.FillQuickInputWithLastEntry;
 begin
   if lvList.Items.Count > 0 then
   begin
-    cbQIMHz.Text := lvList.Items.Item[lvList.Items.Count - 1].SubItems.Strings[2];
-    cbQIMode.Text := lvList.Items.Item[lvList.Items.Count - 1].SubItems.Strings[3];
-    eQIRSTs.Text := lvList.Items.Item[lvList.Items.Count - 1].SubItems.Strings[5];
-    eQIRSTr.Text := lvList.Items.Item[lvList.Items.Count - 1].SubItems.Strings[6];
+    with lvList.Items.Item[lvList.Items.Count - 1].SubItems do
+    begin
+      cbQIMHz.Text := Strings[2];
+      cbQIMode.Text := Strings[3];
+      eQIRSTs.Text := Strings[5];
+      eQIRSTr.Text := Strings[6];
+    end;
   end;
 end;
 
@@ -909,7 +912,6 @@ begin
   end;
   ChangeDisplay(rgDisplay.ItemIndex);
   Modified := True;
-  RefreshQuickInput;
 end;
 
 procedure TfrmMain.sbDXClearClick(Sender: TObject);

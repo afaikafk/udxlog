@@ -224,7 +224,7 @@ begin
   ResetFields;
   eDate.SetFocus;
   Modified := True;
-  frmMain.RefreshQuickInput;
+  frmMain.FillQuickInputWithLastEntry;
   Close;
 end;
 

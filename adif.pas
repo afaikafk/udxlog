@@ -321,7 +321,7 @@ begin
         Inc(y);
     end;
     frmMain.ChangeDisplay(frmMain.rgDisplay.ItemIndex);
-    frmMain.RefreshQuickInput;
+    frmMain.FillQuickInputWithLastEntry;
     Modified := True;
     //if header not found I think it is not an adif file
   end
