@@ -230,7 +230,7 @@ end;
 
 procedure TfrmMain.eQICallsignChange(Sender: TObject);
 begin
-  frmDXCC.FindDXCCInfo(eQICallsign.Text);
+  if eQICallsign.GetTextLen > 1 then frmDXCC.FindDXCCInfo(eQICallsign.Text);
 end;
 
 procedure TfrmMain.eQICallsignKeyPress(Sender: TObject; var Key: Char);
