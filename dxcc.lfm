@@ -13,6 +13,7 @@ object frmDXCC: TfrmDXCC
   Font.Height = -14
   Font.Name = 'Tahoma'
   OnActivate = FormActivate
+  OnDestroy = FormDestroy
   LCLVersion = '2.0.6.0'
   object lblCountryName: TLabel
     Left = 10

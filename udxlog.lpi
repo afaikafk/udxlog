@@ -163,7 +163,7 @@
         <PackageName Value="indylaz"/>
       </Item2>
     </RequiredPackages>
-    <Units Count="14">
+    <Units Count="16">
       <Unit0>
         <Filename Value="udxlog.lpr"/>
         <IsPartOfProject Value="True"/>
@@ -247,12 +247,20 @@
         <ResourceBaseClass Value="Form"/>
       </Unit12>
       <Unit13>
-        <Filename Value="stats.pas"/>
+        <Filename Value="countryfile.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="frmStatistics"/>
-        <HasResources Value="True"/>
-        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="CountryFile"/>
       </Unit13>
+      <Unit14>
+        <Filename Value="chunkstreamreader.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="ChunkStreamReader"/>
+      </Unit14>
+      <Unit15>
+        <Filename Value="trie.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="Trie"/>
+      </Unit15>
     </Units>
   </ProjectOptions>
   <CompilerOptions>
@@ -294,7 +302,7 @@
     </Linking>
   </CompilerOptions>
   <Debugging>
-    <Exceptions Count="3">
+    <Exceptions Count="4">
       <Item1>
         <Name Value="EAbort"/>
       </Item1>
@@ -304,6 +312,9 @@
       <Item3>
         <Name Value="EFOpenError"/>
       </Item3>
+      <Item4>
+        <Name Value="EDXCCRecordNotFoundException"/>
+      </Item4>
     </Exceptions>
   </Debugging>
 </CONFIG>

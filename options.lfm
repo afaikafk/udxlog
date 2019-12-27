@@ -1,12 +1,12 @@
 object frmOptions: TfrmOptions
-  Left = 720
-  Height = 525
-  Top = 209
-  Width = 329
+  Left = 766
+  Height = 556
+  Top = 158
+  Width = 330
   BorderStyle = bsToolWindow
   Caption = 'Options'
-  ClientHeight = 525
-  ClientWidth = 329
+  ClientHeight = 556
+  ClientWidth = 330
   Color = clBtnFace
   DesignTimePPI = 120
   Font.Color = clWindowText
@@ -18,7 +18,7 @@ object frmOptions: TfrmOptions
   object sbOptionsSave: TSpeedButton
     Left = 189
     Height = 28
-    Top = 488
+    Top = 520
     Width = 62
     Caption = 'Save'
     Flat = True
@@ -31,7 +31,7 @@ object frmOptions: TfrmOptions
   object sbOptionsCancel: TSpeedButton
     Left = 259
     Height = 28
-    Top = 488
+    Top = 520
     Width = 62
     Caption = 'Cancel'
     Flat = True
@@ -220,7 +220,7 @@ object frmOptions: TfrmOptions
   object gbQRZAuth: TGroupBox
     Left = 10
     Height = 96
-    Top = 384
+    Top = 416
     Width = 311
     Caption = 'qrz.com login'
     ClientHeight = 74
@@ -258,13 +258,13 @@ object frmOptions: TfrmOptions
       TextHint = 'Password'
     end
   end
-  object gbCountryFileURL: TGroupBox
+  object gbCountryFile: TGroupBox
     Left = 10
-    Height = 64
+    Height = 96
     Top = 312
     Width = 311
-    Caption = 'Country file URL'
-    ClientHeight = 42
+    Caption = 'Country file'
+    ClientHeight = 74
     ClientWidth = 307
     Font.Color = clWindowText
     Font.Height = -14
@@ -285,5 +285,35 @@ object frmOptions: TfrmOptions
       TabOrder = 0
       TextHint = 'URL'
     end
+    object eCountryFilePath: TEdit
+      Left = 8
+      Height = 25
+      Top = 40
+      Width = 248
+      AutoSize = False
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
+      ParentFont = False
+      TabOrder = 1
+      TextHint = 'Path'
+    end
+    object sbFindCountryFile: TSpeedButton
+      Left = 264
+      Height = 25
+      Top = 40
+      Width = 35
+      Caption = '...'
+      Flat = True
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
+      OnClick = sbFindCountryFileClick
+      ParentFont = False
+    end
+  end
+  object CountryFileOpenDialog: TOpenDialog
+    left = 8
+    top = 512
   end
 end

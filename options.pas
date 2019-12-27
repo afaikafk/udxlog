@@ -15,12 +15,13 @@ type
   TfrmOptions = class(TForm)
     eQRZUsername: TEdit;
     eQRZPassword: TEdit;
+    eCountryFilePath: TEdit;
     eCountryFileURL: TEdit;
     gbAutoSaveOptions: TGroupBox;
     cbEnableAutoSave: TCheckBox;
     cbTimerInterval: TComboBox;
     gbQRZAuth: TGroupBox;
-    gbCountryFileURL: TGroupBox;
+    gbCountryFile: TGroupBox;
     lblAutoSaveT1: TLabel;
     lblAutoSaveT2: TLabel;
     gbDXClusterOptions: TGroupBox;
@@ -30,10 +31,13 @@ type
     cbTerminalBackColor: TColorBox;
     cbTerminalTextColor: TColorBox;
     lblTerminalTextColor: TLabel;
+    CountryFileOpenDialog: TOpenDialog;
     sbOptionsSave: TSpeedButton;
     sbOptionsCancel: TSpeedButton;
     cbTerminalTextBold: TCheckBox;
+    sbFindCountryFile: TSpeedButton;
     procedure ReadConfig;
+    procedure sbFindCountryFileClick(Sender: TObject);
     procedure WriteConfig;
     procedure WriteWindowSettings;
     procedure sbOptionsCancelClick(Sender: TObject);
@@ -48,7 +52,8 @@ type
   end;
 
 const
-  CountryFileURL: string = 'http://www.country-files.com/cty/wl_cty.dat';
+  CountryFileURL: string = 'http://www.country-files.com/cty/cty.dat';
+  CountryFilePath: string = 'cty.dat';
 
 var
   frmOptions: TfrmOptions;
@@ -161,12 +166,19 @@ begin
       ReadInteger('AutoSaveSettings', 'AutoSaveInterval', frmMain.SaveTimer.Interval);
     //country file
     eCountryFileURL.Text := ReadString('DXCC', 'CountryFileURL', CountryFileURL);
+    eCountryFilePath.Text := ReadString('DXCC', 'CountryFilePath', CountryFilePath);
     //qrz.com login
     eQRZUsername.Text := ReadString('QRZ', 'Username', '');
     eQRZPassword.Text := ReadString('QRZ', 'Password', '');
     frmMain.sbQRZ.Enabled := not (eQRZUsername.Text = '') and not (eQRZPassword.Text = '');
     Free;
   end;
+end;
+
+procedure TfrmOptions.sbFindCountryFileClick(Sender: TObject);
+begin
+  if CountryFileOpenDialog.Execute then
+    eCountryFilePath.Text := CountryFileOpenDialog.Filename;
 end;
 
 procedure TfrmOptions.sbOptionsCancelClick(Sender: TObject);
@@ -273,8 +285,9 @@ begin
     //autosave settings
     WriteBool('AutoSaveSettings', 'AutoSaveEnabled', frmMain.SaveTimer.Enabled);
     WriteInteger('AutoSaveSettings', 'AutoSaveInterval', frmMain.SaveTimer.Interval);
-    //country file url
+    //country file settings
     WriteString('DXCC', 'CountryFileURL', eCountryFileURL.Text);
+    WriteString('DXCC', 'CountryFilePath', eCountryFilePath.Text);
     //qrz login
     WriteString('QRZ', 'Username', eQRZUsername.Text);
     WriteString('QRZ', 'Password', eQRZPassword.Text);

@@ -602,9 +602,7 @@ end;
 
 procedure TfrmMain.FormClose(Sender: TObject; var CloseAction: TCloseAction);
 begin
-  if idTelnet.Connected then
-    pmdxcDisconnect.Click;
-  frmDXCC.CloseDXCCFile();
+  if idTelnet.Connected then pmdxcDisconnect.Click;
 end;
 
 procedure TfrmMain.FormCloseQuery(Sender: TObject; var CanClose: Boolean);
@@ -621,8 +619,6 @@ end;
 procedure TfrmMain.FormCreate(Sender: TObject);
 begin
   frmMain.Caption := ProdName + ' ' + ProdVer;
-  LoadFNames;
-  frmDXCC.LoadDXCCFile('wl_cty.dat');
 end;
 
 procedure TfrmMain.FormShow(Sender: TObject);
@@ -631,6 +627,13 @@ begin
   eQICallsign.SetFocus;
   frmMain.Constraints.MinHeight := gbDetails.Top + gbDetails.Height + 34;
   frmMain.Constraints.MinWidth := gbDXCC.Left + gbDXCC.Width + 10;
+
+  LoadFNames;
+  try
+    frmDXCC.LoadDXCCFile(frmOptions.eCountryFilePath.Text);
+  except
+    on E: Exception do ShowMessage(E.Message);
+  end;
 end;
 
 procedure TfrmMain.ChangeDisplay(ToWhat: Byte);
@@ -879,10 +882,17 @@ end;
 
 procedure TfrmMain.pmtDownloadDXCCFileClick(Sender: TObject);
 begin
-  if not (DownloadFile(frmOptions.eCountryFileURL.Text, 'wl_cty.dat')) then
-    ShowMessage('wl_cty.dat update failed.')
+  if not (DownloadFile(frmOptions.eCountryFileURL.Text, frmOptions.eCountryFilePath.Text)) then
+    ShowMessage('Country file update failed.')
   else
-    ShowMessage('wl_cty.dat update completed.');
+  begin
+    ShowMessage('Country file update completed.');
+    try
+      frmDXCC.LoadDXCCFile(frmOptions.eCountryFilePath.Text);
+    except
+      on E: Exception do ShowMessage(E.Message);
+    end;
+  end;
 end;
 
 procedure TfrmMain.sbDeleteClick(Sender: TObject);

@@ -1,7 +1,7 @@
 object frmMain: TfrmMain
-  Left = 453
+  Left = 625
   Height = 732
-  Top = 145
+  Top = 131
   Width = 1138
   Anchors = []
   Caption = 'frmMain'
@@ -1053,6 +1053,10 @@ object frmMain: TfrmMain
       Font.Height = -14
       Font.Name = 'Tahoma'
       GridLines = True
+      Items.LazData = {
+        3C00000001000000FFFFFFFFFFFFFFFFFFFFFFFF040000000000000000000000
+        000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+      }
       ParentFont = False
       ParentShowHint = False
       ReadOnly = True
@@ -1613,7 +1617,7 @@ object frmMain: TfrmMain
       Caption = '-'
     end
     object pmtDownloadDXCCFile: TMenuItem
-      Caption = 'Download latest wl_cty.dat'
+      Caption = 'Download latest country file'
       Bitmap.Data = {
         36030000424D3603000000000000360000002800000010000000100000000100
         1800000000000003000000000000000000000000000000000000C8C8C8C8C8C8
