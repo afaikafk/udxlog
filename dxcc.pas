@@ -6,7 +6,7 @@ interface
 
 uses
   LCLIntf, LCLType, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, StdCtrls, StrUtils, ComCtrls, Math, CountryFile;
+  Dialogs, StdCtrls, ComCtrls, CountryFile;
 
 type
 

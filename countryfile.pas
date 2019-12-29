@@ -91,14 +91,13 @@ type
   TOverrideIndicator = (
     CQZoneOpen='(',
     CQZoneClose=')',
-    ITUZoneOpen='[',
-    ITUZoneClose=']',
     LatitudeLongitudeOpen='<',
     LatitudeLongitudeClose='>',
+    ITUZoneOpen='[',
+    ITUZoneClose=']',
     ContinentOpen='{',
     ContinentClose='}',
-    LocalTimeOffsetFromGMTOpen='~',
-    LocalTimeOffsetFromGMTClose='~'
+    LocalTimeOffsetFromGMTOpenClose='~'
   );
 
 const
@@ -183,7 +182,7 @@ begin
   end;
 
   { Check if LocalTimeOffsetFromGMT is overridden }
-  LocalTimeOffsetFromGMTOverride := GetOverrideData(LocalTimeOffsetFromGMTOpen, LocalTimeOffsetFromGMTClose, RawAlias);
+  LocalTimeOffsetFromGMTOverride := GetOverrideData(LocalTimeOffsetFromGMTOpenClose, LocalTimeOffsetFromGMTOpenClose, RawAlias);
   if not LocalTimeOffsetFromGMTOverride.Data.IsEmpty then
   begin
     PrefixEndIndex := Min(PrefixEndIndex, LocalTimeOffsetFromGMTOverride.StartIndex - 1);
