@@ -69,7 +69,7 @@ type
     procedure PopulateLookupTable();
 
   public
-    constructor Create(const Path: string);
+    constructor Create(const Path: TFileName);
     destructor Destroy; override;
 
     function Count: SizeInt;
@@ -308,7 +308,7 @@ begin
   end;
 end;
 
-constructor TCountryFile.Create(const Path: string);
+constructor TCountryFile.Create(const Path: TFileName);
 var
   CountryFileStream: TFileStream;
   StreamReader: TChunkStreamReader;
