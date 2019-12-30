@@ -268,6 +268,7 @@ var Buffer: TBytes;
     RawRecord: string;
 begin
   RecordCount := 0;
+  Buffer := Default(TBytes);
   repeat
     BufferSize := StreamReader.ReadUntil(Byte(RecordDelimiter), Buffer);
     if BufferSize > 0 then
