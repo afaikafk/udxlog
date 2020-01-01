@@ -37,7 +37,7 @@ type
 
   TAliasRecordArray = array of TAliasRecord;
 
-  TDXCCRecord = record
+  TDXCCRecord = class
     Country: string;
     CQZone: Integer;
     ITUZone: Integer;
@@ -303,6 +303,7 @@ begin
       RawRecord := RawRecord.Trim();
       if not (RawRecord.IsEmpty) then
       begin
+        Destination[RecordCount] := TDXCCRecord.Create;
         ParseDXCCRecord(RawRecord, Destination[RecordCount]);
         Inc(RecordCount);
       end;
@@ -354,7 +355,13 @@ begin
 end;
 
 destructor TCountryFile.Destroy;
+var
+  Index: SizeInt;
 begin
+  for Index := Low(FDXCCRecords) to High(FDXCCRecords) do
+  begin
+    FreeAndNil(FDXCCRecords[Index]);
+  end;
   FreeAndNil(FDXCCLUT);
 end;
 
