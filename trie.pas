@@ -14,7 +14,7 @@ type
   generic TTrie<T> = class
   public
     type
-      TTrieArray = array of TTrie;
+    TTrieArray = array of TTrie;
 
   private
     FSubTries: TTrieArray;
@@ -39,7 +39,8 @@ type
 implementation
 
 constructor TTrie.Create(const Initial: T);
-const CharRangeSize: SizeInt = 94;
+const
+  CharRangeSize: SizeInt = 94;
 begin
   FValue := Initial;
   FInitialValue := Initial;
@@ -47,16 +48,20 @@ begin
 end;
 
 destructor TTrie.Destroy;
-var Index: SizeInt;
+var
+  Index: SizeInt;
 begin
-  for Index := Low(FSubTries) to High(FSubTries) do FreeAndNil(FSubTries[Index]);
+  for Index := Low(FSubTries) to High(FSubTries) do
+    FreeAndNil(FSubTries[Index]);
 end;
 
 function TTrie.FindSubTrieIndex(const Key: string): Byte;
-const MinAllowedChar: Byte = 33;
-      MaxAllowedChar: Byte = 127;
-var FirstChar: Byte;
-    ErrorMessage: string;
+const
+  MinAllowedChar: Byte = 33;
+  MaxAllowedChar: Byte = 127;
+var
+  FirstChar: Byte;
+  ErrorMessage: string;
 begin
   { Only ASCII codes in the range of 33..127 (inclusive) are allowed to be used
     as characters in keys }
@@ -71,7 +76,8 @@ begin
 end;
 
 procedure TTrie.InsertSubTrie(const Key: string; const Value: T);
-var Index: Byte;
+var
+  Index: Byte;
 begin
   Index := FindSubTrieIndex(Key);
   { If no sub-trie exists already, create it }
@@ -96,8 +102,9 @@ begin
 end;
 
 function TTrie.FindValue(const Key: string; const FallbackValue: T): T;
-var Index: Byte;
-    ResultOrNextValue: T;
+var
+  Index: Byte;
+  ResultOrNextValue: T;
 begin
   { If the current level has an explicitly stored value, use it, otherwise use
     the value from the last preceding level that had one stored explicitly }
@@ -106,19 +113,23 @@ begin
   else
     ResultOrNextValue := FallbackValue;
   { If the end of key is reached, return whatever result is obtained so far }
-  if Key.IsEmpty then Exit(ResultOrNextValue);
+  if Key.IsEmpty then
+    Exit(ResultOrNextValue);
   { Search on the next level if a sub-trie exists for the current character }
   Index := FindSubTrieIndex(Key);
   if FSubTries[Index] <> nil then
-    Result := FSubTries[Index].FindValue(Key.Substring(1, Length(Key) - 1), ResultOrNextValue)
+    Result := FSubTries[Index].FindValue(Key.Substring(1, Length(Key) - 1),
+      ResultOrNextValue)
   else
     Result := ResultOrNextValue;
 end;
 
 function TTrie.FindExact(const Key: string): T;
-var Index: Byte;
+var
+  Index: Byte;
 begin
-  if Key.IsEmpty then Exit(FValue);
+  if Key.IsEmpty then
+    Exit(FValue);
   { Otherwise search on the next level }
   Index := FindSubTrieIndex(Key);
   if FSubTries[Index] <> nil then
@@ -133,4 +144,3 @@ begin
 end;
 
 end.
-

@@ -1,7 +1,7 @@
 object frmDXClusterSetup: TfrmDXClusterSetup
-  Left = 110
+  Left = 203
   Height = 464
-  Top = 224
+  Top = 497
   Width = 329
   BorderStyle = bsToolWindow
   Caption = 'Telnet setup'

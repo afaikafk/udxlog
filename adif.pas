@@ -4,18 +4,11 @@ unit adif;
 
 interface
 
-uses LCLIntf, LCLType, SysUtils, Classes, Dialogs, StrUtils;
+uses LCLIntf, LCLType, SysUtils, Classes, Dialogs, StrUtils, DXData;
 
-type
-  swl = record
-    str: string;
-    len: string;
-  end;
-
-function FormatFreq(src: string): string;
-function MyPos(find, src: string; Start: Integer): Integer;
-procedure SaveToADIF;
-procedure ImportADIF;
+procedure SaveToADIF(const FileName: TFileName; const DataSet: TDXDataSet;
+  const FormatSettings: TFormatSettings; const ProdName, ProdVer: string);
+procedure ImportFromADIF(const FileName: TFileName; var Database: TDXDatabase);
 
 const
   ADIFs: array [0..11] of string =
@@ -24,7 +17,11 @@ const
 
 implementation
 
-uses main;
+type
+  swl = record
+    str: string;
+    len: string;
+  end;
 
 function ExtractNum(s: string): string;
 var
@@ -63,11 +60,8 @@ begin
   end;
 end;
 
-function GetSWL(x, y: Integer): swl;
-var
-  s: string;
+function GetSWL(s: string; x: Integer): swl;
 begin
-  s := frmMain.lvList.Items.Item[y].SubItems.Strings[x];
   if x < 2 then
     s := ExtractNum(s)
   else if x = 2 then
@@ -83,50 +77,113 @@ begin
   Result.len := IntToStr(Length(s));
 end;
 
-procedure GenAndSaveFile(FName: string);
+procedure SaveToADIF(const FileName: TFileName; const DataSet: TDXDataSet;
+  const FormatSettings: TFormatSettings; const ProdName, ProdVer: string);
 var
-  x, y: Integer;
-  s: string;
-  ts: TStringList;
+  DataRecord: TDXDataRecord;
+  SerializedField, ADIFRecord: string;
+  ADIFField: swl;
+  Output: TStringList;
 begin
-  ts := TStringList.Create;
-  ts.Clear;
-  with frmMain do
-  begin
-    ts.Add('<programid:' + IntToStr(Length(ProdName)) + '>' + ProdName);
-    ts.Add('<programversion:' + IntToStr(Length(ProdVer)) + '>' + ProdVer);
-    ts.Add('<eoh>');
-    for y := 0 to lvList.Items.Count - 1 do
+  Output := TStringList.Create;
+  try
+    Output.Add('<programid:' + IntToStr(Length(ProdName)) + '>' + ProdName);
+    Output.Add('<programversion:' + IntToStr(Length(ProdVer)) + '>' + ProdVer);
+    Output.Add('<eoh>');
+    ADIFRecord := '';
+    for DataRecord in DataSet do
     begin
-      s := '';
-      for x := 1 to lvList.Columns.Count - 1 do
+      SerializedField := DataRecord.DateToString(FormatSettings);
+      if not (SerializedField.IsEmpty) then
       begin
-        if not (lvList.Items.Item[y].SubItems.Strings[x - 1] = '') then
-        begin
-          s := s + ADIFs[x - 1] + GetSWL(x - 1, y).len + '>' + GetSWL(x - 1, y).str;
-        end;
+        ADIFField := GetSWL(SerializedField, 0);
+        ADIFRecord := ADIFRecord + ADIFs[0] + ADIFField.len + '>' + ADIFField.str;
       end;
-      s := s + '<eor>';
-      ts.Add(s);
-    end;
-  end;
-  ts.SaveToFile(FName);
-  ts.Free;
-end;
 
-procedure SaveToADIF;
-var
-  saveDialog: TSaveDialog;
-begin
-  saveDialog := TSaveDialog.Create(frmMain);
-  saveDialog.Title := 'Save';
-  saveDialog.InitialDir := GetCurrentDir;
-  saveDialog.Filter := 'ADIF file|*.adi';
-  saveDialog.DefaultExt := 'adi';
-  saveDialog.FilterIndex := 1;
-  saveDialog.Options := saveDialog.Options + [ofOverwritePrompt];
-  if saveDialog.Execute then
-    GenAndSaveFile(saveDialog.FileName);
+      SerializedField := DataRecord.TimeToString(FormatSettings);
+      if not (SerializedField.IsEmpty) then
+      begin
+        ADIFField := GetSWL(SerializedField, 1);
+        ADIFRecord := ADIFRecord + ADIFs[1] + ADIFField.len + '>' + ADIFField.str;
+      end;
+
+      SerializedField := DataRecord.MHzToString;
+      if not (SerializedField.IsEmpty) then
+      begin
+        ADIFField := GetSWL(SerializedField, 2);
+        ADIFRecord := ADIFRecord + ADIFs[2] + ADIFField.len + '>' + ADIFField.str;
+      end;
+
+      SerializedField := DataRecord.Mode;
+      if not (SerializedField.IsEmpty) then
+      begin
+        ADIFField := GetSWL(SerializedField, 3);
+        ADIFRecord := ADIFRecord + ADIFs[3] + ADIFField.len + '>' + ADIFField.str;
+      end;
+
+      SerializedField := DataRecord.Callsign;
+      if not (SerializedField.IsEmpty) then
+      begin
+        ADIFField := GetSWL(SerializedField, 4);
+        ADIFRecord := ADIFRecord + ADIFs[4] + ADIFField.len + '>' + ADIFField.str;
+      end;
+
+      SerializedField := DataRecord.RSTsToString;
+      if not (SerializedField.IsEmpty) then
+      begin
+        ADIFField := GetSWL(SerializedField, 5);
+        ADIFRecord := ADIFRecord + ADIFs[5] + ADIFField.len + '>' + ADIFField.str;
+      end;
+
+      SerializedField := DataRecord.RSTrToString;
+      if not (SerializedField.IsEmpty) then
+      begin
+        ADIFField := GetSWL(SerializedField, 6);
+        ADIFRecord := ADIFRecord + ADIFs[6] + ADIFField.len + '>' + ADIFField.str;
+      end;
+
+      SerializedField := DataRecord.QSLSentToString;
+      if not (SerializedField.IsEmpty) then
+      begin
+        ADIFField := GetSWL(SerializedField, 7);
+        ADIFRecord := ADIFRecord + ADIFs[7] + ADIFField.len + '>' + ADIFField.str;
+      end;
+
+      SerializedField := DataRecord.QSLReceivedToString;
+      if not (SerializedField.IsEmpty) then
+      begin
+        ADIFField := GetSWL(SerializedField, 8);
+        ADIFRecord := ADIFRecord + ADIFs[8] + ADIFField.len + '>' + ADIFField.str;
+      end;
+
+      SerializedField := DataRecord.Name;
+      if not (SerializedField.IsEmpty) then
+      begin
+        ADIFField := GetSWL(SerializedField, 9);
+        ADIFRecord := ADIFRecord + ADIFs[9] + ADIFField.len + '>' + ADIFField.str;
+      end;
+
+      SerializedField := DataRecord.QTH;
+      if not (SerializedField.IsEmpty) then
+      begin
+        ADIFField := GetSWL(SerializedField, 10);
+        ADIFRecord := ADIFRecord + ADIFs[10] + ADIFField.len + '>' + ADIFField.str;
+      end;
+
+      SerializedField := DataRecord.Comment;
+      if not (SerializedField.IsEmpty) then
+      begin
+        ADIFField := GetSWL(SerializedField, 11);
+        ADIFRecord := ADIFRecord + ADIFs[11] + ADIFField.len + '>' + ADIFField.str;
+      end;
+
+      ADIFRecord := ADIFRecord + '<eor>';
+      Output.Add(ADIFRecord);
+    end;
+    Output.SaveToFile(FileName);
+  finally
+    Output.Free;
+  end;
 end;
 
 function MyPos(find, src: string; Start: Integer): Integer;
@@ -206,7 +263,8 @@ begin
     Result := '-';
 end;
 
-procedure ExtractRecordData(s: string; RecordIndex: Integer);
+procedure ExtractRecordData(s: string; const FormatSettings: TFormatSettings;
+  var DataRecord: TDXDataRecord);
 var
   x, StartX: Integer;
   i, DataLen: Integer;
@@ -237,34 +295,59 @@ begin
         n := '';
         for x := StartX to StartX + DataLen do
           n := n + s[x];
+
         case i of
-          0: n := CorrectADIFDate(n);
-          1: n := CorrectADIFTime(n);
-          2: n := CorrectADIFFreq(n);
-          7, 8: n := CorrectADIFQSL(n);
+          0:
+          begin
+            n := CorrectADIFDate(n);
+            DataRecord.DateFromString(n, FormatSettings);
+          end;
+          1:
+          begin
+            n := CorrectADIFTime(n);
+            DataRecord.TimeFromString(n, FormatSettings);
+          end;
+          2:
+          begin
+            n := CorrectADIFFreq(n);
+            DataRecord.MHzFromString(n);
+          end;
+          3: DataRecord.Mode := n;
+          4: DataRecord.Callsign := n;
+          5: DataRecord.RSTsFromString(n);
+          6: DataRecord.RSTrFromString(n);
+          7:
+          begin
+            n := CorrectADIFQSL(n);
+            DataRecord.QSLSentFromString(n);
+          end;
+          8:
+          begin
+            n := CorrectADIFQSL(n);
+            DataRecord.QSLReceivedFromString(n);
+          end;
+          9: DataRecord.Name := n;
+          10: DataRecord.QTH := n;
+          11: DataRecord.Comment := n;
         end;
-        frmMain.sgData.Cells[i, RecordIndex] := n;
       end;
-    end
-    else
-      frmMain.sgData.Cells[i, RecordIndex] := '';
+    end;
   end;
 end;
 
-procedure ReadAndViewFile(FName: string);
+procedure ImportFromADIF(const FileName: TFileName; var Database: TDXDatabase);
 var
   ts: TStringList;
   StartFound: Boolean;
   StartX, StartY, EndX, EndY: Integer;
   CurrStartX, CurrEndX: Integer;
   x, y, y2: Integer;
-  RecordCount: Integer;
   line, s, tmp: string;
+  DataRecord: TDXDataRecord;
 begin
   ts := TStringList.Create;
   ts.Clear;
-  ts.LoadFromFile(FName);
-  RecordCount := 0;
+  ts.LoadFromFile(FileName);
   //find the end of the header
   StartFound := False;
   for y := 0 to ts.Count - 1 do
@@ -310,9 +393,9 @@ begin
               s := s + tmp[x];
           end;
         end;
-        frmMain.sgData.RowCount := frmMain.sgData.RowCount + 1;
-        ExtractRecordData(s, RecordCount);
-        Inc(RecordCount);
+        DataRecord := TDXDataRecord.Create;
+        ExtractRecordData(s, Database.FormatSettings, DataRecord);
+        Database.Add(DataRecord);
         StartX := EndX + 5;
         StartY := EndY;
         y := EndY;
@@ -320,28 +403,11 @@ begin
       else
         Inc(y);
     end;
-    frmMain.ChangeDisplay(frmMain.rgDisplay.ItemIndex);
-    frmMain.FillQuickInputWithLastEntry;
-    Modified := True;
     //if header not found I think it is not an adif file
   end
   else
     ShowMessage('Not a valid ADIF file.');
   ts.Free;
-end;
-
-procedure ImportADIF;
-var
-  openDialog: TOpenDialog;
-begin
-  openDialog := TOpenDialog.Create(frmMain);
-  openDialog.Title := 'Open';
-  openDialog.InitialDir := GetCurrentDir;
-  openDialog.Filter := 'ADIF file|*.adi';
-  openDialog.DefaultExt := 'adi';
-  openDialog.FilterIndex := 1;
-  if openDialog.Execute then
-    ReadAndViewFile(openDialog.FileName);
 end;
 
 end.

@@ -6,15 +6,19 @@ interface
 
 uses
   LCLIntf, LCLType, Messages, SysUtils, Variants, Classes, Graphics, Controls,
-  Forms, Dialogs, Menus, ExtCtrls, Grids, ComCtrls, StdCtrls, Buttons,
+  Forms, Dialogs, Menus, ExtCtrls, ComCtrls, StdCtrls, Buttons,
   PairSplitter, StrUtils, IdComponent, IdTCPConnection, IdTCPClient, IdTelnet,
-  fileutil, IdGlobal;
+  fileutil, IdGlobal, DXData;
 
 type
 
   { TfrmMain }
 
   TfrmMain = class(TForm)
+    cbFilterByQSLReceived: TCheckBox;
+    cbFilterByQSLSent: TCheckBox;
+    eSearchFor: TEdit;
+    gbCustomFilter: TGroupBox;
     mComment: TMemo;
     mmMain: TMainMenu;
     pSendDXSpot: TPanel;
@@ -28,21 +32,20 @@ type
     mmExit: TMenuItem;
     gbOpen: TGroupBox;
     cbOpen: TComboBox;
+    rbFilterByCallsign: TRadioButton;
+    rbFilterByName: TRadioButton;
+    rbFilterByQTH: TRadioButton;
+    rbFilterByComment: TRadioButton;
     sbOpen: TSpeedButton;
-    rgDisplay: TRadioGroup;
     lblItemCount: TLabel;
     stItemCount: TStaticText;
     sbSave: TSpeedButton;
-    gbSearch: TGroupBox;
-    eSearch: TEdit;
-    cbSearch: TComboBox;
-    sbSearch: TSpeedButton;
+    gbQSLFilter: TGroupBox;
     gbDetails: TGroupBox;
     lvList: TListView;
     stSplit1: TStaticText;
     sbAdd: TSpeedButton;
     sbDelete: TSpeedButton;
-    sgData: TStringGrid;
     sbQSLs: TSpeedButton;
     stSplit2: TStaticText;
     eCallsign: TEdit;
@@ -102,201 +105,179 @@ type
     pmtOptions: TMenuItem;
     pmtSaveWindowSettings: TMenuItem;
     idTelnet: TIdTelnet;
-    procedure FormResize(Sender: TObject);
-    procedure ShowDXCluster(DXWindowVisible: Boolean);
-    procedure FillQuickInputWithLastEntry;
-    procedure ChangeQSL(item: Integer; Flag: string);
-    function SaveWarn: Integer;
-    procedure DeleteFromBase(index: Integer);
-    procedure LV_FindAndSelectItems(lv: TListView; const S: string; column: Integer);
-    procedure ChangeItemCount(Increment: Boolean);
-    function QSLSent(index: Integer): Boolean;
-    function QSLReceived(index: Integer): Boolean;
-    procedure ChangeData(ListIndex, ItemIndex: Integer; NewItem: string);
-    procedure ShowDetails(index: Integer);
-    procedure ChangeDisplay(ToWhat: Byte);
-    procedure FillList(index: Integer);
-    procedure ClearData;
-    procedure LoadData(FileName: TFileName);
-    procedure SaveData(FileName: TFileName);
-    function GetMyData(line: string; iData: Integer): string;
-    procedure LoadFNames;
-    procedure sbAddClick(Sender: TObject);
-    procedure lvListSelectItem(Sender: TObject; Item: TListItem; Selected: Boolean);
-    procedure sbOpenClick(Sender: TObject);
-    procedure lvListColumnClick(Sender: TObject; Column: TListColumn);
-    procedure rgDisplayClick(Sender: TObject);
-    procedure sbSaveClick(Sender: TObject);
-    procedure lvListDblClick(Sender: TObject);
-    procedure sbQSLsClick(Sender: TObject);
-    procedure eSearchChange(Sender: TObject);
-    procedure sbSearchClick(Sender: TObject);
-    procedure sbQSLnsClick(Sender: TObject);
-    procedure sbQSLrClick(Sender: TObject);
-    procedure sbQSLnrClick(Sender: TObject);
-    procedure sbDeleteClick(Sender: TObject);
-    procedure mmExitClick(Sender: TObject);
-    procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
-    procedure cbOpenChange(Sender: TObject);
-    procedure sbQRZClick(Sender: TObject);
-    procedure mmAboutClick(Sender: TObject);
-    procedure sbToolsClick(Sender: TObject);
-    procedure sbNewClick(Sender: TObject);
-    procedure eQICallsignKeyPress(Sender: TObject; var Key: Char);
-    procedure sbInputClick(Sender: TObject);
-    procedure pmtSelectAllClick(Sender: TObject);
-    procedure pmtEPSClick(Sender: TObject);
-    procedure pmtEADIFClick(Sender: TObject);
-    procedure pmtIADIFClick(Sender: TObject);
-    procedure sbExpandDXCCClick(Sender: TObject);
-    procedure FormCreate(Sender: TObject);
-    procedure FormShow(Sender: TObject);
-    procedure eQICallsignChange(Sender: TObject);
-    procedure pmtDXClusterClick(Sender: TObject);
-    procedure pmdxcTelnetSetupClick(Sender: TObject);
+    procedure cbFilterByCallsignChange(Sender: TObject);
+    procedure cbFilterByCommentChange(Sender: TObject);
+    procedure cbFilterByNameChange(Sender: TObject);
+    procedure cbFilterByQSLReceivedChange(Sender: TObject);
+    procedure cbFilterByQSLSentChange(Sender: TObject);
+    procedure cbFilterByQTHChange(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
-    procedure pmdxcConnectClick(Sender: TObject);
-    procedure pmdxcDisconnectClick(Sender: TObject);
-    procedure pmdxcShowTerminalClick(Sender: TObject);
-    procedure sbDXClearClick(Sender: TObject);
-    procedure sbDXSendClick(Sender: TObject);
-    procedure pmtDownloadDXCCFileClick(Sender: TObject);
-    procedure pmtNewSpotClick(Sender: TObject);
-    procedure SaveTimerTimer(Sender: TObject);
-    procedure pmtOptionsClick(Sender: TObject);
-    procedure pmtSaveWindowSettingsClick(Sender: TObject);
+    procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
+    procedure FormCreate(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
+    procedure FormResize(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+    procedure cbOpenChange(Sender: TObject);
+    procedure eQICallsignChange(Sender: TObject);
+    procedure eQICallsignKeyPress(Sender: TObject; var Key: Char);
+    procedure eSearchForChange(Sender: TObject);
     procedure idTelnetConnected(Sender: TObject);
     procedure idTelnetDataAvailable(Sender: TIdTelnet; const Buffer: TIdBytes);
     procedure idTelnetDisconnected(Sender: TObject);
-    procedure FormActivate(Sender: TObject);
-  private
-    { Private declarations }
+    procedure lvListColumnClick(Sender: TObject; Column: TListColumn);
+    procedure lvListData(Sender: TObject; Item: TListItem);
+    procedure lvListDblClick(Sender: TObject);
+    procedure lvListSelectItem(Sender: TObject; Item: TListItem; Selected: Boolean);
+    procedure mmAboutClick(Sender: TObject);
+    procedure mmExitClick(Sender: TObject);
+    procedure pmtDownloadDXCCFileClick(Sender: TObject);
+    procedure pmtDXClusterClick(Sender: TObject);
+    procedure pmtEADIFClick(Sender: TObject);
+    procedure pmtEPSClick(Sender: TObject);
+    procedure pmtIADIFClick(Sender: TObject);
+    procedure pmtNewSpotClick(Sender: TObject);
+    procedure pmtOptionsClick(Sender: TObject);
+    procedure pmtSaveWindowSettingsClick(Sender: TObject);
+    procedure pmtSelectAllClick(Sender: TObject);
+    procedure pmdxcConnectClick(Sender: TObject);
+    procedure pmdxcDisconnectClick(Sender: TObject);
+    procedure pmdxcShowTerminalClick(Sender: TObject);
+    procedure pmdxcTelnetSetupClick(Sender: TObject);
+    procedure rgDisplaySelectionChanged(Sender: TObject);
+    procedure sbAddClick(Sender: TObject);
+    procedure sbDeleteClick(Sender: TObject);
+    procedure sbDXClearClick(Sender: TObject);
+    procedure sbDXSendClick(Sender: TObject);
+    procedure sbExpandDXCCClick(Sender: TObject);
+    procedure sbInputClick(Sender: TObject);
+    procedure sbNewClick(Sender: TObject);
+    procedure sbOpenClick(Sender: TObject);
+    procedure sbQRZClick(Sender: TObject);
+    procedure sbQSLsClick(Sender: TObject);
+    procedure sbQSLnsClick(Sender: TObject);
+    procedure sbQSLrClick(Sender: TObject);
+    procedure sbQSLnrClick(Sender: TObject);
+    procedure sbSaveClick(Sender: TObject);
+    procedure sbToolsClick(Sender: TObject);
+    procedure SaveTimerTimer(Sender: TObject);
+
+
+
+
   public
-    { Public declarations }
+    procedure ShowDXCluster(DXWindowVisible: Boolean);
+
+  private
+    procedure LockDatabaseUI(Locked: Boolean);
+    procedure LoadDatabaseList;
+    procedure SelectDatabase(Path: TFileName);
+    procedure LoadDataSet;
+    procedure ResetFilters;
+    procedure ResetQuickInput;
+    procedure FillQuickInputWithLastEntry;
+    procedure AddFromQuickInput;
+    procedure FindDuplicates(Callsign: string);
+    procedure UpdateItemCount;
+    procedure UpdateQSLReceived(Received: Boolean);
+    procedure UpdateQSLSent(Sent: Boolean);
+    function AskToSaveDatabase: TModalResult;
+
+  private
+    FDatabase: TDXDatabase;
+    FCurrentDataSet: TDXDataSet;
+    FLastFoundIndex: SizeInt;
   end;
 
 const
   ProdName: string = 'uDXLogger';
   ProdVer: string = '1.1.2';
-  CrLf: string = Chr(13) + Chr(10);
 
 var
   frmMain: TfrmMain;
-  cID: string;
-  LastIndex: Integer = 0;
-  CFName: string;
-  Modified: Boolean;
-  LastSortedColumn: Integer;
-  Ascending: Boolean;
   LastFocusedForm: TForm;
 
 implementation
 
-uses add, saveas, qrz, about, exporter, adif, dxcc, dxcluster,
+uses LazSysUtils, add, saveas, qrz, about, exporter, adif, dxcc, dxcluster,
   dxterminal, functions, options;
 
 {$R *.lfm}
 
-procedure TfrmMain.LoadFNames;
-var
-  cDir: Ansistring;
-  sInfo: TSearchRec;
+procedure TfrmMain.LockDatabaseUI(Locked: Boolean);
 begin
-  GetDir(0, cDir);
-  cDir := cDir + '\*.dxb';
+  sbInput.Enabled := not (Locked);
+  lvList.Enabled := not (Locked);
+  gbQSLFilter.Enabled := not (Locked);
+  gbCustomFilter.Enabled := not (Locked);
+  sbSave.Enabled := not (Locked);
+  sbAdd.Enabled := not (Locked);
+  sbDelete.Enabled := not (Locked);
+  sbQSLs.Enabled := not (Locked);
+  sbQSLns.Enabled := not (Locked);
+  sbQSLr.Enabled := not (Locked);
+  sbQSLnr.Enabled := not (Locked);
+  sbQRZ.Enabled := not (Locked);
+  pmtExport.Enabled := not (Locked);
+  pmtImport.Enabled := not (Locked);
+  pmtSelectAll.Enabled := not (Locked);
+  pmtNewSpot.Enabled := not (Locked);
+end;
+
+procedure TfrmMain.LoadDatabaseList;
+var
+  Pattern: string;
+  Match: TSearchRec;
+begin
+  Pattern := '';
+  GetDir(0, Pattern);
+  Pattern := Pattern + '\*.dxb';
   cbOpen.Clear;
-  if FindFirst(cDir, faAnyFile, sInfo) = 0 then
+  if FindFirst(Pattern, faAnyFile, Match) = 0 then
   begin
     repeat
-      cbOpen.Items.Add(sInfo.Name);
-    until FindNext(sInfo) <> 0;
-    FindClose(sInfo);
+      cbOpen.Items.Add(Match.Name);
+    until FindNext(Match) <> 0;
+    FindClose(Match);
     cbOpen.ItemIndex := 0;
   end;
 end;
 
-procedure TfrmMain.ClearData;
+procedure TfrmMain.SelectDatabase(Path: TFileName);
 var
-  x, y: Integer;
+  Index: Integer;
 begin
-  for y := 0 to sgData.RowCount - 1 do
+  for Index := 0 to cbOpen.Items.Count - 1 do
   begin
-    for x := 0 to sgData.ColCount - 1 do
+    if cbOpen.Items[Index] = Path then
     begin
-      sgData.Cells[x, y] := '';
+      cbOpen.ItemIndex := Index;
+      Break;
     end;
   end;
 end;
 
 procedure TfrmMain.eQICallsignChange(Sender: TObject);
 begin
-  if eQICallsign.GetTextLen > 1 then frmDXCC.FindDXCCInfo(eQICallsign.Text);
+  if eQICallsign.GetTextLen > 1 then
+    frmDXCC.FindDXCCInfo(eQICallsign.Text);
 end;
 
 procedure TfrmMain.eQICallsignKeyPress(Sender: TObject; var Key: Char);
 begin
   if Key = #13 then
-  begin
-    frmAdd.QuickInput;
-    eQICallsign.Text := '';
-  end;
+    sbInput.Click;
 end;
 
-procedure TfrmMain.eSearchChange(Sender: TObject);
+procedure TfrmMain.eSearchForChange(Sender: TObject);
 begin
-  if eSearch.Text <> '' then
-  begin
-    LV_FindAndSelectItems(lvList, eSearch.Text, cbSearch.ItemIndex);
-    lvList.SetFocus;
-    eSearch.SetFocus;
-    eSearch.SelStart := Length(eSearch.Text);
-  end;
+  LoadDataSet;
 end;
 
-procedure TfrmMain.LV_FindAndSelectItems(lv: TListView; const S: string;
-  column: Integer);
-var
-  i: Integer;
-  found: Boolean;
-  lvItem: TListItem;
+procedure TfrmMain.UpdateItemCount;
 begin
-  Assert(Assigned(lv));
-  Assert((lv.ViewStyle = vsReport) or (column = 0));
-  Assert(S <> '');
-  for i := LastIndex to lv.Items.Count - 1 do
-  begin
-    lvItem := lv.Items[i];
-    if column = 0 then
-      found := AnsiContainsText(lvItem.Caption, S)
-    else if column > 0 then
-    begin
-      if lvItem.SubItems.Count >= Column then
-      begin
-        found := AnsiContainsText(lvItem.SubItems[column - 1], S);
-      end
-      else
-      begin
-        found := False;
-        LastIndex := 0;
-        Break;
-      end;
-    end
-    else
-    begin
-      found := False;
-      LastIndex := 0;
-      Break;
-    end;
-    if found then
-    begin
-      lv.ClearSelection;
-      lvItem.MakeVisible(False);
-      lv.Selected := lvItem;
-      LastIndex := lv.Selected.Index + 1;
-      Exit;
-    end;
-  end;
-  LastIndex := 0;
+  lvList.Items.Count := FCurrentDataSet.Size;
+  stItemCount.Caption := IntToStr(FCurrentDataSet.Size);
 end;
 
 procedure TfrmMain.mmAboutClick(Sender: TObject);
@@ -310,8 +291,24 @@ begin
 end;
 
 procedure TfrmMain.pmtEADIFClick(Sender: TObject);
+var
+  SaveDialog: TSaveDialog;
 begin
-  SaveToADIF;
+  SaveDialog := TSaveDialog.Create(Self);
+  try
+    SaveDialog.Title := 'Save';
+    SaveDialog.InitialDir := GetCurrentDir;
+    SaveDialog.Filter := 'ADIF file|*.adi';
+    SaveDialog.DefaultExt := 'adi';
+    SaveDialog.FilterIndex := 1;
+    SaveDialog.Options := SaveDialog.Options + [ofOverwritePrompt];
+    if SaveDialog.Execute then
+    begin
+      SaveToADIF(SaveDialog.FileName, FCurrentDataSet, FDatabase.FormatSettings,
+        ProdName, ProdVer);
+    end;
+  finally
+  end;
 end;
 
 procedure TfrmMain.pmtEPSClick(Sender: TObject);
@@ -319,83 +316,29 @@ begin
   frmEditor.ShowModal;
 end;
 
-procedure TfrmMain.SaveData(FileName: TFileName);
-var
-  x, y: Integer;
-  tmp: TStringList;
-  s: string;
-begin
-  tmp := TStringList.Create;
-  tmp.Clear;
-  for y := 0 to sgData.RowCount - 1 do
-  begin
-    s := '';
-    for x := 0 to sgData.ColCount - 1 do
-    begin
-      s := s + sgData.Cells[x, y];
-      s := s + ';';
-    end;
-    // If all cells of a row are empty, the string will contain only the
-    // delimiters, and it's length is the column count in only that case
-    if not (s.Length = sgData.ColCount) then
-    begin
-      tmp.Add(s);
-    end;
-  end;
-  tmp.SaveToFile(FileName);
-  tmp.Free;
-end;
-
 procedure TfrmMain.SaveTimerTimer(Sender: TObject);
 begin
   sbSave.Click;
-  ShowMessage('saved.');
+  ShowMessage('Auto-save completed.');
 end;
 
-procedure TfrmMain.LoadData(FileName: TFileName);
-var
-  line: string;
-  i, k, x, y: Integer;
-  tmp: TStringList;
+procedure TfrmMain.ResetFilters;
 begin
-  ClearData;
-  sgData.RowCount := 0;
-  lvList.Clear;
-  CFName := FileName;
-  if FileExists(FileName) then
-  begin
-    tmp := TStringList.Create;
-    tmp.Clear;
-    tmp.LoadFromFile(FileName);
-    x := 0;
-    y := 0;
-    for k := 0 to tmp.Count - 1 do
-    begin
-      line := tmp.Strings[k];
-      sgData.RowCount := sgData.RowCount + 1;
-      for i := 0 to sgData.ColCount - 1 do
-      begin
-        sgData.Cells[x, y] := GetMyData(line, i);
-        Inc(x);
-      end;
-      Inc(y);
-      x := 0;
-    end;
-    tmp.Free;
-    rgDisplay.ItemIndex := 0;
-    ChangeDisplay(0);
-    FillQuickInputWithLastEntry;
-  end;
+  cbFilterByQSLSent.State := cbGrayed;
+  cbFilterByQSLReceived.State := cbGrayed;
+  eSearchFor.Clear;
+  rbFilterByCallsign.Checked := True;
+  rbFilterByName.Checked := False;
+  rbFilterByQTH.Checked := False;
+  rbFilterByComment.Checked := False;
 end;
 
-function SortByColumn(Item1, Item2: TListItem; Data: Int64): Integer; stdcall;
+procedure TfrmMain.ResetQuickInput;
 begin
-  if Data = 0 then
-    Result := AnsiCompareText(Item1.Caption, Item2.Caption)
-  else
-    Result := AnsiCompareText(Item1.SubItems[Data - 1], Item2.SubItems[Data - 1]);
-  if not Ascending then
-    Result := -Result;
+  cbQIMHz.Text := '';
+  cbQIMode.Text := '';
+  eQIRSTs.Text := '599';
+  eQIRSTr.Text := '599';
 end;
 
 procedure TfrmMain.FillQuickInputWithLastEntry;
@@ -412,68 +355,40 @@ begin
   end;
 end;
 
-procedure TfrmMain.lvListColumnClick(Sender: TObject; Column: TListColumn);
-begin
-  if Column.Index = LastSortedColumn then
-    Ascending := not Ascending
-  else
-    LastSortedColumn := Column.Index;
-  TListView(Sender).CustomSort(@SortByColumn, Column.Index);
-end;
-
 procedure TfrmMain.lvListDblClick(Sender: TObject);
 var
-  index: Integer;
+  Id: TDXDataRecordId;
+  DataRecord: TDXDataRecord;
 begin
-  if lvList.ItemIndex > -1 then
+  if lvList.Selected <> nil then
   begin
-    index := StrToInt(lvList.Selected.Caption) - 1;
-
-    eCallsign.Text := sgData.Cells[4, index];
-    mComment.Text := sgData.Cells[11, index];
-
-    frmDXCC.FindDXCCInfo(eCallsign.Text);
-
+    Id := StrToInt(lvList.Selected.Caption);
+    DataRecord := FDatabase.Get(Id);
+    frmAdd.PopulateFields(DataRecord);
     frmAdd.Caption := 'Modify';
     frmAdd.sbAdd.Caption := 'Modify';
-    frmAdd.eDate.Text := sgData.Cells[0, index];
-    frmAdd.eUTC.Text := sgData.Cells[1, index];
-    frmAdd.cbMHz.Text := sgData.Cells[2, index];
-    frmAdd.cbMode.Text := sgData.Cells[3, index];
-    frmAdd.eCallsign.Text := sgData.Cells[4, index];
-    frmAdd.eRSTs.Text := sgData.Cells[5, index];
-    frmAdd.eRSTr.Text := sgData.Cells[6, index];
-    frmAdd.cbQSLs.Checked := QSLSent(index);
-    frmAdd.cbQSLr.Checked := QSLReceived(index);
-    frmAdd.eName.Text := sgData.Cells[9, index];
-    frmAdd.eQTH.Text := sgData.Cells[10, index];
-    frmAdd.eComment.Text := sgData.Cells[11, index];
-    frmAdd.ShowModal;
-  end;
-end;
 
-procedure TfrmMain.ChangeItemCount(Increment: Boolean);
-var
-  ItemCnt: Integer;
-begin
-  ItemCnt := StrToInt(stItemCount.Caption);
-  if Increment then
-    Inc(ItemCnt)
-  else
-    Dec(ItemCnt);
-  stItemCount.Caption := IntToStr(ItemCnt);
+    if frmAdd.ShowModal = mrOk then
+    begin
+      DataRecord := frmAdd.CollectFields;
+      lvList.BeginUpdate;
+      FDatabase.Update(Id, DataRecord);
+      LoadDataSet;
+      lvList.EndUpdate;
+    end;
+  end;
 end;
 
 procedure TfrmMain.lvListSelectItem(Sender: TObject; Item: TListItem;
   Selected: Boolean);
 begin
   if Selected then
-    ShowDetails(StrToInt(Item.Caption) - 1);
-end;
-
-function TfrmMain.GetMyData(line: string; iData: Integer): string;
-begin
-  Result := ExtractDelimited(iData + 1, line, [';']);
+  begin
+    gbDetails.Caption := 'Details [' + Item.Caption + ']';
+    eCallsign.Text := Item.SubItems[4];
+    mComment.Text := Item.SubItems[11];
+    frmDXCC.FindDXCCInfo(eCallsign.Text);
+  end;
 end;
 
 procedure TfrmMain.idTelnetConnected(Sender: TObject);
@@ -503,7 +418,8 @@ begin
     while Start <= Length(Data) do
     begin
       mmTerminal.Lines.Strings[mmTerminal.Lines.Count - 1] :=
-        mmTerminal.Lines.Strings[mmTerminal.Lines.Count - 1] + Copy(Data, Start, Stop - Start);
+        mmTerminal.Lines.Strings[mmTerminal.Lines.Count - 1] +
+        Copy(Data, Start, Stop - Start);
       if (Stop <= Length(Data)) and (Data[Stop] = CR) then
       begin
         mmTerminal.Lines.Add('');
@@ -539,63 +455,29 @@ begin
     'Disconnected', []);
 end;
 
-procedure TfrmMain.FillList(index: Integer);
-var
-  li: TListItem;
+procedure TfrmMain.lvListColumnClick(Sender: TObject; Column: TListColumn);
 begin
-  if sgData.Cells[0, index] <> '' then
+  if Column.Index = lvList.SortColumn then
   begin
-    with lvList do
-    begin
-      li := Items.Add;
-      li.Caption := frmAdd.IDGen(10, index + 1);
-      li.SubItems.Add(sgData.Cells[0, index]);
-      li.SubItems.Add(sgData.Cells[1, index]);
-      li.SubItems.Add(sgData.Cells[2, index]);
-      li.SubItems.Add(sgData.Cells[3, index]);
-      li.SubItems.Add(sgData.Cells[4, index]);
-      li.SubItems.Add(sgData.Cells[5, index]);
-      li.SubItems.Add(sgData.Cells[6, index]);
-      if QSLSent(index) then
-        li.SubItems.Add('Yes')
-      else
-        li.SubItems.Add('Not');
-      if QSLReceived(index) then
-        li.SubItems.Add('Yes')
-      else
-        li.SubItems.Add('Not');
-      li.SubItems.Add(sgData.Cells[9, index]);
-      li.SubItems.Add(sgData.Cells[10, index]);
-      li.SubItems.Add(sgData.Cells[11, index]);
-      li.MakeVisible(False);
-    end;
-  end;
-end;
-
-function TfrmMain.SaveWarn: Integer;
-var
-  r: Integer;
-begin
-  r := MessageDlg('Save', 'Base is modified. Save Changes?', mtConfirmation,
-    [mbYes, mbNo, mbIgnore], 0);
-  if r = mrYes then
-  begin
-    Result := idYes;
-    sbSave.Click;
-    lvList.Clear;
-    Exit;
-  end
-  else if r = mrNo then
-  begin
-    Result := idNo;
-    lvList.Clear;
-    Modified := False;
+    { Flip sort direction }
+    if lvList.SortDirection = sdAscending then
+      lvList.SortDirection := sdDescending
+    else
+      lvList.SortDirection := sdAscending;
   end
   else
-  begin
-    Result := idCancel;
-    Exit;
-  end;
+    lvList.SortColumn := Column.Index;
+
+  LoadDataSet;
+end;
+
+function TfrmMain.AskToSaveDatabase: TModalResult;
+begin
+  Result := MessageDlg('Save', 'Database has been modified. Save Changes?',
+    mtConfirmation, [mbYes, mbNo, mbIgnore], 0);
+
+  if Result = mrYes then
+    sbSave.Click;
 end;
 
 procedure TfrmMain.FormActivate(Sender: TObject);
@@ -603,92 +485,83 @@ begin
   LastFocusedForm := frmMain;
 end;
 
+procedure TfrmMain.cbFilterByQSLSentChange(Sender: TObject);
+begin
+  LoadDataSet;
+end;
+
+procedure TfrmMain.cbFilterByQTHChange(Sender: TObject);
+begin
+  LoadDataSet;
+end;
+
+procedure TfrmMain.cbFilterByQSLReceivedChange(Sender: TObject);
+begin
+  LoadDataSet;
+end;
+
+procedure TfrmMain.cbFilterByCallsignChange(Sender: TObject);
+begin
+  LoadDataSet;
+end;
+
+procedure TfrmMain.cbFilterByCommentChange(Sender: TObject);
+begin
+  LoadDataSet;
+end;
+
+procedure TfrmMain.cbFilterByNameChange(Sender: TObject);
+begin
+  LoadDataSet;
+end;
+
 procedure TfrmMain.FormClose(Sender: TObject; var CloseAction: TCloseAction);
 begin
-  if idTelnet.Connected then pmdxcDisconnect.Click;
+  if idTelnet.Connected then
+    pmdxcDisconnect.Click;
 end;
 
 procedure TfrmMain.FormCloseQuery(Sender: TObject; var CanClose: Boolean);
 var
-  r: Integer;
+  Result: TModalResult;
 begin
-  if Modified then
+  if (FDatabase <> nil) and FDatabase.Modified then
   begin
-    r := SaveWarn;
-    CanClose := (r <> idCancel);
+    Result := MessageDlg('Save', 'Database has been modified. Save Changes?',
+      mtConfirmation, [mbYes, mbNo, mbCancel], 0);
+    if Result = mrYes then
+      sbSave.Click;
+    CanClose := (Result <> mrCancel);
   end;
 end;
 
 procedure TfrmMain.FormCreate(Sender: TObject);
 begin
   frmMain.Caption := ProdName + ' ' + ProdVer;
+  FLastFoundIndex := -1;
+end;
+
+procedure TfrmMain.FormDestroy(Sender: TObject);
+begin
+  FreeAndNil(FCurrentDataSet);
+  FreeAndNil(FDatabase);
 end;
 
 procedure TfrmMain.FormShow(Sender: TObject);
 begin
+  LockDatabaseUI(True);
   frmOptions.ReadConfig;
   eQICallsign.SetFocus;
   frmMain.Constraints.MinHeight := gbDetails.Top + gbDetails.Height + 34;
   frmMain.Constraints.MinWidth := gbDXCC.Left + gbDXCC.Width + 10;
 
-  LoadFNames;
+  LoadDatabaseList;
   try
     frmDXCC.LoadDXCCFile(frmOptions.eCountryFilePath.Text);
   except
-    on E: Exception do ShowMessage(E.Message);
+    on E: Exception do
+      ShowMessage(E.Message);
   end;
-end;
-
-procedure TfrmMain.ChangeDisplay(ToWhat: Byte);
-var
-  y, ItemC: Integer;
-begin
-  lvList.Clear;
-  ItemC := 0;
-  for y := 0 to sgData.RowCount - 1 do
-  begin
-    if ToWhat = 0 then
-    begin
-      FillList(y);
-      Inc(ItemC);
-    end
-    else
-    begin
-      if ToWhat = 1 then
-      begin
-        if QSLSent(y) then
-        begin
-          FillList(y);
-          Inc(ItemC);
-        end;
-      end
-      else if ToWhat = 2 then
-      begin
-        if not (QSLSent(y)) then
-        begin
-          FillList(y);
-          Inc(ItemC);
-        end;
-      end
-      else if ToWhat = 3 then
-      begin
-        if QSLReceived(y) then
-        begin
-          FillList(y);
-          Inc(ItemC);
-        end;
-      end
-      else if ToWhat = 4 then
-      begin
-        if not (QSLReceived(y)) then
-        begin
-          FillList(y);
-          Inc(ItemC);
-        end;
-      end;
-    end;
-  end;
-  stItemCount.Caption := IntToStr(ItemC);
 end;
 
 procedure TfrmMain.pmdxcConnectClick(Sender: TObject);
@@ -750,6 +623,29 @@ begin
   end;
 end;
 
+procedure TfrmMain.lvListData(Sender: TObject; Item: TListItem);
+var
+  Id: TDXDataRecordId;
+  DataRecord: TDXDataRecord;
+begin
+  Id := FCurrentDataSet.GetId(Item.Index);
+  DataRecord := FCurrentDataSet.GetData(Item.Index);
+
+  Item.Caption := IntToStr(Id).PadLeft(10, '0');
+  Item.SubItems.Add(DataRecord.DateToString(FDatabase.FormatSettings));
+  Item.SubItems.Add(DataRecord.TimeToString(FDatabase.FormatSettings));
+  Item.SubItems.Add(DataRecord.MHzToString);
+  Item.SubItems.Add(DataRecord.ModeToString);
+  Item.SubItems.Add(DataRecord.CallsignToString);
+  Item.SubItems.Add(DataRecord.RSTsToString);
+  Item.SubItems.Add(DataRecord.RSTrToString);
+  Item.SubItems.Add(IfThen(DataRecord.QSLSent, 'Yes', 'No'));
+  Item.SubItems.Add(IfThen(DataRecord.QSLReceived, 'Yes', 'No'));
+  Item.SubItems.Add(DataRecord.NameToString);
+  Item.SubItems.Add(DataRecord.QTHToString);
+  Item.SubItems.Add(DataRecord.CommentToString);
+end;
+
 procedure TfrmMain.pmtDXClusterClick(Sender: TObject);
 begin
   pmtDXCluster.Checked := not (pmtDXCluster.Checked);
@@ -758,18 +654,34 @@ end;
 
 procedure TfrmMain.pmtIADIFClick(Sender: TObject);
 var
-  r: Integer;
+  Result: TModalResult;
+  OpenDialog: TOpenDialog;
 begin
-  if Modified then
+  if FDatabase.Modified then
   begin
-    r := SaveWarn;
-    if r = ID_CANCEL then
+    Result := MessageDlg('Save', 'Database has been modified. Save Changes?',
+      mtConfirmation, [mbYes, mbNo, mbCancel], 0);
+    if Result = mrYes then
+      sbSave.Click
+    else if Result = mrCancel then
       Exit;
   end;
-  CFName := '';
-  ClearData;
-  sgData.RowCount := 0;
-  ImportADIF;
+
+  OpenDialog := TOpenDialog.Create(Self);
+  try
+    OpenDialog.Title := 'Open';
+    OpenDialog.InitialDir := GetCurrentDir;
+    OpenDialog.Filter := 'ADIF file|*.adi';
+    OpenDialog.DefaultExt := 'adi';
+    OpenDialog.FilterIndex := 1;
+    if OpenDialog.Execute then
+    begin
+      ImportFromADIF(OpenDialog.FileName, FDatabase);
+      LoadDataSet;
+    end;
+  finally
+    OpenDialog.Free;
+  end;
 end;
 
 procedure TfrmMain.pmtNewSpotClick(Sender: TObject);
@@ -782,29 +694,16 @@ begin
 end;
 
 procedure TfrmMain.cbOpenChange(Sender: TObject);
-begin
-  if Modified then
-    SaveWarn;
-end;
-
-procedure TfrmMain.ChangeData(ListIndex, ItemIndex: Integer; NewItem: string);
 var
-  li: TListItem;
-  i: Integer;
+  Result: TModalResult;
 begin
-  li := lvList.Items.Insert(ListIndex + 1);
-  if ItemIndex = -1 then
-    li.Caption := NewItem
-  else
-    li.Caption := lvList.Items[ListIndex].Caption;
-  for i := 0 to lvList.Columns.Count - 2 do
+  if (FDatabase <> nil) and FDatabase.Modified then
   begin
-    li.SubItems.Add(lvList.Items[ListIndex].SubItems.Strings[i]);
+    Result := MessageDlg('Save', 'Database has been modified. Save Changes?',
+      mtConfirmation, [mbYes, mbNo, mbCancel], 0);
+    if Result = mrYes then
+      sbSave.Click;
   end;
-  if ItemIndex > -1 then
-    li.SubItems.Strings[ItemIndex] := NewItem;
-  lvList.Items.Delete(ListIndex);
-  Modified := True;
 end;
 
 procedure TfrmMain.pmtSaveWindowSettingsClick(Sender: TObject);
@@ -818,64 +717,78 @@ begin
   lvList.SetFocus;
 end;
 
-procedure TfrmMain.ShowDetails(index: Integer);
-begin
-  cID := IntToStr(index + 1);
-  gbDetails.Caption := 'Details [' + cID + ']';
-  eCallsign.Text := sgData.Cells[4, index];
-  frmDXCC.FindDXCCInfo(eCallsign.Text);
-  mComment.Text := sgData.Cells[11, index];
-end;
-
 procedure TfrmMain.pmdxcShowTerminalClick(Sender: TObject);
 begin
   frmDXTerminal.Show;
 end;
 
-function TfrmMain.QSLSent(index: Integer): Boolean;
+procedure TfrmMain.rgDisplaySelectionChanged(Sender: TObject);
 begin
-  Result := False;
-  if sgData.Cells[7, index] = '+' then
-    Result := True;
+  LoadDataSet;
 end;
 
-function TfrmMain.QSLReceived(index: Integer): Boolean;
+function CheckBoxToTernary(State: TCheckBoxState): TTernary;
 begin
-  Result := False;
-  if sgData.Cells[8, index] = '+' then
-    Result := True;
-end;
-
-procedure TfrmMain.rgDisplayClick(Sender: TObject);
-begin
-  if rgDisplay.ItemIndex = 0 then
-    ChangeDisplay(0)
-  else if rgDisplay.ItemIndex = 1 then
-    ChangeDisplay(1)
-  else if rgDisplay.ItemIndex = 2 then
-    ChangeDisplay(2)
-  else if rgDisplay.ItemIndex = 3 then
-    ChangeDisplay(3)
-  else if rgDisplay.ItemIndex = 4 then
-    ChangeDisplay(4);
-end;
-
-procedure TfrmMain.sbAddClick(Sender: TObject);
-begin
-  with frmAdd do
-  begin
-    Caption := 'Add';
-    sbAdd.Caption := 'Add';
-    ShowModal;
+  case State of
+    cbGrayed: Result := TTernary.TYEither;
+    cbUnchecked: Result := TTernary.TYFalse;
+    cbChecked: Result := TTernary.TYTrue;
   end;
 end;
 
-procedure TfrmMain.DeleteFromBase(index: Integer);
+procedure TfrmMain.LoadDataSet;
 var
-  x: Integer;
+  DatabaseFilter: TDXDatabaseFilter;
+  NoFilters: Boolean;
+  TextFilter: string;
 begin
-  for x := 0 to sgData.ColCount - 1 do
-    sgData.Cells[x, index] := '';
+  FreeAndNil(FCurrentDataSet);
+
+  { TODO: Take sorting into account }
+  DatabaseFilter.QSLSent := CheckBoxToTernary(cbFilterByQSLSent.State);
+  DatabaseFilter.QSLReceived := CheckBoxToTernary(cbFilterByQSLReceived.State);
+
+  TextFilter := eSearchFor.Text;
+  if rbFilterByCallsign.Checked then
+    DatabaseFilter.Callsign := TextFilter;
+
+  if rbFilterByName.Checked then
+    DatabaseFilter.Name := TextFilter;
+
+  if rbFilterByQTH.Checked then
+    DatabaseFilter.QTH := TextFilter;
+
+  if rbFilterByComment.Checked then
+    DatabaseFilter.Comment := TextFilter;
+
+  NoFilters := True;
+  NoFilters := NoFilters and (DatabaseFilter.QSLSent = TTernary.TYEither);
+  NoFilters := NoFilters and (DatabaseFilter.QSLReceived = TTernary.TYEither);
+  NoFilters := NoFilters and TextFilter.IsEmpty;
+
+  if NoFilters then
+    FCurrentDataSet := FDatabase.List
+  else
+    FCurrentDataSet := FDatabase.Filter(DatabaseFilter);
+
+  UpdateItemCount;
+end;
+
+procedure TfrmMain.sbAddClick(Sender: TObject);
+var
+  DataRecord: TDXDataRecord;
+begin
+  frmAdd.Caption := 'Add';
+  frmAdd.sbAdd.Caption := 'Add';
+  if frmAdd.ShowModal = mrOk then
+  begin
+    DataRecord := frmAdd.CollectFields;
+    frmAdd.ResetFields;
+    FindDuplicates(DataRecord.Callsign);
+    FDatabase.Add(DataRecord);
+    LoadDataSet;
+    FillQuickInputWithLastEntry;
+  end;
 end;
 
 procedure TfrmMain.pmtOptionsClick(Sender: TObject);
@@ -885,7 +798,8 @@ end;
 
 procedure TfrmMain.pmtDownloadDXCCFileClick(Sender: TObject);
 begin
-  if not (DownloadFile(frmOptions.eCountryFileURL.Text, frmOptions.eCountryFilePath.Text)) then
+  if not (DownloadFile(frmOptions.eCountryFileURL.Text,
+    frmOptions.eCountryFilePath.Text)) then
     ShowMessage('Country file update failed.')
   else
   begin
@@ -893,25 +807,27 @@ begin
     try
       frmDXCC.LoadDXCCFile(frmOptions.eCountryFilePath.Text);
     except
-      on E: Exception do ShowMessage(E.Message);
+      on E: Exception do
+        ShowMessage(E.Message);
     end;
   end;
 end;
 
 procedure TfrmMain.sbDeleteClick(Sender: TObject);
 var
-  y, index: Integer;
+  Index: SizeInt;
+  Id: TDXDataRecordId;
 begin
-  for y := lvList.Items.Count - 1 downto 0 do
+  for Index := 0 to lvList.Items.Count - 1 do
   begin
-    if lvList.Items.Item[y].Selected then
+    if lvList.Items.Item[Index].Selected then
     begin
-      index := StrToInt(lvList.Items.Item[y].Caption) - 1;
-      DeleteFromBase(index);
+      Id := StrToInt(lvList.Items.Item[Index].Caption);
+      FDatabase.Remove(Id);
     end;
   end;
-  ChangeDisplay(rgDisplay.ItemIndex);
-  Modified := True;
+
+  LoadDataSet;
 end;
 
 procedure TfrmMain.sbDXClearClick(Sender: TObject);
@@ -946,35 +862,54 @@ end;
 
 procedure TfrmMain.sbInputClick(Sender: TObject);
 begin
-  frmAdd.QuickInput;
+  AddFromQuickInput;
   eQICallsign.Text := '';
   eQICallsign.SetFocus;
 end;
 
 procedure TfrmMain.sbNewClick(Sender: TObject);
 var
-  r: Integer;
+  Result: TModalResult;
 begin
-  if Modified then
+  if (FDatabase <> nil) and FDatabase.Modified then
   begin
-    r := SaveWarn;
-    if r = ID_CANCEL then
+    Result := MessageDlg('Save', 'Database has been modified. Save Changes?',
+      mtConfirmation, [mbYes, mbNo, mbCancel], 0);
+    if Result = mrYes then
+      sbSave.Click
+    else if Result = mrCancel then
       Exit;
   end;
-  CFName := '';
-  ClearData;
-  sgData.RowCount := 0;
-  ChangeDisplay(rgDisplay.ItemIndex);
-  cbQIMHz.Text := '';
-  cbQIMode.Text := '';
-  eQIRSTs.Text := '599';
-  eQIRSTr.Text := '599';
+
+  if frmSaveAs.ShowModal = mrOk then
+  begin
+    FreeAndNil(FDatabase);
+    FDatabase := TDXDatabase.Create(frmSaveAs.FileName);
+    FDatabase.Save;
+    LoadDatabaseList;
+    SelectDatabase(FDatabase.Path);
+    LoadDataSet;
+    LockDatabaseUI(False);
+    ResetQuickInput;
+  end;
 end;
 
 procedure TfrmMain.sbOpenClick(Sender: TObject);
+var
+  DatabasePath: TFileName;
 begin
-  LoadData(cbOpen.Text);
-  Modified := False;
+  DatabasePath := cbOpen.Text;
+
+  if FileExists(DatabasePath) then
+  begin
+    FreeAndNil(FDatabase);
+    FDatabase := TDXDatabase.Create(DatabasePath);
+    FDatabase.Open;
+    ResetFilters;
+    LoadDataSet;
+    LockDatabaseUI(False);
+    FillQuickInputWithLastEntry;
+  end;
 end;
 
 procedure TfrmMain.sbQRZClick(Sender: TObject);
@@ -982,81 +917,130 @@ begin
   frmQRZ.ShowModal;
 end;
 
+procedure TfrmMain.UpdateQSLReceived(Received: Boolean);
+var
+  Id: TDXDataRecordId;
+  DataRecord: TDXDataRecord;
+begin
+  if lvList.Selected <> nil then
+  begin
+    Id := StrToInt(lvList.Selected.Caption);
+    DataRecord := FDatabase.Get(Id);
+    DataRecord.QSLReceived := Received;
+    lvList.BeginUpdate;
+    FDatabase.Update(Id, DataRecord);
+    lvList.EndUpdate;
+  end;
+end;
+
+procedure TfrmMain.UpdateQSLSent(Sent: Boolean);
+var
+  Id: TDXDataRecordId;
+  DataRecord: TDXDataRecord;
+begin
+  if lvList.Selected <> nil then
+  begin
+    Id := StrToInt(lvList.Selected.Caption);
+    DataRecord := FDatabase.Get(Id);
+    DataRecord.QSLSent := Sent;
+    lvList.BeginUpdate;
+    FDatabase.Update(Id, DataRecord);
+    lvList.EndUpdate;
+  end;
+end;
+
 procedure TfrmMain.sbQSLnrClick(Sender: TObject);
 begin
-  ChangeQSL(8, '-');
+  UpdateQSLReceived(False);
 end;
 
 procedure TfrmMain.sbQSLrClick(Sender: TObject);
 begin
-  ChangeQSL(8, '+');
+  UpdateQSLReceived(True);
 end;
 
 procedure TfrmMain.sbQSLnsClick(Sender: TObject);
 begin
-  ChangeQSL(7, '-');
+  UpdateQSLSent(False);
 end;
 
 procedure TfrmMain.sbQSLsClick(Sender: TObject);
 begin
-  ChangeQSL(7, '+');
-end;
-
-procedure TfrmMain.ChangeQSL(item: Integer; Flag: string);
-var
-  y, index: Integer;
-  FText: string;
-begin
-  FText := 'Not';
-  if Flag = '+' then
-    FText := 'Yes';
-  for y := 0 to lvList.Items.Count - 1 do
-  begin
-    if lvList.Items.Item[y].Selected then
-    begin
-      index := StrToInt(lvList.Items.Item[y].Caption) - 1;
-      sgData.Cells[item, index] := Flag;
-      ChangeData(y, item, FText);
-    end;
-  end;
+  UpdateQSLSent(True);
 end;
 
 procedure TfrmMain.sbSaveClick(Sender: TObject);
 var
-  BackupName: string;
+  BackupName: TFileName;
 begin
-  if CFName = '' then
+  if FDatabase = nil then
+    Exit;
+
+  { Create database backup before saving changes }
+  if FileExists(FDatabase.Path) then
   begin
-    frmSaveAs.ShowModal;
+    if not (DirectoryExists('bak')) then
+      MkDir('bak');
+    BackupName := 'bak\' + ExtractFileName(FDatabase.Path)[1] +
+      FormatDateTime('yyyy.mm.dd', Date) + '-' +
+      FormatDateTime('hh.mm.ss', Time) + '.dxb';
+    CopyFile(FDatabase.Path, BackupName, [cffOverwriteFile]);
   end;
-  // TODO: recheck this mess, looks very suspicious
-  if not (CFName = '') then
-  begin
-    if lvList.Items.Count > 0 then
-    begin
-      if FileExists(CFName) then
-      begin
-        if not (DirectoryExists('bak')) then
-          MkDir('bak');
-        BackupName := 'bak\' + ExtractFileName(CFName)[1] + FormatDateTime(
-          'yyyy.mm.dd', Date) + '-' + FormatDateTime('hh.mm.ss', Time) + '.dxb';
-        CopyFile(CFName, BackupName, [cffOverwriteFile]);
-      end;
-      SaveData(CFName);
-      Modified := False;
-      LoadFNames;
-    end;
-  end
-  else
-    ShowMessage('Enter a filename to save your data.');
+
+  FDatabase.Save;
+  LoadDatabaseList;
+  SelectDatabase(FDatabase.Path);
 end;
 
-procedure TfrmMain.sbSearchClick(Sender: TObject);
+procedure TfrmMain.AddFromQuickInput;
+var
+  DataRecord: TDXDataRecord;
 begin
-  if eSearch.Text <> '' then
-  begin
-    LV_FindAndSelectItems(lvList, eSearch.Text, cbSearch.ItemIndex);
-    lvList.SetFocus;
+  FindDuplicates(eQICallsign.Text);
+
+  DataRecord := TDXDataRecord.Create;
+  DataRecord.Date := Date;
+  DataRecord.Time := NowUTC;
+  DataRecord.MHzFromString(cbQIMHz.Text);
+  DataRecord.Mode := cbQIMode.Text;
+  DataRecord.Callsign := eQICallsign.Text;
+  DataRecord.RSTsFromString(eQIRSTs.Text);
+  DataRecord.RSTrFromString(eQIRSTr.Text);
+  DataRecord.QSLSent := False;
+  DataRecord.QSLReceived := False;
+  DataRecord.Name := '';
+  DataRecord.QTH := '';
+  DataRecord.Comment := '';
+  FDatabase.Add(DataRecord);
+
+  LoadDataSet;
+end;
+
+procedure TfrmMain.FindDuplicates(Callsign: string);
+var
+  Message: string;
+  Duplicates: TDXDataSet;
+  DatabaseFilter: TDXDatabaseFilter;
+  DataRecord: TDXDataRecord;
+begin
+  Message := 'Callsign found in database on dates: ' + LineEnding;
+  DatabaseFilter.QSLSent := TTernary.TYEither;
+  DatabaseFilter.QSLReceived := TTernary.TYEither;
+  DatabaseFilter.Callsign := Callsign;
+  Duplicates := FDatabase.Filter(DatabaseFilter);
+  try
+    for DataRecord in Duplicates do
+    begin
+      { Filter may return partial matches, so double check }
+      if DataRecord.Callsign = Callsign then
+        Message := Message + DateToStr(DataRecord.Date, FDatabase.FormatSettings) +
+          LineEnding;
+    end;
+
+    if Duplicates.Size > 0 then
+      ShowMessage(Message);
+  finally
+    Duplicates.Free;
   end;
 end;
 

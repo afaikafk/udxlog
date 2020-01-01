@@ -44,7 +44,8 @@ type
     { Public declarations }
   end;
 
-var frmDXCC: TfrmDXCC;
+var
+  frmDXCC: TfrmDXCC;
 
 implementation
 
@@ -79,13 +80,15 @@ begin
 end;
 
 procedure TfrmDXCC.FindDXCCInfo(const Callsign: string);
-var Result: TDXCCLookupData;
-    DXCCRecord: TDXCCRecord;
-    LocationOverrides: TLocationOverrideArray;
-    Index: SizeInt;
-    ConcatenatedAliases: string;
+var
+  Result: TDXCCLookupData;
+  DXCCRecord: TDXCCRecord;
+  LocationOverrides: TLocationOverrideArray;
+  Index: SizeInt;
+  ConcatenatedAliases: string;
 begin
-  if FCountryFile = nil then Exit;
+  if FCountryFile = nil then
+    Exit;
 
   try
     Result := FCountryFile.Find(Callsign.ToUpper());
@@ -112,7 +115,8 @@ begin
   for Index := Low(DXCCRecord.AliasPrefixes) to High(DXCCRecord.AliasPrefixes) do
   begin
     ConcatenatedAliases := ConcatenatedAliases + DXCCRecord.AliasPrefixes[Index].Prefix;
-    if Index < High(DXCCRecord.AliasPrefixes) then ConcatenatedAliases := ConcatenatedAliases + ', ';
+    if Index < High(DXCCRecord.AliasPrefixes) then
+      ConcatenatedAliases := ConcatenatedAliases + ', ';
   end;
   mmPrefixes.Lines.Text := ConcatenatedAliases;
 
@@ -120,12 +124,15 @@ begin
   for Index := Low(LocationOverrides) to High(LocationOverrides) do
   begin
     case LocationOverrides[Index].Field of
-      CQZone : eCQZone.Text := IntToStr(Integer(LocationOverrides[Index].Value));
-      ITUZone : eITUZone.Text := IntToStr(Integer(LocationOverrides[Index].Value));
-      Continent : eContinent.Text := string(LocationOverrides[Index].Value);
-      Latitude : eLatitude.Text := FloatToStrF(Single(LocationOverrides[Index].Value), ffFixed, 0, 2);
-      Longitude : eLongitude.Text := FloatToStrF(Single(LocationOverrides[Index].Value), ffFixed, 0, 2);
-      LocalTimeOffsetFromGMT : eGMTOffset.Text := FloatToStrF(Single(LocationOverrides[Index].Value), ffFixed, 0, 2);
+      CQZone: eCQZone.Text := IntToStr(Integer(LocationOverrides[Index].Value));
+      ITUZone: eITUZone.Text := IntToStr(Integer(LocationOverrides[Index].Value));
+      Continent: eContinent.Text := String(LocationOverrides[Index].Value);
+      Latitude: eLatitude.Text :=
+          FloatToStrF(Single(LocationOverrides[Index].Value), ffFixed, 0, 2);
+      Longitude: eLongitude.Text :=
+          FloatToStrF(Single(LocationOverrides[Index].Value), ffFixed, 0, 2);
+      LocalTimeOffsetFromGMT: eGMTOffset.Text :=
+          FloatToStrF(Single(LocationOverrides[Index].Value), ffFixed, 0, 2);
     end;
   end;
 
@@ -139,7 +146,8 @@ end;
 
 procedure TfrmDXCC.LoadDXCCFile(const FilePath: string);
 begin
-  if FileExists(FilePath) then FCountryFile := TCountryFile.Create(FilePath);
+  if FileExists(FilePath) then
+    FCountryFile := TCountryFile.Create(FilePath);
 end;
 
 procedure TfrmDXCC.FormDestroy(Sender: TObject);

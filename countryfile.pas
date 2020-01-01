@@ -11,16 +11,16 @@ type
   EDXCCRecordNotFoundException = class(Exception);
 
   TFieldType = (
-    Country=0,
-    CQZone=1,
-    ITUZone=2,
-    Continent=3,
-    Latitude=4,
-    Longitude=5,
-    LocalTimeOffsetFromGMT=6,
-    PrimaryPrefix=7,
-    AliasPrefixes=8
-  );
+    Country = 0,
+    CQZone = 1,
+    ITUZone = 2,
+    Continent = 3,
+    Latitude = 4,
+    Longitude = 5,
+    LocalTimeOffsetFromGMT = 6,
+    PrimaryPrefix = 7,
+    AliasPrefixes = 8
+    );
 
   TLocationOverride = record
     Field: TFieldType;
@@ -59,7 +59,7 @@ type
   TCountryFile = class
   private
     type
-      TDXCCTrie = specialize TTrie<SizeInt>;
+    TDXCCTrie = specialize TTrie<SizeInt>;
 
   private
     FDXCCRecords: TDXCCRecordArray;
@@ -89,16 +89,16 @@ type
   end;
 
   TOverrideIndicator = (
-    CQZoneOpen='(',
-    CQZoneClose=')',
-    LatitudeLongitudeOpen='<',
-    LatitudeLongitudeClose='>',
-    ITUZoneOpen='[',
-    ITUZoneClose=']',
-    ContinentOpen='{',
-    ContinentClose='}',
-    LocalTimeOffsetFromGMTOpenClose='~'
-  );
+    CQZoneOpen = '(',
+    CQZoneClose = ')',
+    LatitudeLongitudeOpen = '<',
+    LatitudeLongitudeClose = '>',
+    ITUZoneOpen = '[',
+    ITUZoneClose = ']',
+    ContinentOpen = '{',
+    ContinentClose = '}',
+    LocalTimeOffsetFromGMTOpenClose = '~'
+    );
 
 const
   LatitudeLongitudeDelimiter = '/';
@@ -125,20 +125,24 @@ begin
   Result.RecordIndex := (PackedData - Result.AliasIndex) div RecordIndexMultiplier;
 end;
 
-function GetOverrideData(const OpenIndicator, CloseIndicator: TOverrideIndicator; const RawAlias: string): TOverrideData;
+function GetOverrideData(const OpenIndicator, CloseIndicator: TOverrideIndicator;
+  const RawAlias: string): TOverrideData;
 begin
   Result.StartIndex := PosEx(Char(OpenIndicator), RawAlias);
   Result.EndIndex := PosEx(Char(CloseIndicator), RawAlias, Result.StartIndex + 1);
-  if not(Result.StartIndex = Result.EndIndex) then
-    Result.Data := RawAlias.Substring(Result.StartIndex, Result.EndIndex - Result.StartIndex - 1)
+  if not (Result.StartIndex = Result.EndIndex) then
+    Result.Data := RawAlias.Substring(Result.StartIndex, Result.EndIndex -
+      Result.StartIndex - 1)
   else
     Result.Data := '';
 end;
 
 procedure ParseAliasRecord(const RawAlias: string; var Destination: TAliasRecord);
-var PrefixStartIndex, PrefixEndIndex, OverrideCount: SizeInt;
-    CQZoneOverride, ITUZoneOverride, ContinentOverride, LocalTimeOffsetFromGMTOverride, LatitudeLongitudeOverride: TOverrideData;
-    RawLatitudeLongitude: TStringArray;
+var
+  PrefixStartIndex, PrefixEndIndex, OverrideCount: SizeInt;
+  CQZoneOverride, ITUZoneOverride, ContinentOverride, LocalTimeOffsetFromGMTOverride,
+  LatitudeLongitudeOverride: TOverrideData;
+  RawLatitudeLongitude: TStringArray;
 begin
   Destination.IsFullCalsign := (RawAlias[1] = ExactPrefixIndicator);
   PrefixStartIndex := IfThen(Destination.IsFullCalsign, 1, 0);
@@ -182,40 +186,51 @@ begin
   end;
 
   { Check if LocalTimeOffsetFromGMT is overridden }
-  LocalTimeOffsetFromGMTOverride := GetOverrideData(LocalTimeOffsetFromGMTOpenClose, LocalTimeOffsetFromGMTOpenClose, RawAlias);
+  LocalTimeOffsetFromGMTOverride :=
+    GetOverrideData(LocalTimeOffsetFromGMTOpenClose,
+    LocalTimeOffsetFromGMTOpenClose, RawAlias);
   if not LocalTimeOffsetFromGMTOverride.Data.IsEmpty then
   begin
     PrefixEndIndex := Min(PrefixEndIndex, LocalTimeOffsetFromGMTOverride.StartIndex - 1);
     SetLength(Destination.LocationOverrides, OverrideCount + 1);
-    Destination.LocationOverrides[OverrideCount].Field := TFieldType.LocalTimeOffsetFromGMT;
-    Destination.LocationOverrides[OverrideCount].Value := StrToFloat(LocalTimeOffsetFromGMTOverride.Data);
+    Destination.LocationOverrides[OverrideCount].Field :=
+      TFieldType.LocalTimeOffsetFromGMT;
+    Destination.LocationOverrides[OverrideCount].Value :=
+      StrToFloat(LocalTimeOffsetFromGMTOverride.Data);
     Inc(OverrideCount);
   end;
 
   { Check if Latitude/Longitude is overridden }
-  LatitudeLongitudeOverride := GetOverrideData(LatitudeLongitudeOpen, LatitudeLongitudeClose, RawAlias);
+  LatitudeLongitudeOverride :=
+    GetOverrideData(LatitudeLongitudeOpen, LatitudeLongitudeClose, RawAlias);
   if not LatitudeLongitudeOverride.Data.IsEmpty then
   begin
     PrefixEndIndex := Min(PrefixEndIndex, LatitudeLongitudeOverride.StartIndex - 1);
     SetLength(Destination.LocationOverrides, OverrideCount + 2);
-    RawLatitudeLongitude := LatitudeLongitudeOverride.Data.Split([LatitudeLongitudeDelimiter]);
+    RawLatitudeLongitude := LatitudeLongitudeOverride.Data.Split(
+      [LatitudeLongitudeDelimiter]);
     { Parse Latitude }
     Destination.LocationOverrides[OverrideCount].Field := TFieldType.Latitude;
-    Destination.LocationOverrides[OverrideCount].Value := StrToFloat(RawLatitudeLongitude[0]);
+    Destination.LocationOverrides[OverrideCount].Value :=
+      StrToFloat(RawLatitudeLongitude[0]);
     { Parse Longitude }
     Destination.LocationOverrides[OverrideCount + 1].Field := TFieldType.Longitude;
-    Destination.LocationOverrides[OverrideCount + 1].Value := StrToFloat(RawLatitudeLongitude[1]);
+    Destination.LocationOverrides[OverrideCount + 1].Value :=
+      StrToFloat(RawLatitudeLongitude[1]);
 
     Inc(OverrideCount, 2);
   end;
 
-  Destination.Prefix := RawAlias.Substring(PrefixStartIndex, PrefixEndIndex - PrefixStartIndex);
+  Destination.Prefix := RawAlias.Substring(PrefixStartIndex, PrefixEndIndex -
+    PrefixStartIndex);
 end;
 
-procedure ParseAliasRecordArray(const RawAliasPrefixes: string; var Destination: TAliasRecordArray);
-var RawAliasRecords: TStringArray;
-    RawAlias, TrimmedRawAlias: string;
-    AliasCount: SizeInt;
+procedure ParseAliasRecordArray(const RawAliasPrefixes: string;
+  var Destination: TAliasRecordArray);
+var
+  RawAliasRecords: TStringArray;
+  RawAlias, TrimmedRawAlias: string;
+  AliasCount: SizeInt;
 begin
   AliasCount := 0;
   RawAliasRecords := RawAliasPrefixes.Split([AliasDelimiter]);
@@ -239,11 +254,12 @@ begin
 end;
 
 procedure ParseDXCCRecord(const RawRecord: string; var Destination: TDXCCRecord);
-var ErrorMessage: string;
-    RawFields: TStringArray;
+var
+  ErrorMessage: string;
+  RawFields: TStringArray;
 begin
   RawFields := RawRecord.Split([FieldDelimiter]);
-  if not(Length(RawFields) = RecordFieldCount) then
+  if not (Length(RawFields) = RecordFieldCount) then
   begin
     ErrorMessage := format('Expected %d fields in DXCC record.', [RecordFieldCount]);
     raise EInvalidCountryRecordException.Create(ErrorMessage);
@@ -255,17 +271,21 @@ begin
   Destination.Continent := RawFields[Ord(TFieldType.Continent)].Trim();
   Destination.Latitude := StrToFloat(RawFields[Ord(TFieldType.Latitude)].Trim());
   Destination.Longitude := StrToFloat(RawFields[Ord(TFieldType.Longitude)].Trim());
-  Destination.LocalTimeOffsetFromGMT := StrToFloat(RawFields[Ord(TFieldType.LocalTimeOffsetFromGMT)].Trim());
+  Destination.LocalTimeOffsetFromGMT :=
+    StrToFloat(RawFields[Ord(TFieldType.LocalTimeOffsetFromGMT)].Trim());
   Destination.PrimaryPrefix := RawFields[Ord(TFieldType.PrimaryPrefix)].Trim();
 
-  ParseAliasRecordArray(RawFields[Ord(TFieldType.AliasPrefixes)], Destination.AliasPrefixes);
+  ParseAliasRecordArray(RawFields[Ord(TFieldType.AliasPrefixes)],
+    Destination.AliasPrefixes);
 end;
 
-procedure ParseDXCCRecordArray(var StreamReader: TChunkStreamReader; var Destination: TDXCCRecordArray);
-var Buffer: TBytes;
-    BufferSize: SizeInt;
-    RecordCount: SizeInt;
-    RawRecord: string;
+procedure ParseDXCCRecordArray(var StreamReader: TChunkStreamReader;
+  var Destination: TDXCCRecordArray);
+var
+  Buffer: TBytes;
+  BufferSize: SizeInt;
+  RecordCount: SizeInt;
+  RawRecord: string;
 begin
   RecordCount := 0;
   Buffer := Default(TBytes);
@@ -281,7 +301,7 @@ begin
       { Parse and store record data (ignore the `;` delimiter character) }
       SetString(RawRecord, PAnsiChar(@Buffer[0]), BufferSize - 1);
       RawRecord := RawRecord.Trim();
-      if not(RawRecord.IsEmpty) then
+      if not (RawRecord.IsEmpty) then
       begin
         ParseDXCCRecord(RawRecord, Destination[RecordCount]);
         Inc(RecordCount);
@@ -293,18 +313,21 @@ begin
 end;
 
 procedure TCountryFile.PopulateLookupTable();
-var RecordIndex, AliasIndex: SizeInt;
-    UnpackedData: TDXCCLookupData;
+var
+  RecordIndex, AliasIndex: SizeInt;
+  UnpackedData: TDXCCLookupData;
 begin
   for RecordIndex := Low(FDXCCRecords) to High(FDXCCRecords) do
   begin
     { The list of alias prefixes always contain the primary prefix as well, so
       there is no need to add the primary prefix explicitly }
-    for AliasIndex := Low(FDXCCRecords[RecordIndex].AliasPrefixes) to High(FDXCCRecords[RecordIndex].AliasPrefixes) do
+    for AliasIndex := Low(FDXCCRecords[RecordIndex].AliasPrefixes)
+      to High(FDXCCRecords[RecordIndex].AliasPrefixes) do
     begin
       UnpackedData.RecordIndex := RecordIndex;
       UnpackedData.AliasIndex := AliasIndex;
-      FDXCCLUT.Add(FDXCCRecords[RecordIndex].AliasPrefixes[AliasIndex].Prefix, PackIndex(UnpackedData));
+      FDXCCLUT.Add(FDXCCRecords[RecordIndex].AliasPrefixes[AliasIndex].Prefix,
+        PackIndex(UnpackedData));
     end;
   end;
 end;
@@ -346,11 +369,13 @@ begin
 end;
 
 function TCountryFile.Find(const Callsign: string): TDXCCLookupData;
-var PackedData: SizeInt;
+var
+  PackedData: SizeInt;
 begin
   PackedData := FDXCCLUT.FindPartial(Callsign);
   if PackedData = MissingDXCCIndex then
-    raise EDXCCRecordNotFoundException.Create('No DXCC record found for the given callsign');
+    raise EDXCCRecordNotFoundException.Create(
+      'No DXCC record found for the given callsign');
 
   Result := UnpackIndex(PackedData);
 end;

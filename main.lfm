@@ -1,7 +1,7 @@
 object frmMain: TfrmMain
-  Left = 625
+  Left = 537
   Height = 732
-  Top = 131
+  Top = 190
   Width = 1138
   Anchors = []
   Caption = 'frmMain'
@@ -17,6 +17,7 @@ object frmMain: TfrmMain
   OnClose = FormClose
   OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate
+  OnDestroy = FormDestroy
   OnResize = FormResize
   OnShow = FormShow
   Position = poDesktopCenter
@@ -499,11 +500,11 @@ object frmMain: TfrmMain
   end
   object gbOpen: TGroupBox
     Left = 10
-    Height = 211
+    Height = 88
     Top = 40
     Width = 201
     Caption = 'Open'
-    ClientHeight = 189
+    ClientHeight = 66
     ClientWidth = 197
     Font.Color = clWindowText
     Font.Height = -14
@@ -514,7 +515,7 @@ object frmMain: TfrmMain
     object sbOpen: TSpeedButton
       Left = 122
       Height = 26
-      Top = 2
+      Top = 1
       Width = 66
       Caption = 'Open'
       Flat = True
@@ -555,9 +556,9 @@ object frmMain: TfrmMain
     object lblItemCount: TLabel
       Left = 8
       Height = 17
-      Top = 161
-      Width = 83
-      Caption = 'Item count:'
+      Top = 40
+      Width = 87
+      Caption = 'Entry count:'
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
@@ -579,59 +580,28 @@ object frmMain: TfrmMain
       Style = csDropDownList
       TabOrder = 0
     end
-    object rgDisplay: TRadioGroup
-      Left = 8
-      Height = 121
-      Top = 32
-      Width = 181
-      AutoFill = True
-      Caption = 'Show only'
-      ChildSizing.LeftRightSpacing = 6
-      ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
-      ChildSizing.EnlargeVertical = crsHomogenousChildResize
-      ChildSizing.ShrinkHorizontal = crsScaleChilds
-      ChildSizing.ShrinkVertical = crsScaleChilds
-      ChildSizing.Layout = cclLeftToRightThenTopToBottom
-      ChildSizing.ControlsPerLine = 1
-      ClientHeight = 99
-      ClientWidth = 177
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      ItemIndex = 0
-      Items.Strings = (
-        'All'
-        'QSL Sent'
-        'QSL Not Sent'
-        'QSL Received'
-        'QSL Not Received'
-      )
-      OnClick = rgDisplayClick
-      ParentFont = False
-      TabOrder = 1
-    end
     object stItemCount: TStaticText
-      Left = 98
+      Left = 129
       Height = 21
-      Top = 161
-      Width = 91
+      Top = 40
+      Width = 60
       BorderStyle = sbsSunken
       Caption = '0'
       Font.Color = clWindowText
       Font.Height = -14
       Font.Name = 'Tahoma'
       ParentFont = False
-      TabOrder = 2
+      TabOrder = 1
     end
   end
-  object gbSearch: TGroupBox
+  object gbQSLFilter: TGroupBox
     AnchorSideLeft.Side = asrBottom
     Left = 10
-    Height = 91
-    Top = 259
+    Height = 75
+    Top = 136
     Width = 201
-    Caption = 'Search'
-    ClientHeight = 69
+    Caption = 'QSL Filter'
+    ClientHeight = 53
     ClientWidth = 197
     Font.Color = clWindowText
     Font.Height = -14
@@ -639,93 +609,47 @@ object frmMain: TfrmMain
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 2
-    object sbSearch: TSpeedButton
-      Left = 98
-      Height = 26
-      Top = 32
-      Width = 91
-      Caption = 'Next'
-      Flat = True
-      Font.Color = clWindowText
-      Font.Height = -14
-      Font.Name = 'Tahoma'
-      Glyph.Data = {
-        36030000424D3603000000000000360000002800000010000000100000000100
-        1800000000000003000000000000000000000000000000000000C8C8C8C8C8C8
-        C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8
-        C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8
-        C8C8C8C8C8C8C8C8C8C8C8C7C7C7C2C2C2BCBCBCBEBEBEC5C5C5C8C8C8C8C8C8
-        C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C7C7C7C2C2C2AEAE
-        AE999999A3A3A3BDBDBDC8C8C8C8C8C8C8C8C8C7C7C7C4C4C4C0C0C0C0C0C0C4
-        C4C4C4C4C4C0C0C0B9B9B9A3A4A59995917B7A79808080A9A9A9C8C8C8C7C7C7
-        C2C2C2B8B8B8A8A8A89C9C9C9C9C9CA7A7A7A8A8A89C9C9C8A8B8D676D799493
-        958C8B88696969929292C7C7C7BDBDBDA8A8A88D8D8C8687867B7B7B6C6C6C73
-        73737E7E7C6C6E742F486F264E854870A3C6CBD2878584909090C1C1C1A3A3A2
-        8F8E8DB6B5B5D6BEB6D9BDB2B1A6A38A8C8DB3B2B0BFBCBA6882A33C7CC34091
-        E3A1C1E4A09D9BA7A7A7B2B2B1A1A19FD3D3D3EBB7A1FDAF83FFB386FFB18CE2
-        BCAE9C9E9FC9C6C3DEE1E361A2E23475BE76869CA9A9A8BFBFBFA5A4A3C7C8C8
-        DBC9C3F9B689FFD9A5FFD7A5FEC493FFAC82D7B8ABADB2B3E3E0DA687E9C5A6A
-        83AFB0B1C4C4C4C7C7C7B6B5B3D3D5D6DDC4BBF9CC9DFFEBBCFFE5B5FFDCABFF
-        BF8EFAB190B3AEADB1B0AB83878CB5B5B5C5C5C5C8C8C8C8C8C8BAB8B8E0E2E2
-        DED0CCF5C99FFFFBCEFFEEC1FFE2B2FECE9BFFB38DC2B1AC7C7C7CA5A5A5C4C4
-        C4C8C8C8C8C8C8C8C8C8B5B4B4ECECECE7E8EAE2BCA5FEE7B7FFF3C5FFE5B4FE
-        CE9BFFB089BCAEA9808080B1B1B1C7C7C7C8C8C8C8C8C8C8C8C8C0C0C0D8D7D6
-        FEFFFFE3DFDFE3B49AFCC897FFCB97FFB081F4B79DA7A7A79B9B9BBDBDBDC7C7
-        C7C8C8C8C8C8C8C8C8C8C8C8C8BBBABAECEBEBFFFFFFE5E3E2E1C2B6E6B8A3E5
-        BDADC3BDBA9F9F9FB9B9B9C5C5C5C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8
-        BBBABACCCAC9D8D8D7CCD0D0BBBDBEAAADADAFAFAFC0C0C0C6C6C6C8C8C8C8C8
-        C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C4C4C4B0AFAEABA9A8AFAEAEBF
-        BFBFC6C6C6C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8C8
-      }
-      OnClick = sbSearchClick
-      ParentFont = False
-    end
-    object eSearch: TEdit
+    object cbFilterByQSLSent: TCheckBox
       Left = 8
-      Height = 25
-      Top = 2
-      Width = 181
-      Font.Color = clWindowText
-      Font.Height = -14
+      Height = 23
+      Top = 0
+      Width = 77
+      AllowGrayed = True
+      Caption = 'QSL Sent'
+      Font.CharSet = ANSI_CHARSET
+      Font.Color = clBlack
+      Font.Height = -13
       Font.Name = 'Tahoma'
-      OnChange = eSearchChange
+      Font.Pitch = fpVariable
+      Font.Quality = fqDraft
+      OnChange = cbFilterByQSLSentChange
       ParentFont = False
+      State = cbGrayed
       TabOrder = 0
     end
-    object cbSearch: TComboBox
+    object cbFilterByQSLReceived: TCheckBox
       Left = 8
-      Height = 25
-      Top = 32
-      Width = 85
-      Font.Color = clWindowText
-      Font.Height = -14
+      Height = 23
+      Top = 24
+      Width = 102
+      AllowGrayed = True
+      Caption = 'QSL Received'
+      Font.CharSet = ANSI_CHARSET
+      Font.Color = clBlack
+      Font.Height = -13
       Font.Name = 'Tahoma'
-      ItemHeight = 17
-      ItemIndex = 5
-      Items.Strings = (
-        'No.'
-        'Date'
-        'UTC'
-        'MHz'
-        'Mode'
-        'Callsign'
-        'RSTs'
-        'RSTr'
-        'QSLs'
-        'QSLr'
-        'Name'
-        'QTH'
-      )
+      Font.Pitch = fpVariable
+      Font.Quality = fqDraft
+      OnChange = cbFilterByQSLReceivedChange
       ParentFont = False
-      Style = csDropDownList
+      State = cbGrayed
       TabOrder = 1
-      Text = 'Callsign'
     end
   end
   object gbDetails: TGroupBox
     Left = 10
     Height = 154
-    Top = 358
+    Top = 376
     Width = 201
     Caption = 'Details'
     ClientHeight = 132
@@ -761,28 +685,6 @@ object frmMain: TfrmMain
       TabOrder = 1
     end
   end
-  object sgData: TStringGrid
-    Left = 96
-    Height = 29
-    Top = 522
-    Width = 26
-    ColCount = 12
-    DefaultColWidth = 62
-    DefaultRowHeight = 19
-    FixedCols = 0
-    FixedRows = 0
-    Font.Color = clWindowText
-    Font.Height = -14
-    Font.Name = 'Tahoma'
-    ParentFont = False
-    RowCount = 0
-    ScrollBars = ssNone
-    TabOrder = 4
-    TitleFont.Color = clWindowText
-    TitleFont.Height = -14
-    TitleFont.Name = 'Tahoma'
-    Visible = False
-  end
   object gbQuickInput: TGroupBox
     Left = 220
     Height = 74
@@ -796,7 +698,7 @@ object frmMain: TfrmMain
     Font.Name = 'Tahoma'
     Font.Style = [fsBold]
     ParentFont = False
-    TabOrder = 5
+    TabOrder = 4
     object lblCallsign: TLabel
       Left = 9
       Height = 17
@@ -1010,7 +912,7 @@ object frmMain: TfrmMain
     Font.Name = 'Tahoma'
     Font.Style = [fsBold]
     ParentFont = False
-    TabOrder = 6
+    TabOrder = 5
     object sbExpandDXCC: TSpeedButton
       Left = 368
       Height = 26
@@ -1067,7 +969,7 @@ object frmMain: TfrmMain
     end
   end
   object psMainAreaSplitter: TPairSplitter
-    AnchorSideLeft.Control = gbSearch
+    AnchorSideLeft.Control = gbQSLFilter
     AnchorSideLeft.Side = asrBottom
     AnchorSideTop.Control = gbQuickInput
     AnchorSideTop.Side = asrBottom
@@ -1157,6 +1059,7 @@ object frmMain: TfrmMain
         Font.Name = 'Tahoma'
         GridLines = True
         MultiSelect = True
+        OwnerData = True
         ParentFont = False
         PopupMenu = pmTools
         ReadOnly = True
@@ -1164,6 +1067,7 @@ object frmMain: TfrmMain
         TabOrder = 0
         ViewStyle = vsReport
         OnColumnClick = lvListColumnClick
+        OnData = lvListData
         OnDblClick = lvListDblClick
         OnSelectItem = lvListSelectItem
       end
@@ -1437,9 +1341,97 @@ object frmMain: TfrmMain
       end
     end
   end
+  object gbCustomFilter: TGroupBox
+    AnchorSideLeft.Side = asrBottom
+    Left = 10
+    Height = 155
+    Top = 216
+    Width = 201
+    Caption = 'Custom Filter'
+    ClientHeight = 133
+    ClientWidth = 197
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Tahoma'
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 7
+    object eSearchFor: TEdit
+      Left = 8
+      Height = 25
+      Top = 0
+      Width = 181
+      Font.Color = clWindowText
+      Font.Height = -14
+      Font.Name = 'Tahoma'
+      OnChange = eSearchForChange
+      ParentFont = False
+      TabOrder = 0
+    end
+    object rbFilterByCallsign: TRadioButton
+      Left = 8
+      Height = 23
+      Top = 32
+      Width = 68
+      Caption = 'Callsign'
+      Font.CharSet = ANSI_CHARSET
+      Font.Color = clBlack
+      Font.Height = -13
+      Font.Name = 'Tahoma'
+      Font.Pitch = fpVariable
+      Font.Quality = fqDraft
+      ParentFont = False
+      TabOrder = 1
+    end
+    object rbFilterByName: TRadioButton
+      Left = 8
+      Height = 23
+      Top = 56
+      Width = 57
+      Caption = 'Name'
+      Font.CharSet = ANSI_CHARSET
+      Font.Color = clBlack
+      Font.Height = -13
+      Font.Name = 'Tahoma'
+      Font.Pitch = fpVariable
+      Font.Quality = fqDraft
+      ParentFont = False
+      TabOrder = 2
+    end
+    object rbFilterByQTH: TRadioButton
+      Left = 8
+      Height = 23
+      Top = 80
+      Width = 49
+      Caption = 'QTH'
+      Font.CharSet = ANSI_CHARSET
+      Font.Color = clBlack
+      Font.Height = -13
+      Font.Name = 'Tahoma'
+      Font.Pitch = fpVariable
+      Font.Quality = fqDraft
+      ParentFont = False
+      TabOrder = 3
+    end
+    object rbFilterByComment: TRadioButton
+      Left = 8
+      Height = 23
+      Top = 104
+      Width = 79
+      Caption = 'Comment'
+      Font.CharSet = ANSI_CHARSET
+      Font.Color = clBlack
+      Font.Height = -13
+      Font.Name = 'Tahoma'
+      Font.Pitch = fpVariable
+      Font.Quality = fqDraft
+      ParentFont = False
+      TabOrder = 4
+    end
+  end
   object mmMain: TMainMenu
-    left = 11
-    top = 520
+    left = 16
+    top = 536
     object mmFile: TMenuItem
       Caption = '&File'
       object mmExit: TMenuItem
@@ -1453,8 +1445,8 @@ object frmMain: TfrmMain
     end
   end
   object pmTools: TPopupMenu
-    left = 51
-    top = 520
+    left = 72
+    top = 536
     object pmtExport: TMenuItem
       Caption = 'Export to'
       Bitmap.Data = {
@@ -1650,8 +1642,8 @@ object frmMain: TfrmMain
     end
   end
   object pmDXCluster: TPopupMenu
-    left = 50
-    top = 560
+    left = 128
+    top = 536
     object pmdxcConnect: TMenuItem
       Caption = 'Connect'
       OnClick = pmdxcConnectClick
@@ -1678,15 +1670,15 @@ object frmMain: TfrmMain
   object SaveTimer: TTimer
     Interval = 60000
     OnTimer = SaveTimerTimer
-    left = 130
-    top = 520
+    left = 176
+    top = 536
   end
   object idTelnet: TIdTelnet
     OnDisconnected = idTelnetDisconnected
     OnConnected = idTelnetConnected
     OnDataAvailable = idTelnetDataAvailable
     Terminal = 'dumb'
-    left = 130
-    top = 560
+    left = 16
+    top = 600
   end
 end

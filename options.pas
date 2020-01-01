@@ -137,26 +137,31 @@ begin
     begin
       frmDXTerminal.WindowState := wsNormal;
       frmDXTerminal.Top := ReadInteger('DXTerminalSettings', 'Top', frmDXTerminal.Top);
-      frmDXTerminal.Left := ReadInteger('DXTerminalSettings', 'Left', frmDXTerminal.Left);
+      frmDXTerminal.Left := ReadInteger('DXTerminalSettings', 'Left',
+        frmDXTerminal.Left);
       frmDXTerminal.Height := ReadInteger('DXTerminalSettings', 'Height',
         frmDXTerminal.Height);
-      frmDXTerminal.Width := ReadInteger('DXTerminalSettings', 'Width', frmDXTerminal.Width);
+      frmDXTerminal.Width := ReadInteger('DXTerminalSettings', 'Width',
+        frmDXTerminal.Width);
     end;
     frmDXTerminal.mmTerminal.Color :=
       ReadInteger('DXTermianlSettings', 'BackColor', frmDXTerminal.mmTerminal.Color);
     frmDXTerminal.mmTerminal.Font.Color :=
-      ReadInteger('DXTermianlSettings', 'TextColor', frmDXTerminal.mmTerminal.Font.Color);
+      ReadInteger('DXTermianlSettings', 'TextColor',
+      frmDXTerminal.mmTerminal.Font.Color);
     frmDXTerminal.eCommand.Color := frmDXTerminal.mmTerminal.Color;
     frmDXTerminal.eCommand.Font.Color := frmDXTerminal.mmTerminal.Font.Color;
     if ReadBool('DXTerminalSettings', 'BoldText', False) then
     begin
-      frmDXTerminal.mmTerminal.Font.Style := frmDXTerminal.mmTerminal.Font.Style + [fsBold];
+      frmDXTerminal.mmTerminal.Font.Style :=
+        frmDXTerminal.mmTerminal.Font.Style + [fsBold];
       frmDXTerminal.eCommand.Font.Style := frmDXTerminal.eCommand.Font.Style + [fsBold];
       cbTerminalTextBold.Checked := True;
     end
     else
     begin
-      frmDXTerminal.mmTerminal.Font.Style := frmDXTerminal.mmTerminal.Font.Style - [fsBold];
+      frmDXTerminal.mmTerminal.Font.Style :=
+        frmDXTerminal.mmTerminal.Font.Style - [fsBold];
       frmDXTerminal.eCommand.Font.Style := frmDXTerminal.eCommand.Font.Style - [fsBold];
       cbTerminalTextBold.Checked := False;
     end;
@@ -170,7 +175,8 @@ begin
     //qrz.com login
     eQRZUsername.Text := ReadString('QRZ', 'Username', '');
     eQRZPassword.Text := ReadString('QRZ', 'Password', '');
-    frmMain.sbQRZ.Enabled := not (eQRZUsername.Text = '') and not (eQRZPassword.Text = '');
+    frmMain.sbQRZ.Enabled := not (eQRZUsername.Text = '') and not
+      (eQRZPassword.Text = '');
     Free;
   end;
 end;
@@ -198,12 +204,14 @@ begin
   frmDXTerminal.eCommand.Font.Color := frmDXTerminal.mmTerminal.Font.Color;
   if cbTerminalTextBold.Checked then
   begin
-    frmDXTerminal.mmTerminal.Font.Style := frmDXTerminal.mmTerminal.Font.Style + [fsBold];
+    frmDXTerminal.mmTerminal.Font.Style :=
+      frmDXTerminal.mmTerminal.Font.Style + [fsBold];
     frmDXTerminal.eCommand.Font.Style := frmDXTerminal.eCommand.Font.Style + [fsBold];
   end
   else
   begin
-    frmDXTerminal.mmTerminal.Font.Style := frmDXTerminal.mmTerminal.Font.Style - [fsBold];
+    frmDXTerminal.mmTerminal.Font.Style :=
+      frmDXTerminal.mmTerminal.Font.Style - [fsBold];
     frmDXTerminal.eCommand.Font.Style := frmDXTerminal.eCommand.Font.Style - [fsBold];
   end;
   //autosave settings

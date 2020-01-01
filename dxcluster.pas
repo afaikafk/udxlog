@@ -5,10 +5,13 @@ unit dxcluster;
 interface
 
 uses
-  LCLIntf, LCLType, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, ComCtrls, StdCtrls, Buttons;
+  LCLIntf, LCLType, SysUtils, Variants, Classes, Graphics, Controls,
+  Forms, Dialogs, ComCtrls, StdCtrls, Buttons;
 
 type
+
+  { TfrmDXClusterSetup }
+
   TfrmDXClusterSetup = class(TForm)
     gbRemoteHost: TGroupBox;
     lblHostAddress: TLabel;
@@ -46,7 +49,7 @@ var
 
 implementation
 
-uses main, options;
+uses StrUtils, main, options;
 
 {$R *.lfm}
 
@@ -107,10 +110,10 @@ begin
     begin
       line := tmp.Strings[y];
       tli := lvName.Items.Add;
-      tli.Caption := frmMain.GetMyData(line, 0);
+      tli.Caption := ExtractDelimited(1, line, [';']);
       for x := 1 to Columns do
       begin
-        tli.SubItems.Add(frmMain.GetMyData(line, x));
+        tli.SubItems.Add(ExtractDelimited(x + 1, line, [';']));
       end;
     end;
 

@@ -42,11 +42,6 @@
             <IncludeFiles Value="$(ProjOutDir)"/>
             <UnitOutputDirectory Value="lib\$(TargetCPU)-$(TargetOS)"/>
           </SearchPaths>
-          <Parsing>
-            <SyntaxOptions>
-              <SyntaxMode Value="Delphi"/>
-            </SyntaxOptions>
-          </Parsing>
           <CodeGeneration>
             <SmartLinkUnit Value="True"/>
             <TargetCPU Value="x86_64"/>
@@ -155,15 +150,18 @@
       <FormatVersion Value="2"/>
       <Modes Count="0"/>
     </RunParams>
-    <RequiredPackages Count="2">
+    <RequiredPackages Count="3">
       <Item1>
-        <PackageName Value="LCL"/>
+        <PackageName Value="FCL"/>
       </Item1>
       <Item2>
-        <PackageName Value="indylaz"/>
+        <PackageName Value="LCL"/>
       </Item2>
+      <Item3>
+        <PackageName Value="indylaz"/>
+      </Item3>
     </RequiredPackages>
-    <Units Count="16">
+    <Units Count="17">
       <Unit0>
         <Filename Value="udxlog.lpr"/>
         <IsPartOfProject Value="True"/>
@@ -261,6 +259,11 @@
         <IsPartOfProject Value="True"/>
         <UnitName Value="Trie"/>
       </Unit15>
+      <Unit16>
+        <Filename Value="dxdata.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="DXData"/>
+      </Unit16>
     </Units>
   </ProjectOptions>
   <CompilerOptions>

@@ -16,11 +16,10 @@ type
     sbCancel: TSpeedButton;
     procedure sbCancelClick(Sender: TObject);
     procedure sbSaveClick(Sender: TObject);
-    procedure FormActivate(Sender: TObject);
   private
-    { Private declarations }
+    FFileName: TFileName;
   public
-    { Public declarations }
+    property FileName: TFileName read FFileName;
   end;
 
 var
@@ -28,25 +27,25 @@ var
 
 implementation
 
-uses main;
-
 {$R *.lfm}
-
-procedure TfrmSaveAs.FormActivate(Sender: TObject);
-begin
-  LastFocusedForm := frmSaveAs;
-end;
 
 procedure TfrmSaveAs.sbCancelClick(Sender: TObject);
 begin
-  Close;
+  ModalResult := mrCancel;
 end;
 
 procedure TfrmSaveAs.sbSaveClick(Sender: TObject);
 begin
-  CFName := eFileName.Text + '.dxb';
-  Close;
-  ShowMessage('Saved under name: [ ' + CFName + ' ]');
+  if eFileName.Text = '' then
+  begin
+    ShowMessage('Enter a filename to save your data.');
+  end
+  else
+  begin
+    FFileName := eFileName.Text + '.dxb';
+    ModalResult := mrOk;
+    ShowMessage('Saving under name: [ ' + FFileName + ' ]');
+  end;
 end;
 
 end.

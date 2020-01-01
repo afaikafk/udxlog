@@ -150,7 +150,8 @@ begin
         begin
           if x = 1 then
           begin
-            mmEdit.Lines.Add(StrFill(MaxLen, lvList.Items.Item[y].SubItems.Strings[x - 1]));
+            mmEdit.Lines.Add(StrFill(MaxLen,
+              lvList.Items.Item[y].SubItems.Strings[x - 1]));
           end
           else
           begin

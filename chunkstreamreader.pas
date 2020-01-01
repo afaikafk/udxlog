@@ -50,7 +50,8 @@ end;
 
 function TChunkStreamReader.GetConsumableSize(): SizeInt;
 begin
-  Result := IfThen(FBufferPos = 0, FBufferBytesInBuffer, FBufferBytesInBuffer - FBufferPos);
+  Result := IfThen(FBufferPos = 0, FBufferBytesInBuffer, FBufferBytesInBuffer -
+    FBufferPos);
 end;
 
 function TChunkStreamReader.IsDataAvailable(): Boolean;
