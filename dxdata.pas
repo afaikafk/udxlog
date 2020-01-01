@@ -168,7 +168,7 @@ type
     function Size: SizeInt;
     function Get(Id: TDXDataRecordId): TDXDataRecord;
     function List: TDXDataSet;
-    function Filter(DatabaseFilter: TDXDatabaseFilter): TDXDataSet;
+    function Filter(const DatabaseFilter: TDXDatabaseFilter): TDXDataSet;
     { Invalidates DataSets and Enumerators }
     procedure Remove(Id: TDXDataRecordId);
     { Invalidates DataSets and Enumerators }
@@ -452,7 +452,7 @@ begin
   Result := TDXDataSet.Create(Self, Slice(FDataRecordIds, FIdCount));
 end;
 
-function TDXDatabase.Filter(DatabaseFilter: TDXDatabaseFilter): TDXDataSet;
+function TDXDatabase.Filter(const DatabaseFilter: TDXDatabaseFilter): TDXDataSet;
 var
   Index: SizeInt;
   Id: TDXDataRecordId;

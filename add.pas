@@ -81,8 +81,6 @@ implementation
 
 {$R *.lfm}
 
-uses StrUtils;
-
 const
   DefaultRST: Integer = 599;
 
