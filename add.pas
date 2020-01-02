@@ -155,26 +155,22 @@ begin
 end;
 
 procedure TfrmAdd.HandleKeyPress(Key: Char; Sender: TWinControl);
-const
-  Enter: Char = #13;
-  Esc: Char = #27;
-  R: Char = #82;
 var
   Ctrl, Shift: Boolean;
 begin
   Ctrl := (HiWord(GetKeyState(VK_CONTROL)) <> 0);
   Shift := (HiWord(GetKeyState(VK_SHIFT)) <> 0);
 
-  if Key = Esc then
+  if Key = Char(VK_ESCAPE) then
     { Closes the dialog with `cancelled` result }
     ModalResult := mrCancel
-  else if Ctrl and (Key = R) then
+  else if Ctrl and (Key = Char(VK_R)) then
     ResetFields
-  else if Ctrl and (Key = Enter) then
+  else if Ctrl and (Key = Char(VK_RETURN)) then
     sbAdd.Click
-  else if Shift and (Key = Enter) then
+  else if Shift and (Key = Char(VK_RETURN)) then
     SelectNext(Sender, False, True)
-  else if Key = Enter then
+  else if Key = Char(VK_RETURN) then
     SelectNext(Sender, True, True);
 end;
 
