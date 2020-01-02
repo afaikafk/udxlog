@@ -1,7 +1,7 @@
 object frmSaveAs: TfrmSaveAs
-  Left = 0
+  Left = 829
   Height = 121
-  Top = 0
+  Top = 385
   Width = 261
   BorderStyle = bsToolWindow
   Caption = 'Save As'

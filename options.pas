@@ -43,7 +43,6 @@ type
     procedure sbOptionsCancelClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure sbOptionsSaveClick(Sender: TObject);
-    procedure FormActivate(Sender: TObject);
   private
     { Private declarations }
     function GetDXClusterHostName: string;
@@ -63,11 +62,6 @@ implementation
 uses dxcluster, dxterminal, main;
 
 {$R *.lfm}
-
-procedure TfrmOptions.FormActivate(Sender: TObject);
-begin
-  LastFocusedForm := frmOptions;
-end;
 
 procedure TfrmOptions.FormShow(Sender: TObject);
 begin

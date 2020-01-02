@@ -12,7 +12,6 @@ object frmDXClusterSetup: TfrmDXClusterSetup
   Font.Color = clWindowText
   Font.Height = -14
   Font.Name = 'Tahoma'
-  OnActivate = FormActivate
   OnClose = FormClose
   OnShow = FormShow
   LCLVersion = '2.0.6.0'

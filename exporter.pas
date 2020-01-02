@@ -25,7 +25,6 @@ type
     procedure ToolButton1Click(Sender: TObject);
     procedure tbSaveClick(Sender: TObject);
     procedure tbPrintClick(Sender: TObject);
-    procedure FormActivate(Sender: TObject);
   private
     { Private declarations }
   public
@@ -165,11 +164,6 @@ begin
       end;
     end;
   end;
-end;
-
-procedure TfrmEditor.FormActivate(Sender: TObject);
-begin
-  LastFocusedForm := frmEditor;
 end;
 
 procedure TfrmEditor.FormShow(Sender: TObject);

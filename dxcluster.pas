@@ -37,7 +37,6 @@ type
     procedure sbDeleteHostClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
-    procedure FormActivate(Sender: TObject);
   private
     { Private declarations }
   public
@@ -52,11 +51,6 @@ implementation
 uses StrUtils, main, options;
 
 {$R *.lfm}
-
-procedure TfrmDXClusterSetup.FormActivate(Sender: TObject);
-begin
-  LastFocusedForm := frmDXClusterSetup;
-end;
 
 procedure TfrmDXClusterSetup.FormClose(Sender: TObject; var CloseAction: TCloseAction);
 begin

@@ -111,7 +111,6 @@ type
     procedure cbFilterByQSLReceivedChange(Sender: TObject);
     procedure cbFilterByQSLSentChange(Sender: TObject);
     procedure cbFilterByQTHChange(Sender: TObject);
-    procedure FormActivate(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
     procedure FormCreate(Sender: TObject);
@@ -162,9 +161,6 @@ type
     procedure sbToolsClick(Sender: TObject);
     procedure SaveTimerTimer(Sender: TObject);
 
-
-
-
   public
     procedure ShowDXCluster(DXWindowVisible: Boolean);
 
@@ -195,7 +191,6 @@ const
 
 var
   frmMain: TfrmMain;
-  LastFocusedForm: TForm;
 
 implementation
 
@@ -403,7 +398,10 @@ const
 var
   Start, Stop: Integer;
   Data: string;
+  LastFocusedForm: TForm;
 begin
+  LastFocusedForm := Screen.ActiveForm;
+
   Data := BytesToString(Buffer);
   with frmDXTerminal do
   begin
@@ -476,11 +474,6 @@ begin
 
   if Result = mrYes then
     sbSave.Click;
-end;
-
-procedure TfrmMain.FormActivate(Sender: TObject);
-begin
-  LastFocusedForm := frmMain;
 end;
 
 procedure TfrmMain.cbFilterByQSLSentChange(Sender: TObject);

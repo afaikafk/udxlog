@@ -34,7 +34,6 @@ type
     procedure sbCloseClick(Sender: TObject);
     procedure sbRefreshClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
-    procedure FormActivate(Sender: TObject);
   private
     function HttpGet(const sURL: string): string;
     function FindNodeText(const NodeName: string; node: TDOMNode): string;
@@ -167,11 +166,6 @@ begin
   begin
     ParseCallsign(response);
   end;
-end;
-
-procedure TfrmQRZ.FormActivate(Sender: TObject);
-begin
-  LastFocusedForm := frmQRZ;
 end;
 
 procedure TfrmQRZ.FormShow(Sender: TObject);

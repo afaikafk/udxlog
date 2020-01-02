@@ -34,7 +34,6 @@ type
     procedure FormDestroy(Sender: TObject);
     procedure LoadDXCCFile(const FilePath: string);
     procedure FindDXCCInfo(const Callsign: string);
-    procedure FormActivate(Sender: TObject);
   private
     procedure UpdateQuickView;
     procedure ResetFields;
@@ -137,11 +136,6 @@ begin
   end;
 
   UpdateQuickView;
-end;
-
-procedure TfrmDXCC.FormActivate(Sender: TObject);
-begin
-  LastFocusedForm := frmDXCC;
 end;
 
 procedure TfrmDXCC.LoadDXCCFile(const FilePath: string);

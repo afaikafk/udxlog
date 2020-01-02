@@ -17,7 +17,6 @@ type
     imgLogo: TImage;
     procedure FormShow(Sender: TObject);
     procedure imgLogoClick(Sender: TObject);
-    procedure FormActivate(Sender: TObject);
   private
     { Private declarations }
   public
@@ -32,11 +31,6 @@ implementation
 uses main;
 
 {$R *.lfm}
-
-procedure TfrmAbout.FormActivate(Sender: TObject);
-begin
-  LastFocusedForm := frmAbout;
-end;
 
 procedure TfrmAbout.FormShow(Sender: TObject);
 var

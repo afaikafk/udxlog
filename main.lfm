@@ -13,7 +13,6 @@ object frmMain: TfrmMain
   Font.Height = -14
   Font.Name = 'Tahoma'
   Menu = mmMain
-  OnActivate = FormActivate
   OnClose = FormClose
   OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate
