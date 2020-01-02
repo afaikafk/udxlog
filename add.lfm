@@ -61,7 +61,6 @@ object frmAdd: TfrmAdd
       Height = 25
       Top = 8
       Width = 251
-      DefaultNow = True
       ButtonWidth = 29
       NumGlyphs = 1
       Flat = True

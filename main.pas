@@ -364,10 +364,8 @@ begin
   begin
     Id := StrToInt(lvList.Selected.Caption);
     DataRecord := FDatabase.Get(Id);
+    frmAdd.SetupForModify;
     frmAdd.PopulateFields(DataRecord);
-    frmAdd.Caption := 'Modify';
-    frmAdd.sbAdd.Caption := 'Modify';
-
     if frmAdd.ShowModal = mrOk then
     begin
       DataRecord := frmAdd.CollectFields;
@@ -778,8 +776,7 @@ procedure TfrmMain.sbAddClick(Sender: TObject);
 var
   DataRecord: TDXDataRecord;
 begin
-  frmAdd.Caption := 'Add';
-  frmAdd.sbAdd.Caption := 'Add';
+  frmAdd.SetupForAdd;
   if frmAdd.ShowModal = mrOk then
   begin
     DataRecord := frmAdd.CollectFields;

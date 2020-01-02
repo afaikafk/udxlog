@@ -58,10 +58,9 @@ type
     procedure deDateKeyPress(Sender: TObject; var Key: Char);
     procedure teTimeKeyPress(Sender: TObject; var Key: Char);
 
-
-
-
   public
+    procedure SetupForAdd;
+    procedure SetupForModify;
     procedure ResetFields;
     procedure PopulateFields(DataRecord: TDXDataRecord);
     function CollectFields: TDXDataRecord;
@@ -81,8 +80,23 @@ implementation
 
 {$R *.lfm}
 
+uses LazSysUtils;
+
 const
   DefaultRST: Integer = 599;
+
+procedure TfrmAdd.SetupForAdd;
+begin
+  Caption := 'Add';
+  sbAdd.Caption := 'Add';
+  teTime.Time := NowUTC;
+end;
+
+procedure TfrmAdd.SetupForModify;
+begin
+  Caption := 'Modify';
+  sbAdd.Caption := 'Modify';
+end;
 
 procedure TfrmAdd.ResetFields;
 begin
