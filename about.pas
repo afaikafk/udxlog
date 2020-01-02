@@ -44,6 +44,14 @@ begin
   lblAbout.Caption := s;
 
   s := '';
+  s := s + 'v1.2.0 [ 02.01.2020 ]' + LineEnding;
+  s := s + '-Removed the mostly useless Statistics form' + LineEnding;
+  s := s + '+Completely rewritten database engine that allows the usage of a virtual ListView, leading to much improved data loading performance' + LineEnding;
+  s := s + '+Completely rewritten DXCC Country file parser and lookup mechanism, that lead to greatly improved lookup performance' + LineEnding;
+  s := s + '+Added option where to store / load the country file' + LineEnding;
+  s := s + '+Added date / time picker controls to Add form' + LineEnding;
+  s := s + '+Added new filter mechanism on main form that allows for more convenient and more precise data filtering' + LineEnding;
+  s := s + LineEnding;
   s := s + 'v1.1.3 [ 07.12.2019 ]' + LineEnding;
   s := s + '-Fixed UI size on lower resolutions by removing redundant UI elements' +
     LineEnding;

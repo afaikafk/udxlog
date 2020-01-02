@@ -5,6 +5,14 @@ Any suggestions you have, send to one of us.
 
 Changelog:
 
+v1.2.0 [ 02.01.2019 ]
+-Removed the mostly useless Statistics form
++Completely rewritten database engine that allows the usage of a virtual ListView, leading to much improved data loading performance
++Completely rewritten DXCC Country file parser and lookup mechanism, that lead to greatly improved lookup performance
++Added option where to store / load the country file
++Added date / time picker controls to Add form
++Added new filter mechanism on main form that allows for more convenient and more precise data filtering
+
 v1.1.3 [ 07.12.2019 ]
 -Fixed UI size on lower resolutions by removing redundant UI elements
 +Added feature to save last selected DX Cluster host and load it on program startup
