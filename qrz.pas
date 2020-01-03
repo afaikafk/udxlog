@@ -170,7 +170,6 @@ end;
 
 procedure TfrmQRZ.FormShow(Sender: TObject);
 begin
-  eCallsign.Text := frmMain.eCallsign.Text;
   sbRefresh.Click;
 end;
 

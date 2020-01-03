@@ -1145,6 +1145,7 @@ object frmMain: TfrmMain
           ParentFont = False
           PopupMenu = pmDXCluster
           ReadOnly = True
+          RowSelect = True
           TabOrder = 0
           ViewStyle = vsReport
         end
@@ -1641,8 +1642,23 @@ object frmMain: TfrmMain
     end
   end
   object pmDXCluster: TPopupMenu
+    OnPopup = pmDXClusterPopup
     left = 128
     top = 536
+    object pmdxcSelected: TMenuItem
+      Caption = 'Selected'
+      object pmdxcFillQuickInput: TMenuItem
+        Caption = 'Fill quick input'
+        OnClick = pmdxcFillQuickInputClick
+      end
+      object pmdxcQRZLookup: TMenuItem
+        Caption = 'qrz.com lookup'
+        OnClick = pmdxcQRZLookupClick
+      end
+    end
+    object N6: TMenuItem
+      Caption = '-'
+    end
     object pmdxcConnect: TMenuItem
       Caption = 'Connect'
       OnClick = pmdxcConnectClick

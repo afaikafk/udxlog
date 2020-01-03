@@ -20,6 +20,10 @@ type
     eSearchFor: TEdit;
     gbCustomFilter: TGroupBox;
     mComment: TMemo;
+    N6: TMenuItem;
+    pmdxcQRZLookup: TMenuItem;
+    pmdxcFillQuickInput: TMenuItem;
+    pmdxcSelected: TMenuItem;
     mmMain: TMainMenu;
     pSendDXSpot: TPanel;
     psMainAreaSplitter: TPairSplitter;
@@ -130,6 +134,9 @@ type
     procedure lvListSelectItem(Sender: TObject; Item: TListItem; Selected: Boolean);
     procedure mmAboutClick(Sender: TObject);
     procedure mmExitClick(Sender: TObject);
+    procedure pmdxcFillQuickInputClick(Sender: TObject);
+    procedure pmDXClusterPopup(Sender: TObject);
+    procedure pmdxcQRZLookupClick(Sender: TObject);
     procedure pmtDownloadDXCCFileClick(Sender: TObject);
     procedure pmtDXClusterClick(Sender: TObject);
     procedure pmtEADIFClick(Sender: TObject);
@@ -283,6 +290,24 @@ end;
 procedure TfrmMain.mmExitClick(Sender: TObject);
 begin
   Close;
+end;
+
+procedure TfrmMain.pmdxcFillQuickInputClick(Sender: TObject);
+begin
+  eQICallsign.Text := lvDXDisplay.Selected.SubItems[1];
+  cbQIMHz.Text := FloatToStr(StrToFloat(lvDXDisplay.Selected.SubItems[0]) / 1000);
+  cbQIMode.SetFocus;
+end;
+
+procedure TfrmMain.pmDXClusterPopup(Sender: TObject);
+begin
+  pmdxcSelected.Enabled := (lvDXDisplay.Selected <> nil);
+end;
+
+procedure TfrmMain.pmdxcQRZLookupClick(Sender: TObject);
+begin
+  frmQRZ.eCallsign.Text := lvDXDisplay.Selected.SubItems[1];
+  frmQRZ.Show;
 end;
 
 procedure TfrmMain.pmtEADIFClick(Sender: TObject);
@@ -904,6 +929,7 @@ end;
 
 procedure TfrmMain.sbQRZClick(Sender: TObject);
 begin
+  frmQRZ.eCallsign.Text := eCallsign.Text;
   frmQRZ.ShowModal;
 end;
 
