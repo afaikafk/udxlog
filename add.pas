@@ -155,6 +155,10 @@ begin
 end;
 
 procedure TfrmAdd.HandleKeyPress(Key: Char; Sender: TWinControl);
+type
+  TKeyCodes = set of Char;
+const
+  EnterKeyCodes: TKeyCodes = [Char(10), Char(13)];
 var
   Ctrl, Shift: Boolean;
 begin
@@ -166,9 +170,9 @@ begin
     ModalResult := mrCancel
   else if Ctrl and (Key = Char(VK_R)) then
     ResetFields
-  else if Ctrl and (Key = Char(VK_RETURN)) then
+  else if Ctrl and (Key in EnterKeyCodes) then
     sbAdd.Click
-  else if Shift and (Key = Char(VK_RETURN)) then
+  else if Shift and (Key in EnterKeyCodes) then
     SelectNext(Sender, False, True)
   else if Key = Char(VK_RETURN) then
     SelectNext(Sender, True, True);
