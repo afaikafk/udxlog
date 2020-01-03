@@ -477,19 +477,19 @@ begin
 
     if not (DatabaseFilter.Callsign.IsEmpty) then
       PassesFilter := PassesFilter and
-        (FDataRecords[Id].Callsign.Contains(DatabaseFilter.Callsign));
+        AnsiContainsText(FDataRecords[Id].Callsign, DatabaseFilter.Callsign);
 
     if not (DatabaseFilter.Name.IsEmpty) then
       PassesFilter := PassesFilter and
-        (FDataRecords[Id].Name.Contains(DatabaseFilter.Name));
+        AnsiContainsText(FDataRecords[Id].Name, DatabaseFilter.Name);
 
     if not (DatabaseFilter.QTH.IsEmpty) then
       PassesFilter := PassesFilter and
-        (FDataRecords[Id].QTH.Contains(DatabaseFilter.QTH));
+        AnsiContainsText(FDataRecords[Id].QTH, DatabaseFilter.QTH);
 
     if not (DatabaseFilter.Comment.IsEmpty) then
       PassesFilter := PassesFilter and
-        (FDataRecords[Id].Comment.Contains(DatabaseFilter.Comment));
+        AnsiContainsText(FDataRecords[Id].Comment, DatabaseFilter.Comment);
 
     if PassesFilter then
     begin
