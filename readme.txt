@@ -5,6 +5,11 @@ Any suggestions you have, send to one of us.
 
 Changelog:
 
+v1.2.1 [ 03.01.2019 ]
+-Fixed keyboard shortcuts on add form
+-Fixed database text filter to perform case insensitive filtering
+-Fixed bringing back missing submenu on selected dx cluster item (fill quick input and qrz lookup)
+
 v1.2.0 [ 02.01.2019 ]
 -Removed the mostly useless Statistics form
 +Completely rewritten database engine that allows the usage of a virtual ListView, leading to much improved data loading performance
