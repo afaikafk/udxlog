@@ -44,7 +44,7 @@ begin
   lblAbout.Caption := s;
 
   s := '';
-  s := s + 'v1.2.1 [ 03.01.2019 ]' + LineEnding;
+  s := s + 'v1.2.1 [ 03.01.2020 ]' + LineEnding;
   s := s + '-Fixed keyboard shortcuts on add form' + LineEnding;
   s := s + '-Fixed database text filter to perform case insensitive filtering' + LineEnding;
   s := s + '-Fixed bringing back missing submenu on selected dx cluster item (fill quick input and qrz lookup)' + LineEnding;
