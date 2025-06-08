@@ -44,6 +44,9 @@ begin
   lblAbout.Caption := s;
 
   s := '';
+  s := s + 'v1.2.2 [ 08.06.2025 ]' + LineEnding;
+  s := s + '-Show error message if DX Cluster telnet connection attempt fails' + LineEnding;
+  s := s + LineEnding;
   s := s + 'v1.2.1 [ 03.01.2020 ]' + LineEnding;
   s := s + '-Fixed keyboard shortcuts on add form' + LineEnding;
   s := s + '-Fixed database text filter to perform case insensitive filtering' + LineEnding;

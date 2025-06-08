@@ -194,7 +194,7 @@ type
 
 const
   ProdName: string = 'uDXLogger';
-  ProdVer: string = '1.2.1';
+  ProdVer: string = '1.2.2';
 
 var
   frmMain: TfrmMain;
@@ -593,7 +593,7 @@ begin
       except
         on E: Exception do
         begin
-          // Ignore
+          ShowMessage(Format('Cannot connect to telnet host: %S:%D', [idTelnet.Host, idTelnet.Port]));
         end;
       end;
     end;

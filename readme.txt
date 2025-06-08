@@ -5,6 +5,9 @@ Any suggestions you have, send to one of us.
 
 Changelog:
 
+v1.2.2 [ 08.06.2025 ]
+-Show error message if DX Cluster telnet connection attempt fails
+
 v1.2.1 [ 03.01.2020 ]
 -Fixed keyboard shortcuts on add form
 -Fixed database text filter to perform case insensitive filtering
