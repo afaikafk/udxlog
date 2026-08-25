@@ -7,8 +7,7 @@ interface
 uses
   LCLIntf, LCLType, Messages, SysUtils, Variants, Classes, Graphics, Controls,
   Forms, Dialogs, Menus, ExtCtrls, ComCtrls, StdCtrls, Buttons,
-  PairSplitter, StrUtils, IdComponent, IdTCPConnection, IdTCPClient, IdTelnet,
-  fileutil, IdGlobal, DXData;
+  PairSplitter, StrUtils, IdTelnet, IdGlobal, fileutil, DXData;
 
 type
 

@@ -4,7 +4,7 @@ unit functions;
 
 interface
 
-uses Classes, SysUtils, IdHTTP, IdSSLOpenSSL;
+uses Classes, SysUtils, mormot.core.base, mormot.net.client;
 
 function DownloadFile(const sURL, sLocalFileName: string): Boolean;
 function FormatDXFreq(strFreq: string): string;
@@ -19,34 +19,27 @@ uses LazSysUtils, main;
 
 function DownloadFile(const sURL, sLocalFileName: string): Boolean;
 var
-  stream: TStream;
-  sslIOHandler: TIdSSLIOHandlerSocketOpenSSL;
-  httpClient: TIdHTTP;
+  data: RawByteString;
+  headers: RawUTF8;
+  status: Integer;
+  fs: TFileStream;
 begin
   Result := False;
-  stream := TFileStream.Create(sLocalFileName, fmCreate);
-  sslIOHandler := TIdSSLIOHandlerSocketOpenSSL.Create;
-  sslIOHandler.SSLOptions.Mode := sslmClient;
-  sslIOHandler.SSLOptions.SSLVersions :=
-    [sslvSSLv2, sslvSSLv3, sslvTLSv1, sslvTLSv1_1, sslvTLSv1_2];
-  httpClient := TIdHTTP.Create;
-  httpClient.IOHandler := sslIOHandler;
-  httpClient.HandleRedirects := True;
-  httpClient.Request.UserAgent := ProdName + ' ' + ProdVer;
+  headers := 'User-Agent: ' + RawUTF8(ProdName + ' ' + ProdVer);
   try
-    try
-      httpClient.Get(sURL, stream);
-      Result := True;
-    except
-      on E: Exception do
-      begin
-        Result := False;
+    data := HttpGet(RawUTF8(sURL), headers, nil, False, @status, 10000, True);
+    if (status = 200) and (Length(data) > 0) then
+    begin
+      fs := TFileStream.Create(sLocalFileName, fmCreate);
+      try
+        fs.WriteBuffer(data[1], Length(data));
+        Result := True;
+      finally
+        fs.Free;
       end;
     end;
-  finally
-    httpClient.Free;
-    sslIOHandler.Free;
-    stream.Free;
+  except
+    Result := False;
   end;
 end;
 

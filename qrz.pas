@@ -6,7 +6,8 @@ interface
 
 uses
   LCLIntf, LCLType, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, ExtCtrls, StdCtrls, Buttons, IdHTTP, Dom, XMLRead;
+  Dialogs, ExtCtrls, StdCtrls, Buttons, Dom, XMLRead, mormot.core.base,
+  mormot.net.client;
 
 type
 
@@ -35,7 +36,6 @@ type
     procedure sbRefreshClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
   private
-    function HttpGet(const sURL: string): string;
     function FindNodeText(const NodeName: string; node: TDOMNode): string;
     function GetSessionKey(const response: string): string;
     function CreateSession(): Boolean;
@@ -58,18 +58,6 @@ implementation
 uses main, options;
 
 {$R *.lfm}
-
-function TfrmQRZ.HttpGet(const sURL: string): string;
-var
-  httpClient: TIdHTTP;
-begin
-  httpClient := TIdHTTP.Create(nil);
-  try
-    Result := httpClient.Get(sURL);
-  finally
-    httpClient.Free;
-  end;
-end;
 
 function TfrmQRZ.FindNodeText(const NodeName: string; node: TDOMNode): string;
 begin

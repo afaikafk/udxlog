@@ -6,8 +6,7 @@ interface
 
 uses
   LCLIntf, LCLType, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, Buttons, StdCtrls, IdComponent, IdTCPConnection,
-  IdTelnet, ComCtrls;
+  Dialogs, Buttons, StdCtrls, IdTelnet, ComCtrls;
 
 type
   TfrmDXTerminal = class(TForm)
