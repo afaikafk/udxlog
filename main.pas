@@ -919,7 +919,16 @@ begin
   begin
     FreeAndNil(FDatabase);
     FDatabase := TDXDatabase.Create(DatabasePath);
-    FDatabase.Open;
+    try
+      FDatabase.Open;
+    except
+      on E: Exception do
+      begin
+        MessageDlg('Error', E.Message, mtError, [mbOK], 0);
+        Exit;
+      end;
+    end;
+
     ResetFilters;
     LoadDataSet;
     LockDatabaseUI(False);

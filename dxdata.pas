@@ -395,7 +395,7 @@ begin
   RawFields := RawLine.Split([RecordDelimiter]);
   if not (Length(RawFields) = RecordFieldCount) then
   begin
-    ErrorMessage := format('Expected %d fields in DX record.', [RecordFieldCount]);
+    ErrorMessage := format('Database file parsing error: expected %d fields in DX record.', [RecordFieldCount]);
     raise EInvalidDXRecordException.Create(ErrorMessage);
   end;
 
@@ -581,15 +581,14 @@ begin
     begin
       try
         DXDataRecord := ParseDXDataRecord(RawLines[Index], FFormatSettings);
-        { Ownership over the record is transferred to the database }
-        Add(DXDataRecord);
       except
         on E: EInvalidDXRecordException do
         begin
-          DXDataRecord.Free;
           raise;
         end;
       end;
+      { Ownership over the record is transferred to the database }
+      Add(DXDataRecord);
     end;
   finally
     RawLines.Free;
