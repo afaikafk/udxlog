@@ -937,8 +937,7 @@ end;
 
 procedure TfrmMain.sbQRZClick(Sender: TObject);
 begin
-  frmQRZ.eCallsign.Text := eCallsign.Text;
-  frmQRZ.ShowModal;
+  frmQRZ.LookupCallsign(eCallsign.Text);
 end;
 
 procedure TfrmMain.UpdateQSLReceived(Received: Boolean);

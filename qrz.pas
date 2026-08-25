@@ -10,6 +10,7 @@ uses
   mormot.net.client;
 
 type
+  TQRZWorker = class;
 
   { TfrmQRZ }
 
@@ -35,15 +36,38 @@ type
     procedure sbCloseClick(Sender: TObject);
     procedure sbRefreshClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
+    procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
   private
-    function FindNodeText(const NodeName: string; node: TDOMNode): string;
-    function GetSessionKey(const response: string): string;
-    function CreateSession(): Boolean;
-    procedure ParseCallsign(const response: string);
-    procedure LookupCallsign(const callsign: string);
-
+    FActiveWorker: TQRZWorker;
+    procedure DetachWorker;
   public
-    { Public declarations }
+    procedure LookupCallsign(const ACallsign: string);
+    procedure ApplyQueryResult(const AName, AAddress, ACity, ACountry, AQSL, AEmail, AErrorMsg: string;
+      AFound: Boolean; const ANewSessionKey: string);
+  end;
+
+  { Background worker thread for non-blocking QRZ HTTP requests }
+  TQRZWorker = class(TThread)
+  private
+    FForm: TfrmQRZ;
+    FCallsign: string;
+    FUsername: string;
+    FPassword: string;
+    FProdInfo: string;
+    FSessionKey: string;
+
+    FNewSessionKey: string;
+    FName, FAddress, FCity, FCountry, FQSL, FEmail: string;
+    FErrorMsg: string;
+    FFound: Boolean;
+
+    procedure UpdateGUI;
+    function ExtractNodeText(const NodeName: string; ParentNode: TDOMNode): string;
+  protected
+    procedure Execute; override;
+  public
+    constructor Create(AForm: TfrmQRZ; const ACallsign, AUsername, APassword, AProdInfo, ASessionKey: string);
+    procedure CancelFormBinding;
   end;
 
 const
@@ -59,106 +83,187 @@ uses main, options;
 
 {$R *.lfm}
 
-function TfrmQRZ.FindNodeText(const NodeName: string; node: TDOMNode): string;
+{ TQRZWorker }
+
+constructor TQRZWorker.Create(AForm: TfrmQRZ; const ACallsign, AUsername, APassword, AProdInfo, ASessionKey: string);
 begin
-  Result := '';
-  if (node <> nil) then
-  begin
-    node := node.FindNode(NodeName);
-    if (node <> nil) then
-      Result := node.TextContent;
-  end;
+  inherited Create(True);
+  FForm := AForm;
+  FCallsign := ACallsign;
+  FUsername := AUsername;
+  FPassword := APassword;
+  FProdInfo := AProdInfo;
+  FSessionKey := ASessionKey;
+  FreeOnTerminate := True;
 end;
 
-function TfrmQRZ.GetSessionKey(const response: string): string;
+procedure TQRZWorker.CancelFormBinding;
+begin
+  FForm := nil;
+end;
+
+function TQRZWorker.ExtractNodeText(const NodeName: string; ParentNode: TDOMNode): string;
 var
-  stream: TStringStream;
-  xml: TXMLDocument;
-  node: TDOMNode;
+  n: TDOMNode;
 begin
   Result := '';
-  stream := TStringStream.Create(response);
-  try
-    ReadXMLFile(xml, stream);
-    node := xml.DocumentElement.FindNode('Session');
-    Result := FindNodeText('Key', node);
-  finally
-    xml.Free;
-    stream.Free;
+  if ParentNode <> nil then
+  begin
+    n := ParentNode.FindNode(UnicodeString(NodeName));
+    if n <> nil then
+      Result := UTF8Encode(n.TextContent);
   end;
 end;
 
-function TfrmQRZ.CreateSession(): Boolean;
-const
-  agentParam: string = 'agent=';
-  usernameParam: string = 'username=';
-  passwordParam: string = 'password=';
+procedure TQRZWorker.Execute;
 var
   url, response: string;
-begin
-  url := baseURL + '?' + usernameParam + frmOptions.eQRZUsername.Text +
-    ';' + passwordParam + frmOptions.eQRZPassword.Text + ';' +
-    agentParam + ProdName + ProdVer;
-  response := HttpGet(url);
-  sessionKey := GetSessionKey(response);
-  Result := not (sessionKey = '');
-end;
-
-procedure TfrmQRZ.ParseCallsign(const response: string);
-var
   stream: TStringStream;
   xml: TXMLDocument;
-  node: TDOMNode;
+  node, sessionNode: TDOMNode;
+  currentKey: string;
 begin
-  stream := TStringStream.Create(response);
   try
-    ReadXMLFile(xml, stream);
-    node := xml.DocumentElement.FindNode('Callsign');
-    if (node <> nil) then
+    currentKey := FSessionKey;
+
+    if currentKey = '' then
     begin
-      eName.Text := FindNodeText('fname', node);
-      eName.Text := eName.Text + ' ' + FindNodeText('name', node);
-      eAddress.Text := FindNodeText('addr1', node);
-      eCity.Text := FindNodeText('addr2', node);
-      eCountry.Text := FindNodeText('country', node);
-      eQSL.Text := FindNodeText('qslmgr', node);
-      eEmail.Text := FindNodeText('email', node);
-    end
-    else
-    begin
-      ShowMessage('Callsign not found.');
+      url := baseURL + '?username=' + FUsername + ';password=' + FPassword + ';agent=' + FProdInfo;
+      response := String(HttpGet(RawUTF8(url), nil, False, nil, 3000, True));
+
+      if response <> '' then
+      begin
+        stream := TStringStream.Create(response);
+        try
+          ReadXMLFile(xml, stream);
+          sessionNode := xml.DocumentElement.FindNode(UnicodeString('Session'));
+          currentKey := ExtractNodeText('Key', sessionNode);
+        finally
+          xml.Free;
+          stream.Free;
+        end;
+      end;
+
+      if currentKey = '' then
+      begin
+        FErrorMsg := 'Login to qrz.com failed.';
+        Synchronize(@UpdateGUI);
+        Exit;
+      end;
+
+      FNewSessionKey := currentKey;
     end;
-  finally
-    xml.Free;
-    stream.Free;
+
+    if Trim(FCallsign) <> '' then
+    begin
+      url := baseURL + '?s=' + currentKey + ';callsign=' + FCallsign;
+      response := String(HttpGet(RawUTF8(url), nil, False, nil, 3000, True));
+
+      if response <> '' then
+      begin
+        stream := TStringStream.Create(response);
+        try
+          ReadXMLFile(xml, stream);
+
+          sessionNode := xml.DocumentElement.FindNode(UnicodeString('Session'));
+          if ExtractNodeText('Key', sessionNode) = '' then
+            FNewSessionKey := '';
+
+          node := xml.DocumentElement.FindNode(UnicodeString('Callsign'));
+          if node <> nil then
+          begin
+            FFound := True;
+            FName := Trim(ExtractNodeText('fname', node) + ' ' + ExtractNodeText('name', node));
+            FAddress := ExtractNodeText('addr1', node);
+            FCity := ExtractNodeText('addr2', node);
+            FCountry := ExtractNodeText('country', node);
+            FQSL := ExtractNodeText('qslmgr', node);
+            FEmail := ExtractNodeText('email', node);
+          end;
+        finally
+          xml.Free;
+          stream.Free;
+        end;
+      end;
+    end;
+
+  except
+    on E: Exception do
+      FErrorMsg := 'Request error: ' + E.Message;
+  end;
+
+  Synchronize(@UpdateGUI);
+end;
+
+procedure TQRZWorker.UpdateGUI;
+begin
+  if FForm <> nil then
+    FForm.ApplyQueryResult(FName, FAddress, FCity, FCountry, FQSL, FEmail, FErrorMsg, FFound, FNewSessionKey);
+end;
+
+{ TfrmQRZ }
+
+procedure TfrmQRZ.ApplyQueryResult(const AName, AAddress, ACity, ACountry, AQSL, AEmail, AErrorMsg: string;
+  AFound: Boolean; const ANewSessionKey: string);
+begin
+  FActiveWorker := nil;
+  sbRefresh.Enabled := True;
+  Screen.Cursor := crDefault;
+
+  if AErrorMsg <> '' then
+  begin
+    ShowMessage(AErrorMsg);
+    Exit;
+  end;
+
+  if ANewSessionKey <> '' then
+    sessionKey := ANewSessionKey
+  else if not AFound then
+    sessionKey := '';
+
+  if AFound then
+  begin
+    eName.Text := AName;
+    eAddress.Text := AAddress;
+    eCity.Text := ACity;
+    eCountry.Text := ACountry;
+    eQSL.Text := AQSL;
+    eEmail.Text := AEmail;
   end;
 end;
 
-procedure TfrmQRZ.LookupCallsign(const callsign: string);
-const
-  sessionParam: string = 's=';
-  callsignParam: string = 'callsign=';
-var
-  url, response: string;
+procedure TfrmQRZ.DetachWorker;
 begin
-  url := baseURL + '?' + sessionParam + sessionKey + ';' + callsignParam + callsign;
+  if FActiveWorker <> nil then
+  begin
+    FActiveWorker.CancelFormBinding;
+    FActiveWorker := nil;
+  end;
+end;
 
-  response := HttpGet(url);
-  { Check if session key was present in response and if not, reset the session variable }
-  { This will make subsequent requests recreate the session }
-  if GetSessionKey(response) = '' then
+procedure TfrmQRZ.LookupCallsign(const ACallsign: string);
+var
+  CleanCallsign: string;
+begin
+  CleanCallsign := Trim(ACallsign);
+
+  Show;
+  BringToFront;
+
+  if CleanCallsign <> '' then
   begin
-    sessionKey := '';
-  end
-  else
-  begin
-    ParseCallsign(response);
+    eCallsign.Text := CleanCallsign;
+    sbRefresh.Click;
   end;
 end;
 
 procedure TfrmQRZ.FormShow(Sender: TObject);
 begin
-  sbRefresh.Click;
+end;
+
+procedure TfrmQRZ.FormClose(Sender: TObject; var CloseAction: TCloseAction);
+begin
+  DetachWorker;
 end;
 
 procedure TfrmQRZ.sbCloseClick(Sender: TObject);
@@ -174,18 +279,21 @@ begin
   eCountry.Clear;
   eQSL.Clear;
   eEmail.Clear;
-  eName.Clear;
 
-  if sessionKey = '' then
-  begin
-    if not (CreateSession) then
-    begin
-      ShowMessage('Login to qrz.com failed.');
-      Exit;
-    end;
-  end;
+  DetachWorker;
 
-  LookupCallsign(eCallsign.Text);
+  sbRefresh.Enabled := False;
+  Screen.Cursor := crHourGlass;
+
+  FActiveWorker := TQRZWorker.Create(
+    Self,
+    eCallsign.Text,
+    frmOptions.eQRZUsername.Text,
+    frmOptions.eQRZPassword.Text,
+    ProdName + ProdVer,
+    sessionKey
+  );
+  FActiveWorker.Start;
 end;
 
 end.
