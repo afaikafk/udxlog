@@ -13,7 +13,7 @@ uses
   exporter in 'exporter.pas' {frmEditor},
   adif in 'adif.pas',
   dxcc in 'dxcc.pas' {frmDXCC},
-  dxcluster in 'dxcluster.pas' {frmDXClusterSetup},
+  DXCluster in 'dxcluster.pas' {frmDXClusterSetup},
   dxterminal in 'dxterminal.pas' {frmDXTerminal},
   functions in 'functions.pas',
   options in 'options.pas' {frmOptions};

@@ -227,6 +227,7 @@
         <ComponentName Value="frmDXClusterSetup"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
+        <UnitName Value="DXCluster"/>
       </Unit9>
       <Unit10>
         <Filename Value="dxterminal.pas"/>

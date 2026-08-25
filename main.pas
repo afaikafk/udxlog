@@ -7,7 +7,7 @@ interface
 uses
   LCLIntf, LCLType, Messages, SysUtils, Variants, Classes, Graphics, Controls,
   Forms, Dialogs, Menus, ExtCtrls, ComCtrls, StdCtrls, Buttons,
-  PairSplitter, StrUtils, IdTelnet, IdGlobal, fileutil, DXData;
+  PairSplitter, StrUtils, fileutil, DXData, DXCluster;
 
 type
 
@@ -107,7 +107,6 @@ type
     SaveTimer: TTimer;
     pmtOptions: TMenuItem;
     pmtSaveWindowSettings: TMenuItem;
-    idTelnet: TIdTelnet;
     procedure cbFilterByCallsignChange(Sender: TObject);
     procedure cbFilterByCommentChange(Sender: TObject);
     procedure cbFilterByNameChange(Sender: TObject);
@@ -124,9 +123,6 @@ type
     procedure eQICallsignChange(Sender: TObject);
     procedure eQICallsignKeyPress(Sender: TObject; var Key: Char);
     procedure eSearchForChange(Sender: TObject);
-    procedure idTelnetConnected(Sender: TObject);
-    procedure idTelnetDataAvailable(Sender: TIdTelnet; const Buffer: TIdBytes);
-    procedure idTelnetDisconnected(Sender: TObject);
     procedure lvListColumnClick(Sender: TObject; Column: TListColumn);
     procedure lvListData(Sender: TObject; Item: TListItem);
     procedure lvListDblClick(Sender: TObject);
@@ -169,6 +165,7 @@ type
 
   public
     procedure ShowDXCluster(DXWindowVisible: Boolean);
+    procedure SendDXClusterCommand(const ACmd: string);
 
   private
     procedure LockDatabaseUI(Locked: Boolean);
@@ -184,11 +181,23 @@ type
     procedure UpdateQSLReceived(Received: Boolean);
     procedure UpdateQSLSent(Sent: Boolean);
     function AskToSaveDatabase: TModalResult;
+    procedure DXThreadConnected(Sender: TObject);
+    procedure DXThreadDisconnected(Sender: TObject);
+    procedure DXThreadDataReceived(const AText: string);
+    procedure DXThreadError(const AError: string);
 
   private
     FDatabase: TDXDatabase;
     FCurrentDataSet: TDXDataSet;
     FLastFoundIndex: SizeInt;
+    FDXThread: TDXClusterThread;
+    FDXHost: string;
+    FDXPort: Integer;
+
+  public
+    property DXHost: string read FDXHost write FDXHost;
+    property DXPort: Integer read FDXPort write FDXPort;
+
   end;
 
 const
@@ -200,7 +209,7 @@ var
 
 implementation
 
-uses LazSysUtils, add, saveas, qrz, about, exporter, adif, dxcc, dxcluster,
+uses LazSysUtils, add, saveas, qrz, about, exporter, adif, dxcc,
   dxterminal, functions, options;
 
 {$R *.lfm}
@@ -408,38 +417,53 @@ begin
   end;
 end;
 
-procedure TfrmMain.idTelnetConnected(Sender: TObject);
+procedure TfrmMain.DXThreadConnected(Sender: TObject);
 begin
-  gbDXDisplay.Caption := StringReplace(gbDXDisplay.Caption, 'Disconnected',
-    'Connected', []);
+  gbDXDisplay.Caption := StringReplace(gbDXDisplay.Caption, 'Disconnected', 'Connected', []);
   frmDXTerminal.Show;
 end;
 
-procedure TfrmMain.idTelnetDataAvailable(Sender: TIdTelnet; const Buffer: TIdBytes);
+procedure TfrmMain.DXThreadDisconnected(Sender: TObject);
+begin
+  gbDXDisplay.Caption := StringReplace(gbDXDisplay.Caption, 'Connected', 'Disconnected', []);
+end;
+
+procedure TfrmMain.DXThreadError(const AError: string);
+begin
+  ShowMessage(Format('Cannot connect to telnet host: %s:%d (Error: %s)',
+    [FDXThread.Host, FDXThread.Port, AError]));
+end;
+
+procedure TfrmMain.DXThreadDataReceived(const AText: string);
 const
   CR = #13;
   LF = #10;
 var
   Start, Stop: Integer;
   Data: string;
-  LastFocusedForm: TForm;
+  SavedFocusedControl: TWinControl;
 begin
-  LastFocusedForm := Screen.ActiveForm;
+  // Record the exact control currently holding input focus across the entire application
+  SavedFocusedControl := Screen.ActiveControl;
 
-  Data := BytesToString(Buffer);
+  Data := AText;
+
   with frmDXTerminal do
   begin
     if mmTerminal.Lines.Count = 0 then
       mmTerminal.Lines.Add('');
+
     Start := 1;
     Stop := Pos(CR, Data);
     if Stop = 0 then
       Stop := Length(Data) + 1;
+
     while Start <= Length(Data) do
     begin
       mmTerminal.Lines.Strings[mmTerminal.Lines.Count - 1] :=
         mmTerminal.Lines.Strings[mmTerminal.Lines.Count - 1] +
         Copy(Data, Start, Stop - Start);
+
       if (Stop <= Length(Data)) and (Data[Stop] = CR) then
       begin
         mmTerminal.Lines.Add('');
@@ -447,32 +471,37 @@ begin
         SendMessage(mmTerminal.Handle, WM_KEYDOWN, VK_UP, 1);
         {$ENDIF}
       end;
+
       Start := Stop + 1;
       if Start > Length(Data) then
         Break;
       if Data[Start] = LF then
         Start := Start + 1;
+
       Stop := Start;
-      while ((Stop <= Length(Data)) and (Data[Stop] <> CR)) do
+      while (Stop <= Length(Data)) and (Data[Stop] <> CR) do
         Stop := Stop + 1;
     end;
+
     if (Length(Data) > 2) and (Data[1] = 'D') and (Data[2] = 'X') then
       DisplayNews(Data);
-    if Visible then
-    begin
-      eCommand.SetFocus;
-    end
-    else
-    begin
-      LastFocusedForm.SetFocus;
-    end;
+  end;
+
+  // Restore focus to whatever control the user was actively using
+  if Assigned(SavedFocusedControl) and SavedFocusedControl.CanFocus
+     and (Screen.ActiveControl <> SavedFocusedControl) then
+  begin
+    SavedFocusedControl.SetFocus;
   end;
 end;
 
-procedure TfrmMain.idTelnetDisconnected(Sender: TObject);
+procedure TfrmMain.SendDXClusterCommand(const ACmd: string);
 begin
-  gbDXDisplay.Caption := StringReplace(gbDXDisplay.Caption, 'Connected',
-    'Disconnected', []);
+  if Assigned(FDXThread) and FDXThread.Connected then
+  begin
+    FDXThread.SendData(ACmd + #13#10);
+    frmDXTerminal.eCommand.Clear;
+  end;
 end;
 
 procedure TfrmMain.lvListColumnClick(Sender: TObject; Column: TListColumn);
@@ -532,8 +561,12 @@ end;
 
 procedure TfrmMain.FormClose(Sender: TObject; var CloseAction: TCloseAction);
 begin
-  if idTelnet.Connected then
-    pmdxcDisconnect.Click;
+  if Assigned(FDXThread) then
+  begin
+    FDXThread.Disconnect;
+    FDXThread.WaitFor;
+    FreeAndNil(FDXThread);
+  end;
 end;
 
 procedure TfrmMain.FormCloseQuery(Sender: TObject; var CanClose: Boolean);
@@ -581,30 +614,28 @@ end;
 
 procedure TfrmMain.pmdxcConnectClick(Sender: TObject);
 begin
-  with frmDXTerminal do
+  if Assigned(FDXThread) then
   begin
-    if idTelnet.Host <> '' then
-    begin
-      try
-        if idTelnet.Connected then
-          idTelnet.Disconnect;
-        idTelnet.Connect;
-      except
-        on E: Exception do
-        begin
-          ShowMessage(Format('Cannot connect to telnet host: %S:%D', [idTelnet.Host, idTelnet.Port]));
-        end;
-      end;
-    end;
+    FDXThread.Disconnect;
+    FDXThread.WaitFor;
+    FreeAndNil(FDXThread);
+  end;
+
+  if Trim(FDXHost) <> '' then
+  begin
+    FDXThread := TDXClusterThread.Create(FDXHost, FDXPort);
+    FDXThread.OnConnected := @DXThreadConnected;
+    FDXThread.OnDisconnected := @DXThreadDisconnected;
+    FDXThread.OnDataReceived := @DXThreadDataReceived;
+    FDXThread.OnError := @DXThreadError;
+    FDXThread.Start;
   end;
 end;
 
 procedure TfrmMain.pmdxcDisconnectClick(Sender: TObject);
 begin
-  try
-    idTelnet.Disconnect;
-  except
-  end;
+  if Assigned(FDXThread) then
+    FDXThread.Disconnect;
 end;
 
 procedure TfrmMain.pmdxcTelnetSetupClick(Sender: TObject);
@@ -625,7 +656,8 @@ begin
     pssDXCluster.Constraints.MinHeight := 0;
     pssDXCluster.Height := 0;
     pssDXLog.Height := psMainAreaSplitter.Height;
-    if idTelnet.Connected then
+
+    if Assigned(FDXThread) and FDXThread.Connected then
       pmdxcDisconnect.Click;
   end;
 end;

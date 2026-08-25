@@ -1685,15 +1685,7 @@ object frmMain: TfrmMain
   object SaveTimer: TTimer
     Interval = 60000
     OnTimer = SaveTimerTimer
-    left = 176
-    top = 536
-  end
-  object idTelnet: TIdTelnet
-    OnDisconnected = idTelnetDisconnected
-    OnConnected = idTelnetConnected
-    OnDataAvailable = idTelnetDataAvailable
-    Terminal = 'dumb'
-    left = 16
-    top = 600
+    Left = 211
+    Top = 643
   end
 end

@@ -6,7 +6,7 @@ interface
 
 uses
   LCLIntf, LCLType, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, Buttons, StdCtrls, IdTelnet, ComCtrls;
+  Dialogs, Buttons, StdCtrls, ComCtrls;
 
 type
   TfrmDXTerminal = class(TForm)
@@ -35,19 +35,8 @@ uses main, functions;
 {$R *.lfm}
 
 procedure TfrmDXTerminal.SendCommand(strSend: string);
-var
-  i: Integer;
 begin
-  with frmMain do
-  begin
-    if idTelnet.Connected then
-    begin
-      for i := 1 to Length(strSend) do
-        idTelnet.SendCh(strSend[i]);
-      idTelnet.SendCh(#13);
-      eCommand.Clear;
-    end;
-  end;
+  frmMain.SendDXClusterCommand(strSend);
 end;
 
 procedure TfrmDXTerminal.eCommandKeyPress(Sender: TObject; var Key: Char);

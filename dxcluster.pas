@@ -1,4 +1,4 @@
-unit dxcluster;
+unit DXCluster;
 
 {$mode objfpc}{$H+}
 
@@ -6,9 +6,45 @@ interface
 
 uses
   LCLIntf, LCLType, SysUtils, Variants, Classes, Graphics, Controls,
-  Forms, Dialogs, ComCtrls, StdCtrls, Buttons;
+  Forms, Dialogs, ComCtrls, StdCtrls, Buttons, IdTelnet, IdGlobal;
 
 type
+  TDXDataEvent = procedure(const AText: string) of object;
+
+  TDXClusterThread = class(TThread)
+  private
+    FIdTelnet: TIdTelnet;
+    FHost: string;
+    FPort: Integer;
+    FConnected: Boolean;
+    FPendingData: string;
+    FErrorMsg: string;
+
+    FOnConnected: TNotifyEvent;
+    FOnDisconnected: TNotifyEvent;
+    FOnDataReceived: TDXDataEvent;
+    FOnError: TGetStrProc;
+
+    procedure TelnetDataAvailable(Sender: TIdTelnet; const Buffer: TIdBytes);
+    procedure DoConnected;
+    procedure DoDisconnected;
+    procedure DoDataReceived;
+    procedure DoError;
+  protected
+    procedure Execute; override;
+  public
+    constructor Create(const AHost: string; APort: Integer);
+    procedure SendData(const AData: string);
+    procedure Disconnect;
+
+    property Host: string read FHost;
+    property Port: Integer read FPort;
+    property Connected: Boolean read FConnected;
+    property OnConnected: TNotifyEvent read FOnConnected write FOnConnected;
+    property OnDisconnected: TNotifyEvent read FOnDisconnected write FOnDisconnected;
+    property OnDataReceived: TDXDataEvent read FOnDataReceived write FOnDataReceived;
+    property OnError: TGetStrProc read FOnError write FOnError;
+  end;
 
   { TfrmDXClusterSetup }
 
@@ -51,6 +87,88 @@ implementation
 uses StrUtils, main, options;
 
 {$R *.lfm}
+
+constructor TDXClusterThread.Create(const AHost: string; APort: Integer);
+begin
+  inherited Create(True);
+  FHost := AHost;
+  FPort := APort;
+  FreeOnTerminate := False;
+end;
+
+procedure TDXClusterThread.TelnetDataAvailable(Sender: TIdTelnet; const Buffer: TIdBytes);
+begin
+  FPendingData := BytesToString(Buffer);
+  Synchronize(@DoDataReceived);
+end;
+
+procedure TDXClusterThread.SendData(const AData: string);
+begin
+  if Assigned(FIdTelnet) and FIdTelnet.Connected then
+    FIdTelnet.SendString(AData);
+end;
+
+procedure TDXClusterThread.Disconnect;
+begin
+  Terminate;
+  if Assigned(FIdTelnet) and FIdTelnet.Connected then
+    FIdTelnet.Disconnect;
+end;
+
+procedure TDXClusterThread.DoConnected;
+begin
+  if Assigned(FOnConnected) then FOnConnected(Self);
+end;
+
+procedure TDXClusterThread.DoDisconnected;
+begin
+  if Assigned(FOnDisconnected) then FOnDisconnected(Self);
+end;
+
+procedure TDXClusterThread.DoDataReceived;
+begin
+  if Assigned(FOnDataReceived) then FOnDataReceived(FPendingData);
+end;
+
+procedure TDXClusterThread.DoError;
+begin
+  if Assigned(FOnError) then FOnError(FErrorMsg);
+end;
+
+procedure TDXClusterThread.Execute;
+begin
+  FIdTelnet := TIdTelnet.Create(nil);
+  try
+    FIdTelnet.Host := FHost;
+    FIdTelnet.Port := FPort;
+    FIdTelnet.OnDataAvailable := @TelnetDataAvailable;
+
+    try
+      FIdTelnet.Connect;
+      FConnected := True;
+      Synchronize(@DoConnected);
+
+      while not Terminated and FIdTelnet.Connected do
+        Sleep(50);
+
+    except
+      on E: Exception do
+      begin
+        FErrorMsg := E.Message;
+        Synchronize(@DoError);
+      end;
+    end;
+
+  finally
+    FConnected := False;
+    if FIdTelnet.Connected then
+      FIdTelnet.Disconnect;
+
+    FIdTelnet.Free;
+    FIdTelnet := nil;
+    Synchronize(@DoDisconnected);
+  end;
+end;
 
 procedure TfrmDXClusterSetup.FormClose(Sender: TObject; var CloseAction: TCloseAction);
 begin
@@ -117,8 +235,8 @@ end;
 
 procedure TfrmDXClusterSetup.UseHost(const HostName, HostAddr: string; Port: Integer);
 begin
-  frmMain.idTelnet.Host := HostAddr;
-  frmMain.idTelnet.Port := Port;
+  frmMain.DXHost := HostAddr;
+  frmMain.DXPort := Port;
   frmMain.gbDXDisplay.Caption :=
     'DX Display - Selected host: [ ' + HostName + ' ] - Disconnected.';
 end;

@@ -59,7 +59,7 @@ var
 
 implementation
 
-uses dxcluster, dxterminal, main;
+uses DXCluster, dxterminal, main;
 
 {$R *.lfm}
 
@@ -278,8 +278,8 @@ begin
     //dx cluster settings
     WriteBool('WindowSettings', 'DXCluster', cbEnableDXCluster.Checked);
     WriteString('DXCluster', 'Name', GetDXClusterHostName);
-    WriteString('DXCluster', 'Host', frmMain.idTelnet.Host);
-    WriteInteger('DXCluster', 'Port', frmMain.idTelnet.Port);
+    WriteString('DXCluster', 'Host', frmMain.DXHost);
+    WriteInteger('DXCluster', 'Port', frmMain.DXPort);
     //main form settings
     WriteInteger('DXTermianlSettings', 'BackColor', frmDXTerminal.mmTerminal.Color);
     WriteInteger('DXTermianlSettings', 'TextColor', frmDXTerminal.mmTerminal.Font.Color);
