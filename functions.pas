@@ -9,13 +9,10 @@ uses Classes, SysUtils, mormot.core.base, mormot.net.client;
 function DownloadFile(const sURL, sLocalFileName: string): Boolean;
 function FormatDXFreq(strFreq: string): string;
 function NoSpace(strSpc: string): string;
-function IDGen(len, index: Integer): string;
-function GetCurrentDate: string;
-function GetCurrentTime: string;
 
 implementation
 
-uses LazSysUtils, main;
+uses main;
 
 function DownloadFile(const sURL, sLocalFileName: string): Boolean;
 var
@@ -73,32 +70,6 @@ begin
     if not (strSpc[i] = Chr(32)) then
       Result := Result + strSpc[i];
   end;
-end;
-
-function IDGen(len, index: Integer): string;
-var
-  i, n: Integer;
-begin
-  Result := IntToStr(index);
-  n := len - Length(Result);
-  for i := 1 to n do
-    Result := '0' + Result;
-end;
-
-function GetCurrentDate: string;
-var
-  st: TSystemTime;
-begin
-  DateTimeToSystemTime(NowUTC, st);
-  Result := IDGen(4, st.wYear) + '.' + IDGen(2, st.wMonth) + '.' + IDGen(2, st.wDay);
-end;
-
-function GetCurrentTime: string;
-var
-  st: TSystemTime;
-begin
-  DateTimeToSystemTime(NowUTC, st);
-  Result := IDGen(2, st.wHour) + ':' + IDGen(2, st.wMinute);
 end;
 
 end.
