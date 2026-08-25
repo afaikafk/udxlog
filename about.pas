@@ -44,6 +44,13 @@ begin
   lblAbout.Caption := s;
 
   s := '';
+  s := s + ' v1.2.3 [ 25.08.2026 ]' + LineEnding;
+  s := s + '-Fix attempt to free nonexistent object on db record parse failure, instead display an error message and gracefully abort opening the database' + LineEnding;
+  s := s + '-Fix writing a trailing delimiter, causing one additional column to be detected on next db read' + LineEnding;
+  s := s + '+Move DXCluster networking code into a background thread as well to avoid blocking the UI' + LineEnding;
+  s := s + '+Move qrz.com lookup into background thread so it doesn''t block the UI' + LineEnding;
+  s := s + '+Get rid of dependency on OpenSSL, instead keep indylax only for the telnet component, and use mormot2 for http access that has a bundled ssl module' + LineEnding;
+  s := s + LineEnding;
   s := s + 'v1.2.2 [ 08.06.2025 ]' + LineEnding;
   s := s + '-Show error message if DX Cluster telnet connection attempt fails' + LineEnding;
   s := s + LineEnding;

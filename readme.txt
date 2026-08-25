@@ -5,6 +5,13 @@ Any suggestions you have, send to one of us.
 
 Changelog:
 
+v1.2.3 [ 25.08.2026 ]
+-Fix attempt to free nonexistent object on db record parse failure, instead display an error message and gracefully abort opening the database
+-Fix writing a trailing delimiter, causing one additional column to be detected on next db read
++Move DXCluster networking code into a background thread as well to avoid blocking the UI
++Move qrz.com lookup into background thread so it doesn't block the UI
++Get rid of dependency on OpenSSL, instead keep indylax only for the telnet component, and use mormot2 for http access that has a bundled ssl module
+
 v1.2.2 [ 08.06.2025 ]
 -Show error message if DX Cluster telnet connection attempt fails
 
