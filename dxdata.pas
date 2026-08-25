@@ -631,7 +631,7 @@ begin
         FDataRecords[Id].QSLReceivedToString + RecordDelimiter +
         FDataRecords[Id].NameToString + RecordDelimiter +
         FDataRecords[Id].QTHToString + RecordDelimiter +
-        FDataRecords[Id].CommentToString + RecordDelimiter;
+        FDataRecords[Id].CommentToString;
 
       Output.Add(Serialized);
     end;
