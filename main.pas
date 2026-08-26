@@ -347,7 +347,6 @@ end;
 procedure TfrmMain.SaveTimerTimer(Sender: TObject);
 begin
   sbSave.Click;
-  ShowMessage('Auto-save completed.');
 end;
 
 procedure TfrmMain.ResetFilters;
