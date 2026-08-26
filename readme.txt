@@ -5,6 +5,10 @@ Any suggestions you have, send to one of us.
 
 Changelog:
 
+v1.2.4 [ 26.08.2026 ]
+-Fix treating RSTs and RSTr as Integer since it is actually free-form
++Do not display a confirmation message on each executed auto-save
+
 v1.2.3 [ 25.08.2026 ]
 -Fix attempt to free nonexistent object on db record parse failure, instead display an error message and gracefully abort opening the database
 -Fix writing a trailing delimiter, causing one additional column to be detected on next db read

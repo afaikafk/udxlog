@@ -44,6 +44,10 @@ begin
   lblAbout.Caption := s;
 
   s := '';
+  s := s + ' v1.2.4 [ 26.08.2026 ]' + LineEnding;
+  s := s + '-Fix treating RSTs and RSTr as Integer since it is actually free-form' + LineEnding;
+  s := s + '+Do not display a confirmation message on each executed auto-save' + LineEnding;
+  s := s + LineEnding;
   s := s + ' v1.2.3 [ 25.08.2026 ]' + LineEnding;
   s := s + '-Fix attempt to free nonexistent object on db record parse failure, instead display an error message and gracefully abort opening the database' + LineEnding;
   s := s + '-Fix writing a trailing delimiter, causing one additional column to be detected on next db read' + LineEnding;

@@ -202,7 +202,7 @@ type
 
 const
   ProdName: string = 'uDXLogger';
-  ProdVer: string = '1.2.3';
+  ProdVer: string = '1.2.4';
 
 var
   frmMain: TfrmMain;
