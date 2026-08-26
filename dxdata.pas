@@ -33,8 +33,8 @@ type
     FMHz: Single;
     FMode: string;
     FCallsign: string;
-    FRSTs: Integer;
-    FRSTr: Integer;
+    FRSTs: string;
+    FRSTr: string;
     FQSLSent: Boolean;
     FQSLReceived: Boolean;
     FName: string;
@@ -61,11 +61,11 @@ type
     function CallsignToString: string;
     procedure CallsignFromString(const Value: string);
 
-    property RSTs: Integer read FRSTs write FRSTs;
+    property RSTs: string read FRSTs write FRSTs;
     function RSTsToString: string;
     procedure RSTsFromString(const Value: string);
 
-    property RSTr: Integer read FRSTr write FRSTr;
+    property RSTr: string read FRSTr write FRSTr;
     function RSTrToString: string;
     procedure RSTrFromString(const Value: string);
 
@@ -251,22 +251,22 @@ end;
 
 function TDXDataRecord.RSTsToString: string;
 begin
-  Result := IfThen(FRSTs = 0, '', IntToStr(FRSTs));
+  Result := FRSTs;
 end;
 
 procedure TDXDataRecord.RSTsFromString(const Value: string);
 begin
-  FRSTs := StrToIntDef(Value, 0);
+  FRSTs := Value;
 end;
 
 function TDXDataRecord.RSTrToString: string;
 begin
-  Result := IfThen(FRSTr = 0, '', IntToStr(FRSTr));
+  Result := FRSTr;
 end;
 
 procedure TDXDataRecord.RSTrFromString(const Value: string);
 begin
-  FRSTr := StrToIntDef(Value, 0);
+  FRSTr := Value;
 end;
 
 function TDXDataRecord.QSLSentToString: string;
