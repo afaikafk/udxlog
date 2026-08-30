@@ -13,6 +13,9 @@ type
   { TfrmOptions }
 
   TfrmOptions = class(TForm)
+    cbEnableQSOListener: TCheckBox;
+    eUDPServerPort: TEdit;
+    eUDPServerIP: TEdit;
     eQRZUsername: TEdit;
     eQRZPassword: TEdit;
     eCountryFilePath: TEdit;
@@ -22,6 +25,9 @@ type
     cbTimerInterval: TComboBox;
     gbQRZAuth: TGroupBox;
     gbCountryFile: TGroupBox;
+    gbWSJTXQSOListener: TGroupBox;
+    lblUDPServerPort: TLabel;
+    lblUDPServerIP: TLabel;
     lblAutoSaveT1: TLabel;
     lblAutoSaveT2: TLabel;
     gbDXClusterOptions: TGroupBox;
@@ -159,6 +165,15 @@ begin
       frmDXTerminal.eCommand.Font.Style := frmDXTerminal.eCommand.Font.Style - [fsBold];
       cbTerminalTextBold.Checked := False;
     end;
+    //wsjt-x settings
+    cbEnableQSOListener.Checked := ReadBool('WSJTXQSOListenerSettings', 'QSOListenerEnabled', False);
+    eUDPServerIP.Text := ReadString('WSJTXQSOListenerSettings', 'UDPServerIP', '127.0.0.1');
+    eUDPServerPort.Text := ReadString('WSJTXQSOListenerSettings', 'UDPServerPort', '2237');
+    if cbEnableQSOListener.Checked then
+      frmMain.WSJTXListenerStart(eUDPServerIP.Text, StrToIntDef(eUDPServerPort.Text, 2237))
+    else
+      frmMain.WSJTXListenerStop;
+
     //autosave settings
     frmMain.SaveTimer.Enabled := ReadBool('AutoSaveSettings', 'AutoSaveEnabled', False);
     frmMain.SaveTimer.Interval :=
@@ -208,6 +223,12 @@ begin
       frmDXTerminal.mmTerminal.Font.Style - [fsBold];
     frmDXTerminal.eCommand.Font.Style := frmDXTerminal.eCommand.Font.Style - [fsBold];
   end;
+  //wsjt-x
+  if cbEnableQSOListener.Checked then
+    frmMain.WSJTXListenerStart(eUDPServerIP.Text, StrToIntDef(eUDPServerPort.Text, 2237))
+  else
+    frmMain.WSJTXListenerStop;
+
   //autosave settings
   frmMain.SaveTimer.Enabled := cbEnableAutoSave.Checked;
   frmMain.SaveTimer.Interval := StrToInt(cbTimerInterval.Text) * 1000;
@@ -280,6 +301,10 @@ begin
     WriteString('DXCluster', 'Name', GetDXClusterHostName);
     WriteString('DXCluster', 'Host', frmMain.DXHost);
     WriteInteger('DXCluster', 'Port', frmMain.DXPort);
+    // wsjt-x settings
+    WriteBool('WSJTXQSOListenerSettings', 'QSOListenerEnabled', cbEnableQSOListener.Checked);
+    WriteString('WSJTXQSOListenerSettings', 'UDPServerIP', eUDPServerIP.Text);
+    WriteString('WSJTXQSOListenerSettings', 'UDPServerPort', eUDPServerPort.Text);
     //main form settings
     WriteInteger('DXTermianlSettings', 'BackColor', frmDXTerminal.mmTerminal.Color);
     WriteInteger('DXTermianlSettings', 'TextColor', frmDXTerminal.mmTerminal.Font.Color);

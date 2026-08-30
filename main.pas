@@ -7,7 +7,7 @@ interface
 uses
   LCLIntf, LCLType, Messages, SysUtils, Variants, Classes, Graphics, Controls,
   Forms, Dialogs, Menus, ExtCtrls, ComCtrls, StdCtrls, Buttons,
-  PairSplitter, StrUtils, fileutil, DXData, DXCluster;
+  PairSplitter, StrUtils, fileutil, DXData, DXCluster, WSJTXListener, WSJTXParser;
 
 type
 
@@ -166,6 +166,8 @@ type
   public
     procedure ShowDXCluster(DXWindowVisible: Boolean);
     procedure SendDXClusterCommand(const ACmd: string);
+    procedure WSJTXListenerStart(IP: string; Port: Integer);
+    procedure WSJTXListenerStop;
 
   private
     procedure LockDatabaseUI(Locked: Boolean);
@@ -185,6 +187,7 @@ type
     procedure DXThreadDisconnected(Sender: TObject);
     procedure DXThreadDataReceived(const AText: string);
     procedure DXThreadError(const AError: string);
+    procedure WSJTXListenerOnPacket(Sender: TObject; MsgType: Cardinal; const ClientID: String; const PacketData: TBytes);
 
   private
     FDatabase: TDXDatabase;
@@ -193,6 +196,7 @@ type
     FDXThread: TDXClusterThread;
     FDXHost: string;
     FDXPort: Integer;
+    FWSJTXListenerThread: TWSJTXListenerThread;
 
   public
     property DXHost: string read FDXHost write FDXHost;
@@ -202,7 +206,7 @@ type
 
 const
   ProdName: string = 'uDXLogger';
-  ProdVer: string = '1.2.4';
+  ProdVer: string = '1.2.5';
 
 var
   frmMain: TfrmMain;
@@ -590,6 +594,7 @@ end;
 
 procedure TfrmMain.FormDestroy(Sender: TObject);
 begin
+  WSJTXListenerStop;
   FreeAndNil(FCurrentDataSet);
   FreeAndNil(FDatabase);
 end;
@@ -609,6 +614,53 @@ begin
     on E: Exception do
       ShowMessage(E.Message);
   end;
+end;
+
+procedure TfrmMain.WSJTXListenerStart(IP: string; Port: Integer);
+begin
+  FWSJTXListenerThread := TWSJTXListenerThread.Create(IP, Port);
+  FWSJTXListenerThread.OnPacket := @WSJTXListenerOnPacket;
+end;
+
+procedure TfrmMain.WSJTXListenerStop;
+begin
+  if Assigned(FWSJTXListenerThread) then
+  begin
+    FWSJTXListenerThread.Stop;
+    FWSJTXListenerThread.WaitFor;
+    FreeAndNil(FWSJTXListenerThread);
+  end;
+end;
+
+procedure TfrmMain.WSJTXListenerOnPacket(Sender: TObject; MsgType: Cardinal; const ClientID: String; const PacketData: TBytes);
+var
+  QSO: TQSOData;
+  DataRecord: TDXDataRecord;
+begin
+  if FDatabase = nil then
+    Exit;
+
+  { 12 is the ADIF Logged message type }
+  if MsgType <> 12 then
+    Exit;
+
+  QSO := ParseADIFPacket(PacketData);
+
+  DataRecord := TDXDataRecord.Create;
+  DataRecord.Date := QSO.Date;
+  DataRecord.Time := QSO.Time;
+  DataRecord.MHz := QSO.MHz;
+  DataRecord.Mode := QSO.Mode;
+  DataRecord.Callsign := QSO.Callsign;
+  DataRecord.RSTsFromString(QSO.RSTs);
+  DataRecord.RSTrFromString(QSO.RSTr);
+  DataRecord.QSLSent := False;
+  DataRecord.QSLReceived := False;
+  DataRecord.Name := QSO.Name;
+  DataRecord.QTH := QSO.QTH;
+
+  FDatabase.Add(DataRecord);
+  LoadDataSet;
 end;
 
 procedure TfrmMain.pmdxcConnectClick(Sender: TObject);

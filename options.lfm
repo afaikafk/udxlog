@@ -1,104 +1,105 @@
 object frmOptions: TfrmOptions
   Left = 766
-  Height = 556
+  Height = 850
   Top = 158
-  Width = 330
+  Width = 396
   BorderStyle = bsToolWindow
   Caption = 'Options'
-  ClientHeight = 556
-  ClientWidth = 330
+  ClientHeight = 850
+  ClientWidth = 396
   Color = clBtnFace
-  DesignTimePPI = 120
+  DesignTimePPI = 144
   Font.Color = clWindowText
-  Font.Height = -14
+  Font.Height = -17
   Font.Name = 'Tahoma'
+  LCLVersion = '4.8.0.0'
   OnShow = FormShow
-  LCLVersion = '2.0.6.0'
   object sbOptionsSave: TSpeedButton
-    Left = 189
-    Height = 28
-    Top = 520
-    Width = 62
+    Left = 227
+    Height = 34
+    Top = 800
+    Width = 74
     Caption = 'Save'
     Flat = True
     Font.Color = clWindowText
-    Font.Height = -14
+    Font.Height = -17
     Font.Name = 'Tahoma'
-    OnClick = sbOptionsSaveClick
     ParentFont = False
+    OnClick = sbOptionsSaveClick
   end
   object sbOptionsCancel: TSpeedButton
-    Left = 259
-    Height = 28
-    Top = 520
-    Width = 62
+    Left = 311
+    Height = 34
+    Top = 800
+    Width = 74
     Caption = 'Cancel'
     Flat = True
     Font.Color = clWindowText
-    Font.Height = -14
+    Font.Height = -17
     Font.Name = 'Tahoma'
-    OnClick = sbOptionsCancelClick
     ParentFont = False
+    OnClick = sbOptionsCancelClick
   end
   object gbAutoSaveOptions: TGroupBox
-    Left = 10
-    Height = 91
-    Top = 10
-    Width = 311
+    Left = 12
+    Height = 109
+    Top = 12
+    Width = 373
     Caption = 'AutoSave Options'
-    ClientHeight = 69
-    ClientWidth = 307
+    ClientHeight = 83
+    ClientWidth = 369
     Font.Color = clWindowText
-    Font.Height = -14
+    Font.Height = -17
     Font.Name = 'Tahoma'
     Font.Style = [fsBold]
+    ParentBackground = False
     ParentFont = False
     TabOrder = 0
     object lblAutoSaveT1: TLabel
-      Left = 8
-      Height = 17
-      Top = 40
-      Width = 69
+      Left = 10
+      Height = 21
+      Top = 48
+      Width = 80
       Caption = 'Save every'
       Font.Color = clWindowText
-      Font.Height = -14
+      Font.Height = -17
       Font.Name = 'Tahoma'
       ParentColor = False
       ParentFont = False
     end
     object lblAutoSaveT2: TLabel
-      Left = 156
-      Height = 17
-      Top = 40
-      Width = 54
+      Left = 187
+      Height = 21
+      Top = 48
+      Width = 65
       Caption = 'seconds.'
       Font.Color = clWindowText
-      Font.Height = -14
+      Font.Height = -17
       Font.Name = 'Tahoma'
       ParentColor = False
       ParentFont = False
     end
     object cbEnableAutoSave: TCheckBox
-      Left = 8
-      Height = 23
-      Top = 8
-      Width = 127
+      Left = 10
+      Height = 25
+      Top = 10
+      Width = 150
       Caption = 'Enable AutoSave'
       Font.Color = clWindowText
-      Font.Height = -14
+      Font.Height = -17
       Font.Name = 'Tahoma'
       ParentFont = False
       TabOrder = 0
     end
     object cbTimerInterval: TComboBox
-      Left = 84
-      Height = 25
-      Top = 36
-      Width = 65
+      Left = 101
+      Height = 29
+      Top = 43
+      Width = 78
       Font.Color = clWindowText
-      Font.Height = -14
+      Font.Height = -17
       Font.Name = 'Tahoma'
-      ItemHeight = 17
+      ItemHeight = 21
       ItemIndex = 3
       Items.Strings = (
         '5'
@@ -112,104 +113,106 @@ object frmOptions: TfrmOptions
     end
   end
   object gbDXClusterOptions: TGroupBox
-    Left = 10
-    Height = 192
-    Top = 109
-    Width = 311
+    Left = 12
+    Height = 230
+    Top = 131
+    Width = 373
     Caption = 'DX Cluster'
-    ClientHeight = 170
-    ClientWidth = 307
+    ClientHeight = 204
+    ClientWidth = 369
     Font.Color = clWindowText
-    Font.Height = -14
+    Font.Height = -17
     Font.Name = 'Tahoma'
     Font.Style = [fsBold]
+    ParentBackground = False
     ParentFont = False
     TabOrder = 1
     object cbEnableDXCluster: TCheckBox
-      Left = 8
-      Height = 23
-      Top = 8
-      Width = 132
+      Left = 10
+      Height = 25
+      Top = 10
+      Width = 159
       Caption = 'Enable DX Cluster'
       Font.Color = clWindowText
-      Font.Height = -14
+      Font.Height = -17
       Font.Name = 'Tahoma'
       ParentFont = False
       TabOrder = 0
     end
     object gbTerminalAppearance: TGroupBox
-      Left = 8
-      Height = 128
-      Top = 36
-      Width = 291
+      Left = 10
+      Height = 154
+      Top = 43
+      Width = 349
       Caption = 'Terminal appearance'
-      ClientHeight = 106
-      ClientWidth = 287
+      ClientHeight = 128
+      ClientWidth = 345
       Font.Color = clWindowText
-      Font.Height = -14
+      Font.Height = -17
       Font.Name = 'Tahoma'
       Font.Style = [fsBold]
+      ParentBackground = False
       ParentFont = False
       TabOrder = 1
       object lblTerminalBackColor: TLabel
-        Left = 8
-        Height = 17
-        Top = 11
-        Width = 117
+        Left = 10
+        Height = 21
+        Top = 13
+        Width = 138
         Caption = 'Background color: '
         Font.Color = clWindowText
-        Font.Height = -14
+        Font.Height = -17
         Font.Name = 'Tahoma'
         ParentColor = False
         ParentFont = False
       end
       object lblTerminalTextColor: TLabel
-        Left = 8
-        Height = 17
-        Top = 46
-        Width = 71
+        Left = 10
+        Height = 21
+        Top = 55
+        Width = 85
         Caption = 'Text color: '
         Font.Color = clWindowText
-        Font.Height = -14
+        Font.Height = -17
         Font.Name = 'Tahoma'
         ParentColor = False
         ParentFont = False
       end
       object cbTerminalBackColor: TColorBox
-        Left = 126
-        Height = 26
-        Top = 8
-        Width = 152
+        Left = 151
+        Height = 30
+        Top = 10
+        Width = 182
         DefaultColorColor = clWindow
         NoneColorColor = clWindow
         Selected = clWindow
         Font.Color = clWindowText
-        Font.Height = -14
+        Font.Height = -17
         Font.Name = 'Tahoma'
-        ItemHeight = 20
+        ItemHeight = 24
         ParentFont = False
         TabOrder = 0
       end
       object cbTerminalTextColor: TColorBox
-        Left = 126
-        Height = 26
-        Top = 42
-        Width = 152
+        Left = 151
+        Height = 30
+        Top = 50
+        Width = 182
         Font.Color = clWindowText
-        Font.Height = -14
+        Font.Height = -17
         Font.Name = 'Tahoma'
-        ItemHeight = 20
+        ItemHeight = 24
         ParentFont = False
         TabOrder = 1
       end
       object cbTerminalTextBold: TCheckBox
-        Left = 8
-        Height = 23
-        Top = 78
-        Width = 79
+        Left = 10
+        Height = 25
+        Top = 94
+        Width = 91
         Caption = 'Bold text'
         Font.Color = clWindowText
-        Font.Height = -14
+        Font.Height = -17
         Font.Name = 'Tahoma'
         ParentFont = False
         TabOrder = 2
@@ -217,40 +220,41 @@ object frmOptions: TfrmOptions
     end
   end
   object gbQRZAuth: TGroupBox
-    Left = 10
-    Height = 96
-    Top = 416
-    Width = 311
+    Left = 12
+    Height = 115
+    Top = 544
+    Width = 373
     Caption = 'qrz.com login'
-    ClientHeight = 74
-    ClientWidth = 307
+    ClientHeight = 89
+    ClientWidth = 369
     Font.Color = clWindowText
-    Font.Height = -14
+    Font.Height = -17
     Font.Name = 'Tahoma'
     Font.Style = [fsBold]
+    ParentBackground = False
     ParentFont = False
     TabOrder = 2
     object eQRZUsername: TEdit
-      Left = 8
-      Height = 25
-      Top = 8
-      Width = 291
+      Left = 10
+      Height = 30
+      Top = 10
+      Width = 349
       AutoSize = False
       Font.Color = clWindowText
-      Font.Height = -14
+      Font.Height = -17
       Font.Name = 'Tahoma'
       ParentFont = False
       TabOrder = 0
       TextHint = 'Username'
     end
     object eQRZPassword: TEdit
-      Left = 8
-      Height = 25
-      Top = 40
-      Width = 291
+      Left = 10
+      Height = 30
+      Top = 48
+      Width = 349
       AutoSize = False
       Font.Color = clWindowText
-      Font.Height = -14
+      Font.Height = -17
       Font.Name = 'Tahoma'
       ParentFont = False
       TabOrder = 1
@@ -258,61 +262,137 @@ object frmOptions: TfrmOptions
     end
   end
   object gbCountryFile: TGroupBox
-    Left = 10
-    Height = 96
-    Top = 312
-    Width = 311
+    Left = 12
+    Height = 115
+    Top = 672
+    Width = 373
     Caption = 'Country file'
-    ClientHeight = 74
-    ClientWidth = 307
+    ClientHeight = 89
+    ClientWidth = 369
     Font.Color = clWindowText
-    Font.Height = -14
+    Font.Height = -17
     Font.Name = 'Tahoma'
     Font.Style = [fsBold]
+    ParentBackground = False
     ParentFont = False
     TabOrder = 3
     object eCountryFileURL: TEdit
-      Left = 8
-      Height = 25
-      Top = 8
-      Width = 291
+      Left = 10
+      Height = 30
+      Top = 10
+      Width = 349
       AutoSize = False
       Font.Color = clWindowText
-      Font.Height = -14
+      Font.Height = -17
       Font.Name = 'Tahoma'
       ParentFont = False
       TabOrder = 0
       TextHint = 'URL'
     end
     object eCountryFilePath: TEdit
-      Left = 8
-      Height = 25
-      Top = 40
-      Width = 248
+      Left = 10
+      Height = 30
+      Top = 48
+      Width = 298
       AutoSize = False
       Font.Color = clWindowText
-      Font.Height = -14
+      Font.Height = -17
       Font.Name = 'Tahoma'
       ParentFont = False
       TabOrder = 1
       TextHint = 'Path'
     end
     object sbFindCountryFile: TSpeedButton
-      Left = 264
-      Height = 25
-      Top = 40
-      Width = 35
+      Left = 317
+      Height = 30
+      Top = 48
+      Width = 42
       Caption = '...'
       Flat = True
       Font.Color = clWindowText
-      Font.Height = -14
+      Font.Height = -17
       Font.Name = 'Tahoma'
-      OnClick = sbFindCountryFileClick
       ParentFont = False
+      OnClick = sbFindCountryFileClick
+    end
+  end
+  object gbWSJTXQSOListener: TGroupBox
+    Left = 12
+    Height = 151
+    Top = 376
+    Width = 373
+    Caption = 'WSJT-X QSO Listener'
+    ClientHeight = 125
+    ClientWidth = 369
+    Font.Color = clWindowText
+    Font.Height = -17
+    Font.Name = 'Tahoma'
+    Font.Style = [fsBold]
+    ParentBackground = False
+    ParentFont = False
+    TabOrder = 4
+    object lblUDPServerIP: TLabel
+      Left = 10
+      Height = 21
+      Top = 10
+      Width = 110
+      Caption = 'UDP Server IP:'
+      Font.Color = clWindowText
+      Font.Height = -17
+      Font.Name = 'Tahoma'
+      ParentFont = False
+    end
+    object eUDPServerIP: TEdit
+      Left = 163
+      Height = 29
+      Top = 10
+      Width = 265
+      Font.Color = clWindowText
+      Font.Height = -17
+      Font.Name = 'Tahoma'
+      ParentFont = False
+      TabOrder = 0
+      TextHint = '127.0.0.1'
+    end
+    object lblUDPServerPort: TLabel
+      Left = 10
+      Height = 21
+      Top = 48
+      Width = 125
+      Caption = 'UDP Server Port:'
+      Font.Color = clWindowText
+      Font.Height = -17
+      Font.Name = 'Tahoma'
+      ParentFont = False
+    end
+    object eUDPServerPort: TEdit
+      Left = 163
+      Height = 29
+      Top = 48
+      Width = 265
+      Font.Color = clWindowText
+      Font.Height = -17
+      Font.Name = 'Tahoma'
+      NumbersOnly = True
+      ParentFont = False
+      TabOrder = 1
+      TextHint = '2237'
+    end
+    object cbEnableQSOListener: TCheckBox
+      Left = 10
+      Height = 25
+      Top = 86
+      Width = 177
+      Caption = 'Enable QSO Listener'
+      Font.Color = clWindowText
+      Font.Height = -17
+      Font.Name = 'Tahoma'
+      ParentFont = False
+      TabOrder = 2
     end
   end
   object CountryFileOpenDialog: TOpenDialog
-    left = 8
-    top = 512
+    Left = 16
+    Top = 784
   end
 end

@@ -44,6 +44,9 @@ begin
   lblAbout.Caption := s;
 
   s := '';
+  s := s + ' v1.2.5 [ 29.08.2026 ]' + LineEnding;
+  s := s + '+Implement WSJT-X UDP listener to capture `Logged ADIF` packets and automatically add the entries to the database' + LineEnding;
+  s := s + LineEnding;
   s := s + ' v1.2.4 [ 26.08.2026 ]' + LineEnding;
   s := s + '-Fix treating RSTs and RSTr as Integer since it is actually free-form' + LineEnding;
   s := s + '+Do not display a confirmation message on each executed auto-save' + LineEnding;

@@ -163,7 +163,7 @@
         <PackageName Value="LCL"/>
       </Item4>
     </RequiredPackages>
-    <Units Count="17">
+    <Units Count="19">
       <Unit0>
         <Filename Value="udxlog.lpr"/>
         <IsPartOfProject Value="True"/>
@@ -267,6 +267,16 @@
         <IsPartOfProject Value="True"/>
         <UnitName Value="DXData"/>
       </Unit16>
+      <Unit17>
+        <Filename Value="wsjtxlistener.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="WSJTXListener"/>
+      </Unit17>
+      <Unit18>
+        <Filename Value="wsjtxparser.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="WSJTXParser"/>
+      </Unit18>
     </Units>
   </ProjectOptions>
   <CompilerOptions>
