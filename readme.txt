@@ -5,6 +5,11 @@ Any suggestions you have, send to one of us.
 
 Changelog:
 
+v1.2.5 [ 30.08.2026 ]
+-Fix null dereference when select all menu option is clicked
+-Fix ADIF export accidentally concatenating entries and corrupting the export
++Implement WSJT-X UDP listener to capture `Logged ADIF` packets and automatically add the entries to the database
+
 v1.2.4 [ 26.08.2026 ]
 -Fix treating RSTs and RSTr as Integer since it is actually free-form
 +Do not display a confirmation message on each executed auto-save
