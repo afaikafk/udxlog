@@ -411,7 +411,7 @@ end;
 procedure TfrmMain.lvListSelectItem(Sender: TObject; Item: TListItem;
   Selected: Boolean);
 begin
-  if Selected then
+  if Selected and (Item <> nil) then
   begin
     gbDetails.Caption := 'Details [' + Item.Caption + ']';
     eCallsign.Text := Item.SubItems[4];
