@@ -90,9 +90,9 @@ begin
     Output.Add('<programid:' + IntToStr(Length(ProdName)) + '>' + ProdName);
     Output.Add('<programversion:' + IntToStr(Length(ProdVer)) + '>' + ProdVer);
     Output.Add('<eoh>');
-    ADIFRecord := '';
     for DataRecord in DataSet do
     begin
+      ADIFRecord := '';
       SerializedField := DataRecord.DateToString(FormatSettings);
       if not (SerializedField.IsEmpty) then
       begin
