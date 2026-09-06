@@ -163,7 +163,7 @@
         <PackageName Value="LCL"/>
       </Item4>
     </RequiredPackages>
-    <Units Count="19">
+    <Units Count="21">
       <Unit0>
         <Filename Value="udxlog.lpr"/>
         <IsPartOfProject Value="True"/>
@@ -277,6 +277,18 @@
         <IsPartOfProject Value="True"/>
         <UnitName Value="WSJTXParser"/>
       </Unit18>
+      <Unit19>
+        <Filename Value="syslog.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="LogForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="SysLog"/>
+      </Unit19>
+      <Unit20>
+        <Filename Value="loggedthread.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit20>
     </Units>
   </ProjectOptions>
   <CompilerOptions>

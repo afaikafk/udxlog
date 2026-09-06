@@ -16,7 +16,9 @@ uses
   DXCluster in 'dxcluster.pas' {frmDXClusterSetup},
   dxterminal in 'dxterminal.pas' {frmDXTerminal},
   functions in 'functions.pas',
-  options in 'options.pas' {frmOptions};
+  options in 'options.pas' {frmOptions},
+  LoggedThread in 'loggedthread.pas',
+  syslog in 'syslog.pas' {LogForm};
 
 {$R *.res}
 
@@ -33,6 +35,12 @@ begin
   Application.CreateForm(TfrmDXCC, frmDXCC);
   Application.CreateForm(TfrmDXClusterSetup, frmDXClusterSetup);
   Application.CreateForm(TfrmDXTerminal, frmDXTerminal);
+  Application.CreateForm(TLogForm, LogForm);
+  if Assigned(LogForm) then
+    LogForm.Hide;
   Application.CreateForm(TfrmOptions, frmOptions);
+  // install global exception handler and log application start
+  Application.OnException := @frmMain.ApplicationException;
+  Log(lsInfo, 'Application started');
   Application.Run;
 end.

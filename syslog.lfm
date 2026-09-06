@@ -1,0 +1,47 @@
+object LogForm: TLogForm
+  Left = 682
+  Height = 240
+  Top = 37
+  Width = 320
+  Caption = 'SysLog'
+  ClientHeight = 240
+  ClientWidth = 320
+  DesignTimePPI = 144
+  LCLVersion = '4.8.0.0'
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnResize = FormResize
+  object lvLog: TListView
+    Left = 0
+    Height = 240
+    Top = 0
+    Width = 320
+    Align = alClient
+    Columns = <>
+    MultiSelect = True
+    PopupMenu = pmLog
+    ReadOnly = True
+    RowSelect = True
+    TabOrder = 0
+    ViewStyle = vsReport
+  end
+  object pmLog: TPopupMenu
+    Left = 24
+    Top = 32
+    object pmlAutoScroll: TMenuItem
+      Caption = 'AutoScroll'
+    end
+    object pmlClear: TMenuItem
+      Caption = 'Clear'
+      OnClick = pmlClearClick
+    end
+    object pmlCopy: TMenuItem
+      Caption = 'Copy'
+      OnClick = pmlCopyClick
+    end
+    object pmlSave: TMenuItem
+      Caption = 'Save...'
+      OnClick = pmlSaveClick
+    end
+  end
+end

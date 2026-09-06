@@ -5,6 +5,9 @@ Any suggestions you have, send to one of us.
 
 Changelog:
 
+v1.2.6 [ 06.09.2026 ]
++Implement app-level logging system to track important events and errors
+
 v1.2.5 [ 30.08.2026 ]
 -Fix null dereference when select all menu option is clicked
 -Fix ADIF export accidentally concatenating entries and corrupting the export

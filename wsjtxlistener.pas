@@ -9,13 +9,13 @@ uses
   {$IFDEF WINDOWS}
   Winsock2,
   {$ENDIF}
-  Sockets;
+  Sockets, SysLog, LoggedThread;
 
 type
   // TBytes allows safe heap-allocated storage of the packet payload for main-thread parsing
   TWSJTXPacketEvent = procedure(Sender: TObject; MsgType: Cardinal; const ClientID: String; const PacketData: TBytes) of object;
 
-  TWSJTXListenerThread = class(TThread)
+  TWSJTXListenerThread = class(TLoggedThread)
   private
     FIP: string;
     FPort: Integer;
@@ -26,6 +26,8 @@ type
     FSyncMsgType: Cardinal;
     FSyncClientID: String;
     FSyncData: TBytes;
+
+    { logging handled by TLoggedThread }
 
     procedure InvokeOnPacketCallback;
     procedure OnPacketReceived(MsgType: Cardinal; const ClientID: String; Data: PByte; DataLen: Integer);
@@ -79,6 +81,8 @@ begin
     FOnPacket(Self, FSyncMsgType, FSyncClientID, FSyncData);
 end;
 
+// EmitLog removed; use LogFromThread directly
+
 procedure TWSJTXListenerThread.OnPacketReceived(MsgType: Cardinal; const ClientID: String; Data: PByte; DataLen: Integer);
 begin
   FSyncMsgType := MsgType;
@@ -106,14 +110,16 @@ var
   I: Integer;
   ErrorCode: Integer;
 begin
-  while not Terminated do
-  begin
-    FSocket := fpSocket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
-    if FSocket < 0 then
+  try
+    while not Terminated do
     begin
-      Sleep(1000);
-      Continue;
-    end;
+      FSocket := fpSocket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
+      if FSocket < 0 then
+      begin
+        LogFromThread(lsError, Format('WSJTX listener socket create failed (err=%d)', [SocketError]));
+        Sleep(1000);
+        Continue;
+      end;
 
     FillChar(Addr, SizeOf(Addr), 0);
     Addr.sin_family := AF_INET;
@@ -132,6 +138,7 @@ begin
     if fpBind(FSocket, @Addr, SizeOf(Addr)) < 0 then
     begin
       ErrorCode := SocketError;
+      LogFromThread(lsError, Format('WSJTX listener bind failed (err=%d)', [ErrorCode]));
       CloseSocket(FSocket);
       FSocket := -1;
       Sleep(2000); // Back off before trying to rebind
@@ -152,13 +159,14 @@ begin
         {$ENDIF}
 
         // Break out of inner loop on other read errors to recreate socket
+        LogFromThread(lsWarning, Format('WSJTX listener read error (err=%d)', [SocketError]));
         Break;
       end;
 
       if BytesRead >= 12 then
       begin
         Magic := ReadBE32(@Buffer[0]);
-        if Magic = $ADBCCBDA then
+          if Magic = $ADBCCBDA then
         begin
           Schema := ReadBE32(@Buffer[4]);
           MsgType := ReadBE32(@Buffer[8]);
@@ -172,6 +180,10 @@ begin
               SetLength(ClientID, StrLen);
               for I := 1 to StrLen do
                 ClientID[I] := Char(Buffer[12 + 4 + I - 1]);
+            end else
+            begin
+              // Unexpected packet magic
+              LogFromThread(lsWarning, Format('WSJTX listener received unexpected packet magic: 0x%x', [Magic]));
             end;
           end;
 
@@ -186,8 +198,14 @@ begin
       FSocket := -1;
     end;
 
-    if not Terminated then
-      Sleep(1000);
+      if not Terminated then
+        Sleep(1000);
+    end;
+  except
+    on E: Exception do
+    begin
+      LogFromThread(lsError, Format('WSJTX listener thread exception: %s: %s', [E.ClassName, E.Message]));
+    end;
   end;
 end;
 

@@ -4,7 +4,7 @@ unit adif;
 
 interface
 
-uses LCLIntf, LCLType, SysUtils, Classes, Dialogs, StrUtils, DXData;
+uses LCLIntf, LCLType, SysUtils, Classes, Dialogs, StrUtils, DXData, SysLog;
 
 procedure SaveToADIF(const FileName: TFileName; const DataSet: TDXDataSet;
   const FormatSettings: TFormatSettings; const ProdName, ProdVer: string);
@@ -181,6 +181,7 @@ begin
       Output.Add(ADIFRecord);
     end;
     Output.SaveToFile(FileName);
+    Log(lsInfo, 'Saved ADIF to ' + FileName);
   finally
     Output.Free;
   end;
@@ -347,7 +348,17 @@ var
 begin
   ts := TStringList.Create;
   ts.Clear;
-  ts.LoadFromFile(FileName);
+  try
+    ts.LoadFromFile(FileName);
+    Log(lsInfo, 'Importing ADIF from ' + FileName);
+  except
+    on E: Exception do
+    begin
+      Log(lsError, 'Failed to load ADIF file: ' + E.Message);
+      ts.Free;
+      Exit;
+    end;
+  end;
   //find the end of the header
   StartFound := False;
   for y := 0 to ts.Count - 1 do

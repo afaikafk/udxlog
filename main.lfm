@@ -1610,6 +1610,10 @@ object frmMain: TfrmMain
     object N2: TMenuItem
       Caption = '-'
     end
+    object pmtLogger: TMenuItem
+      Caption = 'Log Window'
+      OnClick = pmtLoggerClick
+    end
     object pmtDXCluster: TMenuItem
       Caption = 'DX Cluster'
       OnClick = pmtDXClusterClick

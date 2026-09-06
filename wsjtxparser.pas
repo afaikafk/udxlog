@@ -5,7 +5,7 @@ unit WSJTXParser;
 interface
 
 uses
-  Classes, SysUtils;
+  Classes, SysUtils, SysLog;
 
 type
   TQSOData = record
@@ -101,6 +101,9 @@ begin
   LDateTime := EncodeDate(Year, Month, Day) + EncodeTime(Hour, Min, Sec, 0);
   Result.Date := Trunc(LDateTime);
   Result.Time := Frac(LDateTime);
+  // basic validation
+  if Result.Callsign = '' then
+    Log(lsWarning, 'WSJTX parsed ADIF with empty callsign');
 end;
 
 end.

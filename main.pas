@@ -7,7 +7,7 @@ interface
 uses
   LCLIntf, LCLType, Messages, SysUtils, Variants, Classes, Graphics, Controls,
   Forms, Dialogs, Menus, ExtCtrls, ComCtrls, StdCtrls, Buttons,
-  PairSplitter, StrUtils, fileutil, DXData, DXCluster, WSJTXListener, WSJTXParser;
+  PairSplitter, StrUtils, fileutil, DXData, DXCluster, WSJTXListener, WSJTXParser, SysLog;
 
 type
 
@@ -83,6 +83,7 @@ type
     N2: TMenuItem;
     sbExpandDXCC: TSpeedButton;
     pmtDXCluster: TMenuItem;
+    pmtLogger: TMenuItem;
     gbDXDisplay: TGroupBox;
     gbSendDXSpot: TGroupBox;
     lvDXDisplay: TListView;
@@ -116,6 +117,7 @@ type
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
     procedure FormCreate(Sender: TObject);
+    procedure ApplicationException(Sender: TObject; E: Exception);
     procedure FormDestroy(Sender: TObject);
     procedure FormResize(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -134,6 +136,7 @@ type
     procedure pmdxcQRZLookupClick(Sender: TObject);
     procedure pmtDownloadDXCCFileClick(Sender: TObject);
     procedure pmtDXClusterClick(Sender: TObject);
+    procedure pmtLoggerClick(Sender: TObject);
     procedure pmtEADIFClick(Sender: TObject);
     procedure pmtEPSClick(Sender: TObject);
     procedure pmtIADIFClick(Sender: TObject);
@@ -206,7 +209,7 @@ type
 
 const
   ProdName: string = 'uDXLogger';
-  ProdVer: string = '1.2.5';
+  ProdVer: string = '1.2.6';
 
 var
   frmMain: TfrmMain;
@@ -336,8 +339,18 @@ begin
     SaveDialog.Options := SaveDialog.Options + [ofOverwritePrompt];
     if SaveDialog.Execute then
     begin
-      SaveToADIF(SaveDialog.FileName, FCurrentDataSet, FDatabase.FormatSettings,
-        ProdName, ProdVer);
+      try
+        Log(lsInfo, 'Export ADIF to ' + SaveDialog.FileName);
+        SaveToADIF(SaveDialog.FileName, FCurrentDataSet, FDatabase.FormatSettings,
+          ProdName, ProdVer);
+        Log(lsInfo, 'Export ADIF completed');
+      except
+        on E: Exception do
+        begin
+          Log(lsError, 'Export ADIF failed: ' + E.Message);
+          raise;
+        end;
+      end;
     end;
   finally
   end;
@@ -350,6 +363,7 @@ end;
 
 procedure TfrmMain.SaveTimerTimer(Sender: TObject);
 begin
+  Log(lsInfo, 'Auto-save triggered');
   sbSave.Click;
 end;
 
@@ -424,17 +438,23 @@ procedure TfrmMain.DXThreadConnected(Sender: TObject);
 begin
   gbDXDisplay.Caption := StringReplace(gbDXDisplay.Caption, 'Disconnected', 'Connected', []);
   frmDXTerminal.Show;
+  if Assigned(FDXThread) then
+    Log(lsInfo, Format('DX Cluster connected to %s:%d', [FDXThread.Host, FDXThread.Port]));
 end;
 
 procedure TfrmMain.DXThreadDisconnected(Sender: TObject);
 begin
   gbDXDisplay.Caption := StringReplace(gbDXDisplay.Caption, 'Connected', 'Disconnected', []);
+  if Assigned(FDXThread) then
+    Log(lsInfo, Format('DX Cluster disconnected from %s:%d', [FDXThread.Host, FDXThread.Port]));
 end;
 
 procedure TfrmMain.DXThreadError(const AError: string);
 begin
   ShowMessage(Format('Cannot connect to telnet host: %s:%d (Error: %s)',
     [FDXThread.Host, FDXThread.Port, AError]));
+  if Assigned(FDXThread) then
+    Log(lsError, Format('DX Cluster error on %s:%d - %s', [FDXThread.Host, FDXThread.Port, AError]));
 end;
 
 procedure TfrmMain.DXThreadDataReceived(const AText: string);
@@ -592,6 +612,19 @@ begin
   FLastFoundIndex := -1;
 end;
 
+procedure TfrmMain.ApplicationException(Sender: TObject; E: Exception);
+begin
+  try
+    Log(lsError, Format('Unhandled exception: %s - %s', [E.ClassName, E.Message]));
+  except
+    // ignore logging failures
+  end;
+  try
+    ShowMessage('An unexpected error occurred: ' + E.Message);
+  except
+  end;
+end;
+
 procedure TfrmMain.FormDestroy(Sender: TObject);
 begin
   WSJTXListenerStop;
@@ -620,6 +653,7 @@ procedure TfrmMain.WSJTXListenerStart(IP: string; Port: Integer);
 begin
   FWSJTXListenerThread := TWSJTXListenerThread.Create(IP, Port);
   FWSJTXListenerThread.OnPacket := @WSJTXListenerOnPacket;
+  Log(lsInfo, Format('WSJTX listener started on %s:%d', [IP, Port]));
 end;
 
 procedure TfrmMain.WSJTXListenerStop;
@@ -630,6 +664,7 @@ begin
     FWSJTXListenerThread.WaitFor;
     FreeAndNil(FWSJTXListenerThread);
   end;
+  Log(lsInfo, 'WSJTX listener stopped');
 end;
 
 procedure TfrmMain.WSJTXListenerOnPacket(Sender: TObject; MsgType: Cardinal; const ClientID: String; const PacketData: TBytes);
@@ -645,6 +680,8 @@ begin
     Exit;
 
   QSO := ParseADIFPacket(PacketData);
+
+  Log(lsInfo, Format('WSJTX ADIF logged: %s %s %.3fMHz', [QSO.Callsign, QSO.Mode, QSO.MHz]));
 
   DataRecord := TDXDataRecord.Create;
   DataRecord.Date := QSO.Date;
@@ -674,6 +711,7 @@ begin
 
   if Trim(FDXHost) <> '' then
   begin
+    Log(lsInfo, Format('Attempting DX Cluster connection to %s:%d', [FDXHost, FDXPort]));
     FDXThread := TDXClusterThread.Create(FDXHost, FDXPort);
     FDXThread.OnConnected := @DXThreadConnected;
     FDXThread.OnDisconnected := @DXThreadDisconnected;
@@ -685,6 +723,7 @@ end;
 
 procedure TfrmMain.pmdxcDisconnectClick(Sender: TObject);
 begin
+  Log(lsInfo, 'DX Cluster disconnect requested');
   if Assigned(FDXThread) then
     FDXThread.Disconnect;
 end;
@@ -750,6 +789,22 @@ begin
   ShowDXCluster(pmtDXCluster.Checked);
 end;
 
+procedure TfrmMain.pmtLoggerClick(Sender: TObject);
+begin
+  pmtLogger.Checked := not pmtLogger.Checked;
+  if pmtLogger.Checked then
+  begin
+    if Assigned(LogForm) then
+    begin
+      LogForm.Show;
+      LogForm.BringToFront;
+    end;
+  end
+  else
+    if Assigned(LogForm) then
+      LogForm.Hide;
+end;
+
 procedure TfrmMain.pmtIADIFClick(Sender: TObject);
 var
   Result: TModalResult;
@@ -774,7 +829,17 @@ begin
     OpenDialog.FilterIndex := 1;
     if OpenDialog.Execute then
     begin
-      ImportFromADIF(OpenDialog.FileName, FDatabase);
+      try
+        Log(lsInfo, 'Import ADIF from ' + OpenDialog.FileName);
+        ImportFromADIF(OpenDialog.FileName, FDatabase);
+        Log(lsInfo, 'Import ADIF completed');
+      except
+        on E: Exception do
+        begin
+          Log(lsError, 'Import ADIF failed: ' + E.Message);
+          raise;
+        end;
+      end;
       LoadDataSet;
     end;
   finally
@@ -1002,10 +1067,13 @@ begin
     FreeAndNil(FDatabase);
     FDatabase := TDXDatabase.Create(DatabasePath);
     try
+      Log(lsInfo, 'Opening database ' + DatabasePath);
       FDatabase.Open;
+      Log(lsInfo, 'Database opened');
     except
       on E: Exception do
       begin
+        Log(lsError, 'Database open failed: ' + E.Message);
         MessageDlg('Error', E.Message, mtError, [mbOK], 0);
         Exit;
       end;
@@ -1093,7 +1161,17 @@ begin
     CopyFile(FDatabase.Path, BackupName, [cffOverwriteFile]);
   end;
 
-  FDatabase.Save;
+  try
+    Log(lsInfo, 'Saving database to ' + FDatabase.Path);
+    FDatabase.Save;
+    Log(lsInfo, 'Database saved');
+  except
+    on E: Exception do
+    begin
+      Log(lsError, 'Database save failed: ' + E.Message);
+      raise;
+    end;
+  end;
   LoadDatabaseList;
   SelectDatabase(FDatabase.Path);
 end;

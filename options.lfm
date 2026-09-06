@@ -1,12 +1,12 @@
 object frmOptions: TfrmOptions
   Left = 766
-  Height = 850
+  Height = 482
   Top = 158
-  Width = 396
+  Width = 777
   BorderStyle = bsToolWindow
   Caption = 'Options'
-  ClientHeight = 850
-  ClientWidth = 396
+  ClientHeight = 482
+  ClientWidth = 777
   Color = clBtnFace
   DesignTimePPI = 144
   Font.Color = clWindowText
@@ -15,9 +15,9 @@ object frmOptions: TfrmOptions
   LCLVersion = '4.8.0.0'
   OnShow = FormShow
   object sbOptionsSave: TSpeedButton
-    Left = 227
+    Left = 607
     Height = 34
-    Top = 800
+    Top = 433
     Width = 74
     Caption = 'Save'
     Flat = True
@@ -28,9 +28,9 @@ object frmOptions: TfrmOptions
     OnClick = sbOptionsSaveClick
   end
   object sbOptionsCancel: TSpeedButton
-    Left = 311
+    Left = 691
     Height = 34
-    Top = 800
+    Top = 433
     Width = 74
     Caption = 'Cancel'
     Flat = True
@@ -113,9 +113,9 @@ object frmOptions: TfrmOptions
     end
   end
   object gbDXClusterOptions: TGroupBox
-    Left = 12
+    Left = 392
     Height = 230
-    Top = 131
+    Top = 12
     Width = 373
     Caption = 'DX Cluster'
     ClientHeight = 204
@@ -222,7 +222,7 @@ object frmOptions: TfrmOptions
   object gbQRZAuth: TGroupBox
     Left = 12
     Height = 115
-    Top = 544
+    Top = 224
     Width = 373
     Caption = 'qrz.com login'
     ClientHeight = 89
@@ -264,7 +264,7 @@ object frmOptions: TfrmOptions
   object gbCountryFile: TGroupBox
     Left = 12
     Height = 115
-    Top = 672
+    Top = 352
     Width = 373
     Caption = 'Country file'
     ClientHeight = 89
@@ -317,9 +317,9 @@ object frmOptions: TfrmOptions
     end
   end
   object gbWSJTXQSOListener: TGroupBox
-    Left = 12
+    Left = 392
     Height = 151
-    Top = 376
+    Top = 256
     Width = 373
     Caption = 'WSJT-X QSO Listener'
     ClientHeight = 125
@@ -343,10 +343,10 @@ object frmOptions: TfrmOptions
       ParentFont = False
     end
     object eUDPServerIP: TEdit
-      Left = 163
+      Left = 150
       Height = 29
-      Top = 10
-      Width = 265
+      Top = 8
+      Width = 209
       Font.Color = clWindowText
       Font.Height = -17
       Font.Name = 'Tahoma'
@@ -357,7 +357,7 @@ object frmOptions: TfrmOptions
     object lblUDPServerPort: TLabel
       Left = 10
       Height = 21
-      Top = 48
+      Top = 50
       Width = 125
       Caption = 'UDP Server Port:'
       Font.Color = clWindowText
@@ -366,10 +366,10 @@ object frmOptions: TfrmOptions
       ParentFont = False
     end
     object eUDPServerPort: TEdit
-      Left = 163
+      Left = 150
       Height = 29
       Top = 48
-      Width = 265
+      Width = 209
       Font.Color = clWindowText
       Font.Height = -17
       Font.Name = 'Tahoma'
@@ -391,8 +391,52 @@ object frmOptions: TfrmOptions
       TabOrder = 2
     end
   end
+  object gbSysLog: TGroupBox
+    Left = 12
+    Height = 78
+    Top = 136
+    Width = 373
+    Caption = 'Log'
+    ClientHeight = 51
+    ClientWidth = 369
+    Font.Color = clWindowText
+    Font.Height = -17
+    Font.Name = 'Tahoma'
+    Font.Style = [fsBold]
+    ParentBackground = False
+    ParentFont = False
+    TabOrder = 5
+    object eLogFilePath: TEdit
+      Left = 10
+      Height = 30
+      Top = 8
+      Width = 298
+      Font.Color = clWindowText
+      Font.Height = -17
+      Font.Name = 'Tahoma'
+      ParentFont = False
+      TabOrder = 0
+    end
+    object sbSetLogFilePath: TSpeedButton
+      Left = 317
+      Height = 30
+      Top = 8
+      Width = 42
+      Caption = '...'
+      Flat = True
+      Font.Color = clWindowText
+      Font.Height = -17
+      Font.Name = 'Tahoma'
+      ParentFont = False
+      OnClick = sbSetLogFilePathClick
+    end
+  end
   object CountryFileOpenDialog: TOpenDialog
-    Left = 16
-    Top = 784
+    Left = 400
+    Top = 408
+  end
+  object LogFileSaveDialog: TSaveDialog
+    Left = 520
+    Top = 408
   end
 end

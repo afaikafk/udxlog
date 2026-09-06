@@ -6,12 +6,12 @@ interface
 
 uses
   LCLIntf, LCLType, SysUtils, Variants, Classes, Graphics, Controls,
-  Forms, Dialogs, ComCtrls, StdCtrls, Buttons, IdTelnet, IdGlobal;
+  Forms, Dialogs, ComCtrls, StdCtrls, Buttons, IdTelnet, IdGlobal, LoggedThread, SysLog;
 
 type
   TDXDataEvent = procedure(const AText: string) of object;
 
-  TDXClusterThread = class(TThread)
+  TDXClusterThread = class(TLoggedThread)
   private
     FIdTelnet: TIdTelnet;
     FHost: string;
@@ -25,6 +25,7 @@ type
     FOnDataReceived: TDXDataEvent;
     FOnError: TGetStrProc;
 
+    { logging handled by TLoggedThread }
     procedure TelnetDataAvailable(Sender: TIdTelnet; const Buffer: TIdBytes);
     procedure DoConnected;
     procedure DoDisconnected;
@@ -117,56 +118,73 @@ end;
 
 procedure TDXClusterThread.DoConnected;
 begin
+  Log(lsInfo, Format('DXCluster connected to %s:%d', [FHost, FPort]));
   if Assigned(FOnConnected) then FOnConnected(Self);
 end;
 
 procedure TDXClusterThread.DoDisconnected;
 begin
+  Log(lsInfo, Format('DXCluster disconnected from %s:%d', [FHost, FPort]));
   if Assigned(FOnDisconnected) then FOnDisconnected(Self);
 end;
 
 procedure TDXClusterThread.DoDataReceived;
 begin
+  Log(lsInfo, 'DXCluster data received: ' + Copy(FPendingData, 1, 200));
   if Assigned(FOnDataReceived) then FOnDataReceived(FPendingData);
 end;
 
 procedure TDXClusterThread.DoError;
 begin
+  Log(lsError, 'DXCluster error: ' + FErrorMsg);
   if Assigned(FOnError) then FOnError(FErrorMsg);
 end;
 
 procedure TDXClusterThread.Execute;
 begin
-  FIdTelnet := TIdTelnet.Create(nil);
   try
-    FIdTelnet.Host := FHost;
-    FIdTelnet.Port := FPort;
-    FIdTelnet.OnDataAvailable := @TelnetDataAvailable;
-
+    FIdTelnet := TIdTelnet.Create(nil);
     try
-      FIdTelnet.Connect;
-      FConnected := True;
-      Synchronize(@DoConnected);
+      FIdTelnet.Host := FHost;
+      FIdTelnet.Port := FPort;
+      FIdTelnet.OnDataAvailable := @TelnetDataAvailable;
 
-      while not Terminated and FIdTelnet.Connected do
-        Sleep(50);
+      try
+        LogFromThread(lsInfo, Format('Attempting DX Cluster connection to %s:%d', [FHost, FPort]));
 
-    except
-      on E: Exception do
-      begin
-        FErrorMsg := E.Message;
-        Synchronize(@DoError);
+        FIdTelnet.Connect;
+        FConnected := True;
+        Synchronize(@DoConnected);
+
+        while not Terminated and FIdTelnet.Connected do
+          Sleep(50);
+
+      except
+        on E: Exception do
+        begin
+          FErrorMsg := E.Message;
+          Synchronize(@DoError);
+        end;
       end;
+
+    finally
+      FConnected := False;
+      if Assigned(FIdTelnet) and FIdTelnet.Connected then
+        FIdTelnet.Disconnect;
+
+      if Assigned(FIdTelnet) then
+      begin
+        FIdTelnet.Free;
+        FIdTelnet := nil;
+      end;
+      LogFromThread(lsInfo, Format('DX Cluster disconnected from %s:%d', [FHost, FPort]));
+      Synchronize(@DoDisconnected);
     end;
-
-  finally
-    FConnected := False;
-    if FIdTelnet.Connected then
-      FIdTelnet.Disconnect;
-
-    FIdTelnet.Free;
-    FIdTelnet := nil;
-    Synchronize(@DoDisconnected);
+  except
+    on E: Exception do
+    begin
+      LogFromThread(lsError, Format('DXCluster thread exception: %s: %s', [E.ClassName, E.Message]));
+    end;
   end;
 end;
 

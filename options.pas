@@ -14,6 +14,7 @@ type
 
   TfrmOptions = class(TForm)
     cbEnableQSOListener: TCheckBox;
+    eLogFilePath: TEdit;
     eUDPServerPort: TEdit;
     eUDPServerIP: TEdit;
     eQRZUsername: TEdit;
@@ -26,6 +27,7 @@ type
     gbQRZAuth: TGroupBox;
     gbCountryFile: TGroupBox;
     gbWSJTXQSOListener: TGroupBox;
+    gbSysLog: TGroupBox;
     lblUDPServerPort: TLabel;
     lblUDPServerIP: TLabel;
     lblAutoSaveT1: TLabel;
@@ -38,10 +40,13 @@ type
     cbTerminalTextColor: TColorBox;
     lblTerminalTextColor: TLabel;
     CountryFileOpenDialog: TOpenDialog;
+    LogFileSaveDialog: TSaveDialog;
+    sbSetLogFilePath: TSpeedButton;
     sbOptionsSave: TSpeedButton;
     sbOptionsCancel: TSpeedButton;
     cbTerminalTextBold: TCheckBox;
     sbFindCountryFile: TSpeedButton;
+    procedure sbSetLogFilePathClick(Sender: TObject);
     procedure ReadConfig;
     procedure sbFindCountryFileClick(Sender: TObject);
     procedure WriteConfig;
@@ -65,7 +70,7 @@ var
 
 implementation
 
-uses DXCluster, dxterminal, main;
+uses DXCluster, SysLog, dxterminal, main;
 
 {$R *.lfm}
 
@@ -98,6 +103,20 @@ begin
       ReadInteger('WindowSettings', 'DXLogHeight', frmMain.pssDXLog.Height);
     frmMain.pssDXCluster.Height :=
       ReadInteger('WindowSettings', 'DXClusterHeight', frmMain.pssDXCluster.Height);
+    // logger visibility
+    frmMain.pmtLogger.Checked := ReadBool('WindowSettings', 'Logger', False);
+    if frmMain.pmtLogger.Checked then
+    begin
+      if Assigned(LogForm) then
+      begin
+        LogForm.Show;
+        LogForm.BringToFront;
+      end;
+    end
+    else
+      if Assigned(LogForm) then
+        LogForm.Hide;
+    // window settings
     if ReadBool('WindowSettings', 'StartMaximized', False) then
       frmMain.WindowState := wsMaximized
     else
@@ -170,9 +189,16 @@ begin
     eUDPServerIP.Text := ReadString('WSJTXQSOListenerSettings', 'UDPServerIP', '127.0.0.1');
     eUDPServerPort.Text := ReadString('WSJTXQSOListenerSettings', 'UDPServerPort', '2237');
     if cbEnableQSOListener.Checked then
-      frmMain.WSJTXListenerStart(eUDPServerIP.Text, StrToIntDef(eUDPServerPort.Text, 2237))
-    else
-      frmMain.WSJTXListenerStop;
+      frmMain.WSJTXListenerStart(eUDPServerIP.Text, StrToIntDef(eUDPServerPort.Text, 2237));
+
+    // log file path
+    eLogFilePath.Text := ReadString('WindowSettings', 'LogFilePath', '');
+    if eLogFilePath.Text <> '' then
+      SetLogFilePath(eLogFilePath.Text);
+
+    // log auto-scroll
+    if Assigned(LogForm) then
+      LogForm.pmlAutoScroll.Checked := ReadBool('WindowSettings', 'LogAutoScroll', True);
 
     //autosave settings
     frmMain.SaveTimer.Enabled := ReadBool('AutoSaveSettings', 'AutoSaveEnabled', False);
@@ -194,6 +220,15 @@ procedure TfrmOptions.sbFindCountryFileClick(Sender: TObject);
 begin
   if CountryFileOpenDialog.Execute then
     eCountryFilePath.Text := CountryFileOpenDialog.Filename;
+end;
+
+procedure TfrmOptions.sbSetLogFilePathClick(Sender: TObject);
+begin
+  if LogFileSaveDialog.Execute then
+  begin
+    eLogFilePath.Text := LogFileSaveDialog.FileName;
+    SetLogFilePath(eLogFilePath.Text);
+  end;
 end;
 
 procedure TfrmOptions.sbOptionsCancelClick(Sender: TObject);
@@ -234,6 +269,7 @@ begin
   frmMain.SaveTimer.Interval := StrToInt(cbTimerInterval.Text) * 1000;
   frmMain.sbQRZ.Enabled := not (eQRZUsername.Text = '') and not (eQRZPassword.Text = '');
   WriteConfig;
+  Log(lsInfo, 'Options saved');
   Close;
 end;
 
@@ -260,6 +296,7 @@ begin
     WriteBool('WindowSettings', 'DXCluster', frmMain.pmtDXCluster.Checked);
     WriteInteger('WindowSettings', 'DXLogHeight', frmMain.pssDXLog.Height);
     WriteInteger('WindowSettings', 'DXClusterHeight', frmMain.pssDXCluster.Height);
+    WriteBool('WindowSettings', 'Logger', frmMain.pmtLogger.Checked);
 
     for i := 0 to frmMain.lvDXDisplay.Columns.Count - 1 do
     begin
@@ -318,6 +355,11 @@ begin
     //qrz login
     WriteString('QRZ', 'Username', eQRZUsername.Text);
     WriteString('QRZ', 'Password', eQRZPassword.Text);
+    // log file path
+    WriteString('WindowSettings', 'LogFilePath', eLogFilePath.Text);
+    // log auto-scroll
+    if Assigned(LogForm) then
+      WriteBool('WindowSettings', 'LogAutoScroll', LogForm.pmlAutoScroll.Checked);
     Free;
   end;
 end;
