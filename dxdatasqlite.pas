@@ -1,13 +1,50 @@
-unit DXData;
+unit DXDataSQLite;
 
 {$mode objfpc}{$H+}
 
 interface
 
 uses
-  Classes, SysUtils;
+  Classes, SysUtils,
+  mormot.core.base,
+  mormot.core.unicode,
+  mormot.db.raw.sqlite3,
+  mormot.db.raw.sqlite3.static,
+  mormot.orm.core,
+  mormot.rest.sqlite3;
 
 type
+  { Keep these as Int64: mORMot maps TDateTime ORM properties to ISO text.
+    Date stores the TDate day number; Time stores milliseconds since midnight. }
+  TOrmContacts = class(TOrm)
+  private
+    FDate: Int64;
+    FTime: Int64;
+    FMHz: Double;
+    FMode: RawUtf8;
+    FCallsign: RawUtf8;
+    FRSTs: RawUtf8;
+    FRSTr: RawUtf8;
+    FQSLSent: Boolean;
+    FQSLReceived: Boolean;
+    FName: RawUtf8;
+    FQTH: RawUtf8;
+    FComment: RawUtf8;
+  published
+    property Date: Int64 read FDate write FDate;
+    property Time: Int64 read FTime write FTime;
+    property MHz: Double read FMHz write FMHz;
+    property Mode: RawUtf8 read FMode write FMode;
+    property Callsign: RawUtf8 read FCallsign write FCallsign;
+    property RSTs: RawUtf8 read FRSTs write FRSTs;
+    property RSTr: RawUtf8 read FRSTr write FRSTr;
+    property QSLSent: Boolean read FQSLSent write FQSLSent;
+    property QSLReceived: Boolean read FQSLReceived write FQSLReceived;
+    property Name: RawUtf8 read FName write FName;
+    property QTH: RawUtf8 read FQTH write FQTH;
+    property Comment: RawUtf8 read FComment write FComment;
+  end;
+
   EInvalidDXRecordException = class(Exception);
   EInvalidIdException = class(Exception);
 
@@ -151,12 +188,15 @@ type
 
   private
     FDatabasePath: TFileName;
+    FModel: TOrmModel;
+    FServer: TRestServerDB;
     FDataRecords: TDXDataRecordArray;
     FDataRecordIds: TDXDataRecordIdArray;
     FIdCount: SizeInt;
     FDataRecordCount: SizeInt;
     FFormatSettings: TFormatSettings;
     FModified: Boolean;
+    procedure EnsureOpen;
 
   private
     function FindIndex(Id: TDXDataRecordId): SizeInt;
@@ -188,12 +228,10 @@ implementation
 uses StrUtils;
 
 const
-  RecordDelimiter: Char = ';';
   YesSymbol: Char = '+';
   NoSymbol: Char = '-';
 
-  RecordFieldCount: SizeInt = 12;
-  AllocationBatchSize: SizeInt = 1024;
+  MillisecondsPerDay = 86400000;
 
 { TDXDataRecord Implementation }
 
@@ -371,11 +409,6 @@ end;
 
 { TDXDatabase Implementation }
 
-function Boolify(Value: TTernary): Boolean;
-begin
-  Result := (Value = TTernary.TYTrue);
-end;
-
 function CreateFormatSettings: TFormatSettings;
 begin
   Result := Default(TFormatSettings);
@@ -386,214 +419,66 @@ begin
   Result.LongTimeFormat := 'hh:nn';
 end;
 
-function ParseDXDataRecord(const RawLine: string;
-  const FormatSettings: TFormatSettings): TDXDataRecord;
-var
-  RawFields: TStringArray;
-  ErrorMessage: string;
+function Boolify(Value: TTernary): Boolean;
 begin
-  RawFields := RawLine.Split([RecordDelimiter]);
-  if not (Length(RawFields) = RecordFieldCount) then
-  begin
-    ErrorMessage := format('Database file parsing error: expected %d fields in DX record.', [RecordFieldCount]);
-    raise EInvalidDXRecordException.Create(ErrorMessage);
-  end;
+  Result := Value = TYTrue;
+end;
 
-  Result := TDXDataRecord.Create;
-  Result.DateFromString(RawFields[Ord(TDXDataFieldType.DXDate)], FormatSettings);
-  Result.TimeFromString(RawFields[Ord(TDXDataFieldType.DXTime)], FormatSettings);
-  Result.MHzFromString(RawFields[Ord(TDXDataFieldType.DXMHz)]);
-  Result.ModeFromString(RawFields[Ord(TDXDataFieldType.DXMode)]);
-  Result.CallsignFromString(RawFields[Ord(TDXDataFieldType.DXCallsign)]);
-  Result.RSTsFromString(RawFields[Ord(TDXDataFieldType.DXRSTs)]);
-  Result.RSTrFromString(RawFields[Ord(TDXDataFieldType.DXRSTr)]);
-  Result.QSLSentFromString(RawFields[Ord(TDXDataFieldType.DXQSLSent)]);
-  Result.QSLReceivedFromString(RawFields[Ord(TDXDataFieldType.DXQSLReceived)]);
-  Result.NameFromString(RawFields[Ord(TDXDataFieldType.DXName)]);
-  Result.QTHFromString(RawFields[Ord(TDXDataFieldType.DXQTH)]);
-  Result.CommentFromString(RawFields[Ord(TDXDataFieldType.DXComment)]);
+function SqlStringLiteral(const Value: string): RawUtf8;
+begin
+  Result := '''' + StringToUtf8(
+    StringReplace(Value, '''', '''''', [rfReplaceAll])) + '''';
+end;
+
+procedure AppendContainsFilter(var SQL: RawUtf8; const ColumnName: RawUtf8;
+  const Value: string);
+begin
+  if Value <> '' then
+    SQL := SQL + ' AND instr(lower(' + ColumnName + '), lower(' +
+      SqlStringLiteral(Value) + ')) > 0';
 end;
 
 constructor TDXDatabase.Create(const DatabasePath: TFileName);
 begin
-  FIdCount := 0;
-  FDataRecordCount := 0;
+  inherited Create;
   FDatabasePath := DatabasePath;
   FFormatSettings := CreateFormatSettings;
+  FModel := nil;
+  FServer := nil;
+  FIdCount := 0;
+  FDataRecordCount := 0;
   FModified := False;
 end;
 
 destructor TDXDatabase.Destroy;
-var
-  Index: SizeInt;
 begin
-  for Index := 0 to FIdCount - 1 do
-    FreeAndNil(FDataRecords[FDataRecordIds[Index]]);
+  Close;
+  inherited Destroy;
 end;
 
-function TDXDatabase.Size: SizeInt;
+procedure TDXDatabase.EnsureOpen;
 begin
-  Result := FIdCount;
-end;
-
-function TDXDatabase.Get(Id: TDXDataRecordId): TDXDataRecord;
-begin
-  if (Id < 0) or (Id >= Length(FDataRecords)) then
-    raise EInvalidIdException.Create('Invalid Id specified');
-
-  if FDataRecords[Id] = nil then
-    raise EInvalidIdException.Create('Invalid Id specified');
-
-  Result := FDataRecords[Id];
-end;
-
-function TDXDatabase.List: TDXDataSet;
-begin
-  Result := TDXDataSet.Create(Self, Slice(FDataRecordIds, FIdCount));
-end;
-
-function TDXDatabase.Filter(const DatabaseFilter: TDXDatabaseFilter): TDXDataSet;
-var
-  Index: SizeInt;
-  Id: TDXDataRecordId;
-  Matches: TDXDataRecordIdArray;
-  MatchCount: SizeInt;
-  PassesFilter: Boolean;
-begin
-  MatchCount := 0;
-  SetLength(Matches, FIdCount);
-  for Index := 0 to FIdCount - 1 do
-  begin
-    Id := FDataRecordIds[Index];
-
-    PassesFilter := True;
-    if DatabaseFilter.QSLSent <> TTernary.TYEither then
-      PassesFilter := PassesFilter and (FDataRecords[Id].QSLSent =
-        Boolify(DatabaseFilter.QSLSent));
-
-    if DatabaseFilter.QSLReceived <> TTernary.TYEither then
-      PassesFilter := PassesFilter and (FDataRecords[Id].QSLReceived =
-        Boolify(DatabaseFilter.QSLReceived));
-
-    if not (DatabaseFilter.Callsign.IsEmpty) then
-      PassesFilter := PassesFilter and
-        AnsiContainsText(FDataRecords[Id].Callsign, DatabaseFilter.Callsign);
-
-    if not (DatabaseFilter.Name.IsEmpty) then
-      PassesFilter := PassesFilter and
-        AnsiContainsText(FDataRecords[Id].Name, DatabaseFilter.Name);
-
-    if not (DatabaseFilter.QTH.IsEmpty) then
-      PassesFilter := PassesFilter and
-        AnsiContainsText(FDataRecords[Id].QTH, DatabaseFilter.QTH);
-
-    if not (DatabaseFilter.Comment.IsEmpty) then
-      PassesFilter := PassesFilter and
-        AnsiContainsText(FDataRecords[Id].Comment, DatabaseFilter.Comment);
-
-    if PassesFilter then
-    begin
-      Matches[MatchCount] := Id;
-      Inc(MatchCount);
-    end;
-  end;
-  SetLength(Matches, MatchCount);
-  Result := TDXDataSet.Create(Self, Matches);
-end;
-
-function TDXDatabase.FindIndex(Id: TDXDataRecordId): SizeInt;
-var
-  Index: SizeInt;
-begin
-  Result := -1;
-  for Index := 0 to FIdCount - 1 do
-  begin
-    if FDataRecordIds[Index] = Id then
-      Exit(Index);
-  end;
-end;
-
-procedure TDXDatabase.Remove(Id: TDXDataRecordId);
-var
-  Index, CopySize: SizeInt;
-begin
-  if (Id < 0) or (Id >= Length(FDataRecords)) then
-    raise EInvalidIdException.Create('Invalid Id specified');
-
-  Index := FindIndex(Id);
-  if Index = -1 then
-    raise EInvalidIdException.Create('Invalid Id specified');
-
-  CopySize := (FIdCount - Index - 1) * SizeOf(TDXDataRecordId);
-  Move(FDataRecordIds[Index + 1], FDataRecordIds[Index], CopySize);
-  Dec(FIdCount);
-  FreeAndNil(FDataRecords[Id]);
-  FModified := True;
-end;
-
-procedure TDXDatabase.Add(NewRecord: TDXDataRecord);
-begin
-  if Length(FDataRecords) = FDataRecordCount then
-    SetLength(FDataRecords, FDataRecordCount + AllocationBatchSize);
-
-  if Length(FDataRecordIds) = FIdCount then
-    SetLength(FDataRecordIds, FIdCount + AllocationBatchSize);
-
-  FDataRecords[FDataRecordCount] := NewRecord;
-  FDataRecordIds[FIdCount] := FDataRecordCount;
-  Inc(FDataRecordCount);
-  Inc(FIdCount);
-  FModified := True;
-end;
-
-procedure TDXDatabase.Update(Id: TDXDataRecordId; UpdatedRecord: TDXDataRecord);
-var
-  Index: SizeInt;
-begin
-  if (Id < 0) or (Id >= Length(FDataRecords)) then
-    raise EInvalidIdException.Create('Invalid Id specified');
-
-  Index := FindIndex(Id);
-  if Index = -1 then
-    raise EInvalidIdException.Create('Invalid Id specified');
-
-  { Delete old entry before replacing it with the new one, if it wasn't an
-    in-place modification }
-  if UpdatedRecord <> FDataRecords[Id] then
-  begin
-    FreeAndNil(FDataRecords[Id]);
-    FDataRecords[Id] := UpdatedRecord;
-  end;
-  FModified := True;
+  if FServer = nil then
+    Open;
 end;
 
 procedure TDXDatabase.Open;
-var
-  RawLines: TStringList;
-  Index: SizeInt;
-  DXDataRecord: TDXDataRecord;
 begin
   Close;
-  RawLines := TStringList.Create;
+  FModel := TOrmModel.Create([TOrmContacts], 'udxlog');
   try
-    RawLines.LoadFromFile(FDatabasePath);
-    for Index := 0 to RawLines.Count - 1 do
-    begin
-      try
-        DXDataRecord := ParseDXDataRecord(RawLines[Index], FFormatSettings);
-      except
-        on E: EInvalidDXRecordException do
-        begin
-          raise;
-        end;
-      end;
-      { Ownership over the record is transferred to the database }
-      Add(DXDataRecord);
-    end;
-  finally
-    RawLines.Free;
+    FServer := TRestServerDB.Create(FModel, FDatabasePath);
+    { The model+filename constructor opens the database but does not create
+      missing ORM tables. Initialize the schema before queries are issued. }
+    FServer.CreateMissingTables;
+    FIdCount := 0;
+    FDataRecordCount := 0;
+    FModified := False;
+  except
+    FreeAndNil(FServer);
+    FreeAndNil(FModel);
+    raise;
   end;
-  FModified := False;
 end;
 
 procedure TDXDatabase.Close;
@@ -604,42 +489,234 @@ begin
     FreeAndNil(FDataRecords[FDataRecordIds[Index]]);
   SetLength(FDataRecords, 0);
   SetLength(FDataRecordIds, 0);
-  FDataRecordCount := 0;
   FIdCount := 0;
+  FDataRecordCount := 0;
+  FreeAndNil(FServer);
+  FreeAndNil(FModel);
 end;
 
 procedure TDXDatabase.Save;
+begin
+  EnsureOpen;
+  { mORMot commits writes as they are issued. }
+  FModified := False;
+end;
+
+function TDXDatabase.FindIndex(Id: TDXDataRecordId): SizeInt;
 var
   Index: SizeInt;
-  Id: TDXDataRecordId;
-  Output: TStringList;
-  Serialized: string;
 begin
-  Output := TStringList.Create;
-  try
-    for Index := 0 to FIdCount - 1 do
-    begin
-      Id := FDataRecordIds[Index];
-      Serialized := FDataRecords[Id].DateToString(FFormatSettings) +
-        RecordDelimiter + FDataRecords[Id].TimeToString(FFormatSettings) +
-        RecordDelimiter + FDataRecords[Id].MHzToString + RecordDelimiter +
-        FDataRecords[Id].ModeToString + RecordDelimiter +
-        FDataRecords[Id].CallsignToString + RecordDelimiter +
-        FDataRecords[Id].RSTsToString + RecordDelimiter +
-        FDataRecords[Id].RSTrToString + RecordDelimiter +
-        FDataRecords[Id].QSLSentToString + RecordDelimiter +
-        FDataRecords[Id].QSLReceivedToString + RecordDelimiter +
-        FDataRecords[Id].NameToString + RecordDelimiter +
-        FDataRecords[Id].QTHToString + RecordDelimiter +
-        FDataRecords[Id].CommentToString;
+  Result := -1;
+  for Index := 0 to FIdCount - 1 do
+    if FDataRecordIds[Index] = Id then
+      Exit(Index);
+end;
 
-      Output.Add(Serialized);
+function TDXDatabase.Size: SizeInt;
+begin
+  EnsureOpen;
+  Result := FServer.Orm.TableRowCount(TOrmContacts);
+end;
+
+function TDXDatabase.Get(Id: TDXDataRecordId): TDXDataRecord;
+var
+  Index: SizeInt;
+  OrmRecord: TOrmContacts;
+begin
+  EnsureOpen;
+  Index := FindIndex(Id);
+  if Index >= 0 then
+    Exit(FDataRecords[Id]);
+
+  OrmRecord := TOrmContacts.Create;
+  try
+    if not FServer.Orm.Retrieve(Id, OrmRecord) then
+      raise EInvalidIdException.Create('Invalid Id specified');
+    Result := TDXDataRecord.Create;
+    try
+      Result.Date := OrmRecord.Date;
+      Result.Time := OrmRecord.Time / MillisecondsPerDay;
+      Result.MHz := OrmRecord.MHz;
+      Result.Mode := Utf8ToString(OrmRecord.Mode);
+      Result.Callsign := Utf8ToString(OrmRecord.Callsign);
+      Result.RSTs := Utf8ToString(OrmRecord.RSTs);
+      Result.RSTr := Utf8ToString(OrmRecord.RSTr);
+      Result.QSLSent := OrmRecord.QSLSent;
+      Result.QSLReceived := OrmRecord.QSLReceived;
+      Result.Name := Utf8ToString(OrmRecord.Name);
+      Result.QTH := Utf8ToString(OrmRecord.QTH);
+      Result.Comment := Utf8ToString(OrmRecord.Comment);
+    except
+      FreeAndNil(Result);
+      raise;
     end;
-    Output.SaveToFile(FDatabasePath);
-    FModified := False;
   finally
-    Output.Free;
+    OrmRecord.Free;
   end;
+
+  if Id >= Length(FDataRecords) then
+    SetLength(FDataRecords, Id + 1);
+  if Id >= Length(FDataRecordIds) then
+    SetLength(FDataRecordIds, Id + 1);
+  FDataRecords[Id] := Result;
+  FDataRecordIds[FIdCount] := Id;
+  Inc(FIdCount);
+  if Id >= FDataRecordCount then
+    FDataRecordCount := Id + 1;
+end;
+
+function TDXDatabase.List: TDXDataSet;
+var
+  Values: TInt64DynArray;
+  Ids: TDXDataRecordIdArray;
+  Count, Index: SizeInt;
+begin
+  EnsureOpen;
+  Count := FServer.DB.Execute('SELECT ID FROM Contacts ORDER BY ID', Values);
+  SetLength(Ids, Count);
+  for Index := 0 to Count - 1 do
+    Ids[Index] := Values[Index];
+  Result := TDXDataSet.Create(Self, Ids);
+end;
+
+function TDXDatabase.Filter(const DatabaseFilter: TDXDatabaseFilter): TDXDataSet;
+var
+  SQL: RawUtf8;
+  Values: TInt64DynArray;
+  Ids: TDXDataRecordIdArray;
+  Index, Count: SizeInt;
+begin
+  EnsureOpen;
+  SQL := 'SELECT ID FROM Contacts WHERE 1=1';
+  if DatabaseFilter.QSLSent <> TYEither then
+    if Boolify(DatabaseFilter.QSLSent) then
+      SQL := SQL + ' AND QSLSent = 1'
+    else
+      SQL := SQL + ' AND QSLSent = 0';
+  if DatabaseFilter.QSLReceived <> TYEither then
+    if Boolify(DatabaseFilter.QSLReceived) then
+      SQL := SQL + ' AND QSLReceived = 1'
+    else
+      SQL := SQL + ' AND QSLReceived = 0';
+  AppendContainsFilter(SQL, 'Callsign', DatabaseFilter.Callsign);
+  AppendContainsFilter(SQL, 'Name', DatabaseFilter.Name);
+  AppendContainsFilter(SQL, 'QTH', DatabaseFilter.QTH);
+  AppendContainsFilter(SQL, 'Comment', DatabaseFilter.Comment);
+  SQL := SQL + ' ORDER BY ID';
+  Count := FServer.DB.Execute(SQL, Values);
+  SetLength(Ids, Count);
+  for Index := 0 to Count - 1 do
+    Ids[Index] := Values[Index];
+  Result := TDXDataSet.Create(Self, Ids);
+end;
+
+procedure TDXDatabase.Remove(Id: TDXDataRecordId);
+var
+  Index: SizeInt;
+begin
+  EnsureOpen;
+  if FindIndex(Id) < 0 then
+    Get(Id); // also raises EInvalidIdException if the row does not exist
+  if not FServer.Orm.Delete(TOrmContacts, Id) then
+    raise EInvalidIdException.Create('Invalid Id specified');
+  Index := FindIndex(Id);
+  if Index >= 0 then
+  begin
+    FreeAndNil(FDataRecords[Id]);
+    if Index < FIdCount - 1 then
+      Move(FDataRecordIds[Index + 1], FDataRecordIds[Index],
+        (FIdCount - Index - 1) * SizeOf(TDXDataRecordId));
+    Dec(FIdCount);
+  end;
+  FModified := True;
+end;
+
+procedure TDXDatabase.Add(NewRecord: TDXDataRecord);
+var
+  OrmRecord: TOrmContacts;
+  Id: TDXDataRecordId;
+begin
+  EnsureOpen;
+  OrmRecord := TOrmContacts.Create;
+  try
+    OrmRecord.Date := Trunc(NewRecord.Date);
+    OrmRecord.Time := Round(NewRecord.Time * MillisecondsPerDay);
+    OrmRecord.MHz := NewRecord.MHz;
+    OrmRecord.Mode := StringToUtf8(NewRecord.Mode);
+    OrmRecord.Callsign := StringToUtf8(NewRecord.Callsign);
+    OrmRecord.RSTs := StringToUtf8(NewRecord.RSTs);
+    OrmRecord.RSTr := StringToUtf8(NewRecord.RSTr);
+    OrmRecord.QSLSent := NewRecord.QSLSent;
+    OrmRecord.QSLReceived := NewRecord.QSLReceived;
+    OrmRecord.Name := StringToUtf8(NewRecord.Name);
+    OrmRecord.QTH := StringToUtf8(NewRecord.QTH);
+    OrmRecord.Comment := StringToUtf8(NewRecord.Comment);
+    Id := FServer.Orm.Add(OrmRecord, True);
+  finally
+    OrmRecord.Free;
+  end;
+  if Id >= Length(FDataRecords) then
+  begin
+    SetLength(FDataRecords, Id + 1);
+    SetLength(FDataRecordIds, Id + 1);
+  end;
+  FDataRecords[Id] := NewRecord;
+  FDataRecordIds[FIdCount] := Id;
+  Inc(FIdCount);
+  if Id >= FDataRecordCount then
+    FDataRecordCount := Id + 1;
+  FModified := True;
+end;
+
+procedure TDXDatabase.Update(Id: TDXDataRecordId; UpdatedRecord: TDXDataRecord);
+var
+  OrmRecord: TOrmContacts;
+  Index: SizeInt;
+begin
+  EnsureOpen;
+  OrmRecord := TOrmContacts.Create;
+  try
+    OrmRecord.IDValue := Id;
+    OrmRecord.Date := Trunc(UpdatedRecord.Date);
+    OrmRecord.Time := Round(UpdatedRecord.Time * MillisecondsPerDay);
+    OrmRecord.MHz := UpdatedRecord.MHz;
+    OrmRecord.Mode := StringToUtf8(UpdatedRecord.Mode);
+    OrmRecord.Callsign := StringToUtf8(UpdatedRecord.Callsign);
+    OrmRecord.RSTs := StringToUtf8(UpdatedRecord.RSTs);
+    OrmRecord.RSTr := StringToUtf8(UpdatedRecord.RSTr);
+    OrmRecord.QSLSent := UpdatedRecord.QSLSent;
+    OrmRecord.QSLReceived := UpdatedRecord.QSLReceived;
+    OrmRecord.Name := StringToUtf8(UpdatedRecord.Name);
+    OrmRecord.QTH := StringToUtf8(UpdatedRecord.QTH);
+    OrmRecord.Comment := StringToUtf8(UpdatedRecord.Comment);
+    if not FServer.Orm.Update(OrmRecord) then
+      raise EInvalidIdException.Create('Invalid Id specified');
+  finally
+    OrmRecord.Free;
+  end;
+  Index := FindIndex(Id);
+  if Index >= 0 then
+  begin
+    if FDataRecords[Id] <> UpdatedRecord then
+    begin
+      FreeAndNil(FDataRecords[Id]);
+      FDataRecords[Id] := UpdatedRecord;
+    end;
+  end
+  else
+  begin
+    if Id >= Length(FDataRecords) then
+    begin
+      SetLength(FDataRecords, Id + 1);
+      SetLength(FDataRecordIds, Id + 1);
+    end;
+    FDataRecords[Id] := UpdatedRecord;
+    FDataRecordIds[FIdCount] := Id;
+    Inc(FIdCount);
+    if Id >= FDataRecordCount then
+      FDataRecordCount := Id + 1;
+  end;
+  FModified := True;
 end;
 
 end.

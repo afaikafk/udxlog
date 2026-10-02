@@ -263,31 +263,31 @@
         <UnitName Value="Trie"/>
       </Unit15>
       <Unit16>
-        <Filename Value="dxdata.pas"/>
-        <IsPartOfProject Value="True"/>
-        <UnitName Value="DXData"/>
-      </Unit16>
-      <Unit17>
         <Filename Value="wsjtxlistener.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="WSJTXListener"/>
-      </Unit17>
-      <Unit18>
+      </Unit16>
+      <Unit17>
         <Filename Value="wsjtxparser.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="WSJTXParser"/>
-      </Unit18>
-      <Unit19>
+      </Unit17>
+      <Unit18>
         <Filename Value="syslog.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="LogForm"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="SysLog"/>
-      </Unit19>
-      <Unit20>
+      </Unit18>
+      <Unit19>
         <Filename Value="loggedthread.pas"/>
         <IsPartOfProject Value="True"/>
+      </Unit19>
+      <Unit20>
+        <Filename Value="dxdatasqlite.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="DXDataSQLite"/>
       </Unit20>
     </Units>
   </ProjectOptions>

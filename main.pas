@@ -7,7 +7,7 @@ interface
 uses
   LCLIntf, LCLType, Messages, SysUtils, Variants, Classes, Graphics, Controls,
   Forms, Dialogs, Menus, ExtCtrls, ComCtrls, StdCtrls, Buttons,
-  PairSplitter, StrUtils, fileutil, DXData, DXCluster, WSJTXListener, WSJTXParser, SysLog;
+  PairSplitter, StrUtils, fileutil, DXDataSQLite, DXCluster, WSJTXListener, WSJTXParser, SysLog;
 
 type
 
@@ -248,7 +248,7 @@ var
 begin
   Pattern := '';
   GetDir(0, Pattern);
-  Pattern := Pattern + '\*.dxb';
+  Pattern := Pattern + '\*.sqlite';
   cbOpen.Clear;
   if FindFirst(Pattern, faAnyFile, Match) = 0 then
   begin
@@ -1157,7 +1157,7 @@ begin
       MkDir('bak');
     BackupName := 'bak\' + ExtractFileName(FDatabase.Path)[1] +
       FormatDateTime('yyyy.mm.dd', Date) + '-' +
-      FormatDateTime('hh.mm.ss', Time) + '.dxb';
+      FormatDateTime('hh.mm.ss', Time) + '.sqlite';
     CopyFile(FDatabase.Path, BackupName, [cffOverwriteFile]);
   end;
 

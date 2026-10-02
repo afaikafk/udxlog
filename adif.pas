@@ -4,7 +4,7 @@ unit adif;
 
 interface
 
-uses LCLIntf, LCLType, SysUtils, Classes, Dialogs, StrUtils, DXData, SysLog;
+uses LCLIntf, LCLType, SysUtils, Classes, Dialogs, StrUtils, DXDataSQLite, SysLog;
 
 procedure SaveToADIF(const FileName: TFileName; const DataSet: TDXDataSet;
   const FormatSettings: TFormatSettings; const ProdName, ProdVer: string);

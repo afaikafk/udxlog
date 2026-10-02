@@ -42,7 +42,7 @@ begin
   end
   else
   begin
-    FFileName := eFileName.Text + '.dxb';
+    FFileName := eFileName.Text + '.sqlite';
     ModalResult := mrOk;
     ShowMessage('Saving under name: [ ' + FFileName + ' ]');
   end;

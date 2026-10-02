@@ -27,7 +27,9 @@ type
     procedure pmlCopyClick(Sender: TObject);
     procedure pmlSaveClick(Sender: TObject);
   private
+    FShuttingDown: Boolean;
   public
+    destructor Destroy; override;
     procedure InsertLog(const ASeverity: TLogSeverity; const AMsg: string);
     procedure Resize; override;
   end;
@@ -59,6 +61,7 @@ end;
 
 procedure TLogForm.FormCreate(Sender: TObject);
 begin
+  FShuttingDown := False;
   if Assigned(lvLog) then
   begin
     lvLog.Items.Clear;
@@ -77,6 +80,14 @@ begin
     // default auto-scroll true
     pmlAutoScroll.Checked := True;
   end;
+end;
+
+destructor TLogForm.Destroy;
+begin
+  FShuttingDown := True;
+  if LogForm = Self then
+    LogForm := nil;
+  inherited Destroy;
 end;
 
 procedure TLogForm.FormClose(Sender: TObject; var CloseAction: TCloseAction);
@@ -169,17 +180,12 @@ procedure TLogForm.InsertLog(const ASeverity: TLogSeverity; const AMsg: string);
 var
   li: TListItem;
 begin
-  // defensive checks: avoid accessing controls while form/components are being destroyed
-  try
-    if (csDestroying in ComponentState) then
-      Exit;
-    if not Assigned(lvLog) then
-      Exit;
-    if not Assigned(lvLog.Items) then
-      Exit;
-  except
+  // TListView.Items is owned by the control. Reading the property while the
+  // component is being destroyed can itself dereference a stale control.
+  if FShuttingDown or (csDestroying in ComponentState) then
     Exit;
-  end;
+  if not Assigned(lvLog) then
+    Exit;
   try
     li := lvLog.Items.Add;
     li.Caption := FormatDateTime('yyyy-mm-dd hh:nn:ss', Now);
@@ -205,7 +211,6 @@ procedure Log(const ASeverity: TLogSeverity; const AMsg: string);
 var f: TextFile;
 begin
   if not Assigned(LogForm) then Exit;
-  if (csDestroying in LogForm.ComponentState) then Exit;
   try
     LogForm.InsertLog(ASeverity, AMsg);
   except

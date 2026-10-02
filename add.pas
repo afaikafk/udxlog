@@ -6,7 +6,7 @@ interface
 
 uses
   LCLIntf, LCLType, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, Buttons, StdCtrls, ExtCtrls, EditBtn, DXData;
+  Dialogs, Buttons, StdCtrls, ExtCtrls, EditBtn, DXDataSQLite;
 
 type
 
