@@ -213,7 +213,7 @@ begin
     Years.Free;
   end;
   FillStatistics;
-  ShowModal;
+  Show;
 end;
 
 procedure TfrmStatistics.FilterChanged(Sender: TObject);
