@@ -210,7 +210,7 @@ type
 
 const
   ProdName: string = 'uDXLogger';
-  ProdVer: string = '1.2.6';
+  ProdVer: string = '1.3.0';
 
 var
   frmMain: TfrmMain;
@@ -466,9 +466,18 @@ var
   Start, Stop: Integer;
   Data: string;
   SavedFocusedControl: TWinControl;
+  CommandEditWasActive: Boolean;
+  SavedCommandSelStart, SavedCommandSelLength: Integer;
 begin
   // Record the exact control currently holding input focus across the entire application
   SavedFocusedControl := Screen.ActiveControl;
+  CommandEditWasActive := Assigned(frmDXTerminal) and
+    (SavedFocusedControl = frmDXTerminal.eCommand);
+  if CommandEditWasActive then
+  begin
+    SavedCommandSelStart := frmDXTerminal.eCommand.SelStart;
+    SavedCommandSelLength := frmDXTerminal.eCommand.SelLength;
+  end;
 
   Data := AText;
 
@@ -516,6 +525,12 @@ begin
      and (Screen.ActiveControl <> SavedFocusedControl) then
   begin
     SavedFocusedControl.SetFocus;
+  end;
+
+  if CommandEditWasActive then
+  begin
+    frmDXTerminal.eCommand.SelStart := SavedCommandSelStart;
+    frmDXTerminal.eCommand.SelLength := SavedCommandSelLength;
   end;
 end;
 
