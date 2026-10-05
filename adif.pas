@@ -187,238 +187,146 @@ begin
   end;
 end;
 
-function MyPos(find, src: string; Start: Integer): Integer;
-var
-  x, x2: Integer;
-  s: string;
+function ParseADIFInteger(const S: string; out V: Integer): Boolean;
 begin
-  Result := 0;
-  for x := Start to Length(src) do
-  begin
-    s := '';
-    if x + (Length(find) - 1) <= Length(src) then
-    begin
-      for x2 := x to x + (Length(find) - 1) do
-        s := s + src[x2];
-      if AnsiCompareText(find, s) = 0 then
-      begin
-        Result := x;
-        Break;
-      end;
-    end
-    else
-      Break;
-  end;
-end;
-
-function CorrectADIFDate(s: string): string;
-var
-  i: Integer;
-begin
-  Result := '';
-  for i := 1 to 4 do
-    Result := Result + s[i];
-  Result := Result + '.';
-  Result := Result + s[5];
-  Result := Result + s[6];
-  Result := Result + '.';
-  Result := Result + s[7];
-  Result := Result + s[8];
-end;
-
-function CorrectADIFTime(s: string): string;
-begin
-  Result := s[1];
-  Result := Result + s[2];
-  Result := Result + ':';
-  Result := Result + s[3];
-  Result := Result + s[4];
-end;
-
-function CorrectADIFFreq(s: string): string;
-var
-  i: Integer;
-  Collect: Boolean;
-begin
-  Result := '';
-  i := Length(s);
-  Collect := False;
-  while i > 0 do
-  begin
-    if not (s[i] = '0') then
-      Collect := True;
-    if Collect then
-      Result := Result + s[i];
-    Dec(i);
-  end;
-  Result := ReverseString(Result);
-  if Result.EndsWith('.') then
-    SetLength(Result, Length(Result) - 1);
-end;
-
-function CorrectADIFQSL(s: string): string;
-begin
-  if (s = 'y') or (s = 'Y') then
-    Result := '+'
-  else
-    Result := '-';
-end;
-
-procedure ExtractRecordData(s: string; const FormatSettings: TFormatSettings;
-  var DataRecord: TDXDataRecord);
-var
-  x, StartX: Integer;
-  i, DataLen: Integer;
-  n: string;
-begin
-  for i := 0 to Length(ADIFs) - 1 do
-  begin
-    //locate the start of current data's position
-    StartX := MyPos(ADIFs[i], s, 1);
-    if StartX > 0 then
-    begin
-      //depending on the dataname add specific length to startindex to get the start of the data length
-      Inc(StartX, Length(ADIFs[i]));
-      //read the data length until we reach the end of the '>'
-      x := StartX;
-      n := '';
-      while s[x] <> '>' do
-      begin
-        if StrToIntDef(s[x], -1) > -1 then
-          n := n + s[x];
-        Inc(x);
-      end;
-      //read the data by the n length read from file
-      StartX := x + 1;
-      DataLen := StrToIntDef(n, -1) - 1;
-      if DataLen > -1 then
-      begin
-        n := '';
-        for x := StartX to StartX + DataLen do
-          n := n + s[x];
-
-        case i of
-          0:
-          begin
-            n := CorrectADIFDate(n);
-            DataRecord.DateFromString(n, FormatSettings);
-          end;
-          1:
-          begin
-            n := CorrectADIFTime(n);
-            DataRecord.TimeFromString(n, FormatSettings);
-          end;
-          2:
-          begin
-            n := CorrectADIFFreq(n);
-            DataRecord.MHzFromString(n);
-          end;
-          3: DataRecord.Mode := n;
-          4: DataRecord.Callsign := n;
-          5: DataRecord.RSTsFromString(n);
-          6: DataRecord.RSTrFromString(n);
-          7:
-          begin
-            n := CorrectADIFQSL(n);
-            DataRecord.QSLSentFromString(n);
-          end;
-          8:
-          begin
-            n := CorrectADIFQSL(n);
-            DataRecord.QSLReceivedFromString(n);
-          end;
-          9: DataRecord.Name := n;
-          10: DataRecord.QTH := n;
-          11: DataRecord.Comment := n;
-        end;
-      end;
-    end;
-  end;
+  Result := TryStrToInt(S, V) and (V >= 0);
 end;
 
 procedure ImportFromADIF(const FileName: TFileName; var Database: TDXDatabase);
 var
-  ts: TStringList;
-  StartFound: Boolean;
-  StartX, StartY, EndX, EndY: Integer;
-  CurrStartX, CurrEndX: Integer;
-  x, y, y2: Integer;
-  line, s, tmp: string;
+  Content, FieldName, FieldType, Value, Desc, Token: string;
+  P, TagEnd, Colon1, Colon2, FieldLen: Integer;
+  InHeader, HaveEOH, RecordStarted: Boolean;
   DataRecord: TDXDataRecord;
+  Dt: TDateTime;
+
+  procedure ApplyField(const AName, AType, AValue: string);
+  var
+    N: string;
+    Freq: Double;
+    Fmt: TFormatSettings;
+  begin
+    N := UpperCase(AName);
+    if N = 'CALL' then DataRecord.Callsign := AValue
+    else if N = 'MODE' then DataRecord.Mode := AValue
+    else if N = 'RST_SENT' then DataRecord.RSTs := AValue
+    else if N = 'RST_RCVD' then DataRecord.RSTr := AValue
+    else if N = 'NAME' then DataRecord.Name := AValue
+    else if N = 'QTH' then DataRecord.QTH := AValue
+    else if N = 'COMMENT' then DataRecord.Comment := AValue
+    else if N = 'QSL_SENT' then DataRecord.QSLSent := SameText(AValue, 'Y')
+    else if N = 'QSL_RCVD' then DataRecord.QSLReceived := SameText(AValue, 'Y')
+    else if (N = 'QSO_DATE') and (Length(AValue) = 8) and
+      TryEncodeDate(StrToIntDef(Copy(AValue, 1, 4), 0),
+        StrToIntDef(Copy(AValue, 5, 2), 0), StrToIntDef(Copy(AValue, 7, 2), 0), Dt) then
+      DataRecord.Date := Dt
+    else if (N = 'TIME_ON') and ((Length(AValue) = 4) or (Length(AValue) = 6)) then
+    begin
+      if TryEncodeTime(StrToIntDef(Copy(AValue, 1, 2), -1),
+        StrToIntDef(Copy(AValue, 3, 2), -1),
+        StrToIntDef(Copy(AValue, 5, 2), 0), 0, Dt) then
+        DataRecord.Time := Frac(Dt);
+    end
+    else if N = 'FREQ' then
+    begin
+      Fmt := DefaultFormatSettings;
+      Fmt.DecimalSeparator := '.';
+      if TryStrToFloat(AValue, Freq, Fmt) then DataRecord.MHz := Freq;
+    end;
+  end;
+
+  procedure FinishRecord;
+  begin
+    if RecordStarted then
+    begin
+      Database.Add(DataRecord);
+      DataRecord := TDXDataRecord.Create;
+      RecordStarted := False;
+    end;
+  end;
+
 begin
-  ts := TStringList.Create;
-  ts.Clear;
+  Content := '';
   try
-    ts.LoadFromFile(FileName);
-    Log(lsInfo, 'Importing ADIF from ' + FileName);
+    with TStringList.Create do
+    try
+      LoadFromFile(FileName);
+      Content := Text;
+    finally
+      Free;
+    end;
   except
     on E: Exception do
     begin
       Log(lsError, 'Failed to load ADIF file: ' + E.Message);
-      ts.Free;
       Exit;
     end;
   end;
-  //find the end of the header
-  StartFound := False;
-  for y := 0 to ts.Count - 1 do
-  begin
-    line := ts.Strings[y];
-    StartX := MyPos('<eoh>', line, 1);
-    if StartX > 0 then
+  Log(lsInfo, 'Importing ADIF from ' + FileName);
+  P := 1;
+  InHeader := True;
+  HaveEOH := False;
+  RecordStarted := False;
+  DataRecord := TDXDataRecord.Create;
+  try
+    while P <= Length(Content) do
     begin
-      Inc(StartX, 5);
-      StartY := y;
-      StartFound := True;
-      Break;
-    end;
-  end;
-  //if header found start reading
-  if StartFound then
-  begin
-    while y < ts.Count do
-    begin
-      line := ts.Strings[y];
-      if y = StartY then
-        EndX := MyPos('<eor>', line, StartX)
-      else
-        EndX := MyPos('<eor>', line, 1);
-      if EndX > 0 then
+      if Content[P] <> '<' then begin Inc(P); Continue; end;
+      TagEnd := P + 1;
+      while (TagEnd <= Length(Content)) and (Content[TagEnd] <> '>') do Inc(TagEnd);
+      if TagEnd > Length(Content) then Break;
+      Desc := Trim(Copy(Content, P + 1, TagEnd - P - 1));
+      Token := UpperCase(Desc);
+      if Token = 'EOH' then
       begin
-        EndY := y;
-        s := '';
-        for y2 := StartY to EndY do
-        begin
-          tmp := ts.Strings[y2];
-          if y2 = StartY then
-            CurrStartX := StartX
-          else
-            CurrStartX := 1;
-          if y2 = EndY then
-            CurrEndX := EndX - 1
-          else
-            CurrEndX := Length(tmp) + 1;
-          if not (CurrStartX = CurrEndX) then
-          begin
-            for x := CurrStartX to CurrEndX do
-              s := s + tmp[x];
-          end;
-        end;
-        DataRecord := TDXDataRecord.Create;
-        ExtractRecordData(s, Database.FormatSettings, DataRecord);
-        Database.Add(DataRecord);
-        StartX := EndX + 5;
-        StartY := EndY;
-        y := EndY;
+        InHeader := False;
+        HaveEOH := True;
+        P := TagEnd + 1;
+        Continue;
+      end;
+      if Token = 'EOR' then
+      begin
+        if HaveEOH then FinishRecord;
+        P := TagEnd + 1;
+        Continue;
+      end;
+      if (Token = '') or InHeader then
+      begin
+        P := TagEnd + 1;
+        Continue;
+      end;
+      Colon1 := Pos(':', Desc);
+      if Colon1 <= 1 then begin P := TagEnd + 1; Continue; end;
+      Colon2 := PosEx(':', Desc, Colon1 + 1);
+      if Colon2 = 0 then
+      begin
+        FieldName := Copy(Desc, 1, Colon1 - 1);
+        FieldType := '';
+        Token := Copy(Desc, Colon1 + 1, MaxInt);
       end
       else
-        Inc(y);
+      begin
+        FieldName := Copy(Desc, 1, Colon1 - 1);
+        FieldType := Copy(Desc, Colon2 + 1, MaxInt);
+        Token := Copy(Desc, Colon1 + 1, Colon2 - Colon1 - 1);
+      end;
+      if not ParseADIFInteger(Token, FieldLen) then
+      begin
+        { A malformed descriptor cannot safely identify the next field. }
+        Break;
+      end;
+      P := TagEnd + 1;
+      if FieldLen > Length(Content) - P + 1 then Break;
+      Value := Copy(Content, P, FieldLen);
+      Inc(P, FieldLen);
+      ApplyField(FieldName, FieldType, Value);
+      RecordStarted := True;
     end;
-    //if header not found I think it is not an adif file
-  end
-  else
-    ShowMessage('Not a valid ADIF file.');
-  ts.Free;
+    { Do not commit an unterminated final record: only <eor> closes a QSO. }
+    if not HaveEOH then ShowMessage('Not a valid ADIF file.');
+  finally
+    DataRecord.Free;
+  end;
 end;
 
 end.
