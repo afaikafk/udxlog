@@ -539,7 +539,10 @@ begin
       lvList.SortDirection := sdAscending;
   end
   else
+  begin
     lvList.SortColumn := Column.Index;
+    lvList.SortDirection := sdAscending;
+  end;
 
   LoadDataSet;
 end;
@@ -611,6 +614,8 @@ procedure TfrmMain.FormCreate(Sender: TObject);
 begin
   frmMain.Caption := ProdName + ' ' + ProdVer;
   FLastFoundIndex := -1;
+  lvList.SortColumn := 1;
+  lvList.SortDirection := sdDescending;
 end;
 
 procedure TfrmMain.ApplicationException(Sender: TObject; E: Exception);
@@ -918,7 +923,6 @@ var
 begin
   FreeAndNil(FCurrentDataSet);
 
-  { TODO: Take sorting into account }
   DatabaseFilter.QSLSent := CheckBoxToTernary(cbFilterByQSLSent.State);
   DatabaseFilter.QSLReceived := CheckBoxToTernary(cbFilterByQSLReceived.State);
 
@@ -941,9 +945,11 @@ begin
   NoFilters := NoFilters and TextFilter.IsEmpty;
 
   if NoFilters then
-    FCurrentDataSet := FDatabase.List
+    FCurrentDataSet := FDatabase.List(lvList.SortColumn,
+      lvList.SortDirection = sdAscending)
   else
-    FCurrentDataSet := FDatabase.Filter(DatabaseFilter);
+    FCurrentDataSet := FDatabase.Filter(DatabaseFilter, lvList.SortColumn,
+      lvList.SortDirection = sdAscending);
 
   UpdateItemCount;
 end;

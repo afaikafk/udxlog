@@ -207,10 +207,12 @@ type
 
     function Size: SizeInt;
     function Get(Id: TDXDataRecordId): TDXDataRecord;
-    function List: TDXDataSet;
+    function List(SortColumn: Integer = 1;
+      SortAscending: Boolean = False): TDXDataSet;
     { Loads all contacts in one ORM query and primes the in-memory record cache. }
     function LoadAll: TDXDataSet;
-    function Filter(const DatabaseFilter: TDXDatabaseFilter): TDXDataSet;
+    function Filter(const DatabaseFilter: TDXDatabaseFilter;
+      SortColumn: Integer = 1; SortAscending: Boolean = False): TDXDataSet;
     { Invalidates DataSets and Enumerators }
     procedure Remove(Id: TDXDataRecordId);
     { Invalidates DataSets and Enumerators }
@@ -567,14 +569,40 @@ begin
     FDataRecordCount := Id + 1;
 end;
 
-function TDXDatabase.List: TDXDataSet;
+function SortOrderSQL(SortColumn: Integer; SortAscending: Boolean): RawUtf8;
+const
+  SortFields: array[0..12] of RawUtf8 = (
+    'ID', 'Date', 'Time', 'MHz', 'Mode', 'Callsign', 'RSTs', 'RSTr',
+    'QSLSent', 'QSLReceived', 'Name', 'QTH', 'Comment');
+var
+  Direction: RawUtf8;
+begin
+  if SortColumn < Low(SortFields) then
+    SortColumn := 1;
+  if SortColumn > High(SortFields) then
+    SortColumn := 1;
+  if SortAscending then
+    Direction := 'ASC'
+  else
+    Direction := 'DESC';
+  if SortColumn = 1 then
+    Result := ' ORDER BY Date ' + Direction + ', Time ' + Direction +
+      ', ID ' + Direction
+  else
+    Result := ' ORDER BY ' + SortFields[SortColumn] + ' ' + Direction +
+      ', ID ' + Direction;
+end;
+
+function TDXDatabase.List(SortColumn: Integer;
+  SortAscending: Boolean): TDXDataSet;
 var
   Values: TInt64DynArray;
   Ids: TDXDataRecordIdArray;
   Count, Index: SizeInt;
 begin
   EnsureOpen;
-  Count := FServer.DB.Execute('SELECT ID FROM Contacts ORDER BY ID', Values);
+  Count := FServer.DB.Execute('SELECT ID FROM Contacts' +
+    SortOrderSQL(SortColumn, SortAscending), Values);
   SetLength(Ids, Count);
   for Index := 0 to Count - 1 do
     Ids[Index] := Values[Index];
@@ -636,7 +664,8 @@ begin
   Result := TDXDataSet.Create(Self, Ids);
 end;
 
-function TDXDatabase.Filter(const DatabaseFilter: TDXDatabaseFilter): TDXDataSet;
+function TDXDatabase.Filter(const DatabaseFilter: TDXDatabaseFilter;
+  SortColumn: Integer; SortAscending: Boolean): TDXDataSet;
 var
   SQL: RawUtf8;
   Values: TInt64DynArray;
@@ -659,7 +688,7 @@ begin
   AppendContainsFilter(SQL, 'Name', DatabaseFilter.Name);
   AppendContainsFilter(SQL, 'QTH', DatabaseFilter.QTH);
   AppendContainsFilter(SQL, 'Comment', DatabaseFilter.Comment);
-  SQL := SQL + ' ORDER BY ID';
+  SQL := SQL + SortOrderSQL(SortColumn, SortAscending);
   Count := FServer.DB.Execute(SQL, Values);
   SetLength(Ids, Count);
   for Index := 0 to Count - 1 do
