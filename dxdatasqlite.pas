@@ -5,7 +5,7 @@ unit DXDataSQLite;
 interface
 
 uses
-  Classes, SysUtils,
+  Classes, Contnrs, SysUtils,
   mormot.core.base,
   mormot.core.unicode,
   mormot.db.raw.sqlite3,
@@ -208,6 +208,8 @@ type
     function Size: SizeInt;
     function Get(Id: TDXDataRecordId): TDXDataRecord;
     function List: TDXDataSet;
+    { Loads all contacts in one ORM query and primes the in-memory record cache. }
+    function LoadAll: TDXDataSet;
     function Filter(const DatabaseFilter: TDXDatabaseFilter): TDXDataSet;
     { Invalidates DataSets and Enumerators }
     procedure Remove(Id: TDXDataRecordId);
@@ -576,6 +578,61 @@ begin
   SetLength(Ids, Count);
   for Index := 0 to Count - 1 do
     Ids[Index] := Values[Index];
+  Result := TDXDataSet.Create(Self, Ids);
+end;
+
+function TDXDatabase.LoadAll: TDXDataSet;
+var
+  Rows: TObjectList;
+  OrmRecord: TOrmContacts;
+  DataRecord: TDXDataRecord;
+  Ids: TDXDataRecordIdArray;
+  Index, Id: SizeInt;
+begin
+  EnsureOpen;
+  Rows := FServer.Orm.RetrieveList(TOrmContacts, '', [],
+    'ID,Date,Time,MHz,Mode,Callsign,RSTs,RSTr,QSLSent,QSLReceived,Name,QTH,Comment');
+  if Rows = nil then
+    raise Exception.Create('Could not load contacts for statistics');
+  try
+    SetLength(Ids, Rows.Count);
+    for Index := 0 to Rows.Count - 1 do
+    begin
+      OrmRecord := TOrmContacts(Rows[Index]);
+      Id := OrmRecord.IDValue;
+      if Id < 0 then
+        raise Exception.Create('Database returned an invalid contact ID');
+      if Id >= Length(FDataRecords) then
+      begin
+        SetLength(FDataRecords, Id + 1);
+        SetLength(FDataRecordIds, Id + 1);
+      end;
+      if FDataRecords[Id] = nil then
+      begin
+        DataRecord := TDXDataRecord.Create;
+        DataRecord.Date := OrmRecord.Date;
+        DataRecord.Time := OrmRecord.Time / MillisecondsPerDay;
+        DataRecord.MHz := OrmRecord.MHz;
+        DataRecord.Mode := Utf8ToString(OrmRecord.Mode);
+        DataRecord.Callsign := Utf8ToString(OrmRecord.Callsign);
+        DataRecord.RSTs := Utf8ToString(OrmRecord.RSTs);
+        DataRecord.RSTr := Utf8ToString(OrmRecord.RSTr);
+        DataRecord.QSLSent := OrmRecord.QSLSent;
+        DataRecord.QSLReceived := OrmRecord.QSLReceived;
+        DataRecord.Name := Utf8ToString(OrmRecord.Name);
+        DataRecord.QTH := Utf8ToString(OrmRecord.QTH);
+        DataRecord.Comment := Utf8ToString(OrmRecord.Comment);
+        FDataRecords[Id] := DataRecord;
+        FDataRecordIds[FIdCount] := Id;
+        Inc(FIdCount);
+        if Id >= FDataRecordCount then
+          FDataRecordCount := Id + 1;
+      end;
+      Ids[Index] := Id;
+    end;
+  finally
+    Rows.Free;
+  end;
   Result := TDXDataSet.Create(Self, Ids);
 end;
 

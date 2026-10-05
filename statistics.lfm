@@ -1,0 +1,97 @@
+object frmStatistics: TfrmStatistics
+  Left = 0
+  Height = 852
+  Top = 0
+  Width = 1358
+  Caption = 'UDXLogger Statistics'
+  ClientHeight = 852
+  ClientWidth = 1358
+  DesignTimePPI = 144
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  object lblBand: TLabel
+    Left = 8
+    Height = 25
+    Top = 8
+    Width = 40
+    Caption = 'Band'
+  end
+  object FBandFilter: TComboBox
+    Left = 8
+    Height = 33
+    Top = 40
+    Width = 218
+    ItemHeight = 25
+    ItemIndex = 0
+    Items.Strings = (
+      'All bands'
+      '160m'
+      '80m'
+      '60m'
+      '40m'
+      '30m'
+      '20m'
+      '17m'
+      '15m'
+      '12m'
+      '10m'
+      '6m'
+      '2m'
+      '70cm'
+      'Unknown'
+    )
+    Style = csDropDownList
+    TabOrder = 0
+    Text = 'All bands'
+  end
+  object lblMode: TLabel
+    Left = 232
+    Height = 25
+    Top = 12
+    Width = 47
+    Caption = 'Mode'
+  end
+  object FModeFilter: TComboBox
+    Left = 232
+    Height = 33
+    Top = 40
+    Width = 264
+    ItemHeight = 25
+    ItemIndex = 0
+    Items.Strings = (
+      'All modes'
+    )
+    Style = csDropDownList
+    TabOrder = 1
+    Text = 'All modes'
+  end
+  object lblYear: TLabel
+    Left = 504
+    Height = 25
+    Top = 8
+    Width = 32
+    Caption = 'Year'
+  end
+  object FYearFilter: TComboBox
+    Left = 504
+    Height = 33
+    Top = 40
+    Width = 195
+    ItemHeight = 25
+    ItemIndex = 0
+    Items.Strings = (
+      'All years'
+    )
+    Style = csDropDownList
+    TabOrder = 2
+    Text = 'All years'
+  end
+  object FPages: TPageControl
+    Left = 8
+    Height = 763
+    Top = 80
+    Width = 1344
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    TabOrder = 3
+  end
+end

@@ -163,7 +163,7 @@
         <PackageName Value="LCL"/>
       </Item4>
     </RequiredPackages>
-    <Units Count="21">
+    <Units Count="22">
       <Unit0>
         <Filename Value="udxlog.lpr"/>
         <IsPartOfProject Value="True"/>
@@ -289,6 +289,14 @@
         <IsPartOfProject Value="True"/>
         <UnitName Value="DXDataSQLite"/>
       </Unit20>
+      <Unit21>
+        <Filename Value="statistics.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="frmStatistics"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="Statistics"/>
+      </Unit21>
     </Units>
   </ProjectOptions>
   <CompilerOptions>

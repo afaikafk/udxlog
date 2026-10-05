@@ -137,6 +137,7 @@ type
     procedure pmtDownloadDXCCFileClick(Sender: TObject);
     procedure pmtDXClusterClick(Sender: TObject);
     procedure pmtLoggerClick(Sender: TObject);
+    procedure pmtStatisticsClick(Sender: TObject);
     procedure pmtEADIFClick(Sender: TObject);
     procedure pmtEPSClick(Sender: TObject);
     procedure pmtIADIFClick(Sender: TObject);
@@ -217,7 +218,7 @@ var
 implementation
 
 uses LazSysUtils, add, saveas, qrz, about, exporter, adif, dxcc,
-  dxterminal, functions, options;
+  dxterminal, functions, options, Statistics;
 
 {$R *.lfm}
 
@@ -803,6 +804,16 @@ begin
   else
     if Assigned(LogForm) then
       LogForm.Hide;
+end;
+
+procedure TfrmMain.pmtStatisticsClick(Sender: TObject);
+begin
+  if not Assigned(FDatabase) then
+  begin
+    ShowMessage('Open a log before viewing statistics.');
+    Exit;
+  end;
+  frmStatistics.ShowFor(FDatabase, frmOptions.eCountryFilePath.Text);
 end;
 
 procedure TfrmMain.pmtIADIFClick(Sender: TObject);
