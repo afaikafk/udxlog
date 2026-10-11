@@ -1012,18 +1012,20 @@ end;
 
 procedure TfrmMain.sbDeleteClick(Sender: TObject);
 var
-  Index: SizeInt;
-  Id: TDXDataRecordId;
+  Index, SelectedCount: SizeInt;
+  Ids: TDXDataRecordIdArray;
 begin
+  if (FCurrentDataSet = nil) or (lvList.SelCount = 0) then Exit;
+  SetLength(Ids, lvList.SelCount);
+  SelectedCount := 0;
   for Index := 0 to lvList.Items.Count - 1 do
-  begin
     if lvList.Items.Item[Index].Selected then
     begin
-      Id := FCurrentDataSet.GetId(Index);
-      FDatabase.Remove(Id);
+      Ids[SelectedCount] := FCurrentDataSet.GetId(Index);
+      Inc(SelectedCount);
     end;
-  end;
-
+  SetLength(Ids, SelectedCount);
+  FDatabase.RemoveRecords(Ids);
   LoadDataSet;
 end;
 
@@ -1128,34 +1130,40 @@ end;
 
 procedure TfrmMain.UpdateQSLReceived(Received: Boolean);
 var
-  Id: TDXDataRecordId;
-  DataRecord: TDXDataRecord;
+  Index, SelectedCount: SizeInt;
+  Ids: TDXDataRecordIdArray;
 begin
-  if lvList.Selected <> nil then
-  begin
-    Id := FCurrentDataSet.GetId(lvList.Selected.Index);
-    DataRecord := FDatabase.Get(Id);
-    DataRecord.QSLReceived := Received;
-    lvList.BeginUpdate;
-    FDatabase.Update(Id, DataRecord);
-    lvList.EndUpdate;
-  end;
+  if (FCurrentDataSet = nil) or (lvList.SelCount = 0) then Exit;
+  SetLength(Ids, lvList.SelCount);
+  SelectedCount := 0;
+  for Index := 0 to lvList.Items.Count - 1 do
+    if lvList.Items.Item[Index].Selected then
+    begin
+      Ids[SelectedCount] := FCurrentDataSet.GetId(Index);
+      Inc(SelectedCount);
+    end;
+  SetLength(Ids, SelectedCount);
+  FDatabase.UpdateQSLStatus(Ids, False, False, True, Received);
+  LoadDataSet;
 end;
 
 procedure TfrmMain.UpdateQSLSent(Sent: Boolean);
 var
-  Id: TDXDataRecordId;
-  DataRecord: TDXDataRecord;
+  Index, SelectedCount: SizeInt;
+  Ids: TDXDataRecordIdArray;
 begin
-  if lvList.Selected <> nil then
-  begin
-    Id := FCurrentDataSet.GetId(lvList.Selected.Index);
-    DataRecord := FDatabase.Get(Id);
-    DataRecord.QSLSent := Sent;
-    lvList.BeginUpdate;
-    FDatabase.Update(Id, DataRecord);
-    lvList.EndUpdate;
-  end;
+  if (FCurrentDataSet = nil) or (lvList.SelCount = 0) then Exit;
+  SetLength(Ids, lvList.SelCount);
+  SelectedCount := 0;
+  for Index := 0 to lvList.Items.Count - 1 do
+    if lvList.Items.Item[Index].Selected then
+    begin
+      Ids[SelectedCount] := FCurrentDataSet.GetId(Index);
+      Inc(SelectedCount);
+    end;
+  SetLength(Ids, SelectedCount);
+  FDatabase.UpdateQSLStatus(Ids, True, Sent, False, False);
+  LoadDataSet;
 end;
 
 procedure TfrmMain.sbQSLnrClick(Sender: TObject);

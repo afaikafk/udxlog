@@ -215,9 +215,12 @@ type
       SortColumn: Integer = 1; SortAscending: Boolean = True): TDXDataSet;
     { Invalidates DataSets and Enumerators }
     procedure Remove(Id: TDXDataRecordId);
+    procedure RemoveRecords(const Ids: TDXDataRecordIdArray);
     { Invalidates DataSets and Enumerators }
     procedure Add(NewRecord: TDXDataRecord);
     procedure Update(Id: TDXDataRecordId; UpdatedRecord: TDXDataRecord);
+    procedure UpdateQSLStatus(const Ids: TDXDataRecordIdArray;
+      UpdateSent, Sent, UpdateReceived, Received: Boolean);
     procedure BeginBatch;
     procedure CommitBatch;
     procedure RollbackBatch;
@@ -757,6 +760,57 @@ begin
   FModified := True;
 end;
 
+procedure TDXDatabase.RemoveRecords(const Ids: TDXDataRecordIdArray);
+const
+  IdsPerStatement = 500;
+var
+  SQL: RawUtf8;
+  Index, ChunkStart, ChunkEnd: SizeInt;
+  DataRecord: TDXDataRecord;
+begin
+  EnsureOpen;
+  if Length(Ids) = 0 then Exit;
+
+  if not FServer.Orm.TransactionBegin(TOrmContacts) then
+    raise Exception.Create('Could not begin delete transaction');
+  try
+    Index := 0;
+    while Index < Length(Ids) do
+    begin
+      ChunkStart := Index;
+      ChunkEnd := Index + IdsPerStatement;
+      if ChunkEnd > Length(Ids) then
+        ChunkEnd := Length(Ids);
+      SQL := 'DELETE FROM Contacts WHERE ID IN (';
+      while Index < ChunkEnd do
+      begin
+        if Index > ChunkStart then
+          SQL := SQL + ',';
+        SQL := SQL + IntToStr(Ids[Index]);
+        Inc(Index);
+      end;
+      SQL := SQL + ')';
+      FServer.DB.Execute(SQL);
+    end;
+    FServer.Orm.Commit;
+  except
+    try
+      FServer.Orm.RollBack;
+    except
+      { Keep the original delete error. }
+    end;
+    raise;
+  end;
+
+  for Index := 0 to Length(Ids) - 1 do
+    if FDataRecords.TryGetValue(Ids[Index], DataRecord) then
+    begin
+      DataRecord.Free;
+      FDataRecords.Remove(Ids[Index]);
+    end;
+  FModified := True;
+end;
+
 procedure TDXDatabase.Add(NewRecord: TDXDataRecord);
 var
   OrmRecord: TOrmContacts;
@@ -823,6 +877,77 @@ begin
   begin
     AddCachedRecord(Id, UpdatedRecord);
   end;
+  FModified := True;
+end;
+
+procedure TDXDatabase.UpdateQSLStatus(const Ids: TDXDataRecordIdArray;
+  UpdateSent, Sent, UpdateReceived, Received: Boolean);
+const
+  IdsPerStatement = 500;
+var
+  SQL, Assignments: RawUtf8;
+  Index, ChunkStart, ChunkEnd: SizeInt;
+  DataRecord: TDXDataRecord;
+begin
+  EnsureOpen;
+  if (Length(Ids) = 0) or (not UpdateSent and not UpdateReceived) then
+    Exit;
+
+  Assignments := 'UPDATE Contacts SET ';
+  if UpdateSent then
+    if Sent then
+      Assignments := Assignments + 'QSLSent = 1'
+    else
+      Assignments := Assignments + 'QSLSent = 0';
+  if UpdateReceived then
+  begin
+    if UpdateSent then
+      Assignments := Assignments + ', ';
+    if Received then
+      Assignments := Assignments + 'QSLReceived = 1'
+    else
+      Assignments := Assignments + 'QSLReceived = 0';
+  end;
+
+  if not FServer.Orm.TransactionBegin(TOrmContacts) then
+    raise Exception.Create('Could not begin QSL update transaction');
+  try
+    Index := 0;
+    while Index < Length(Ids) do
+    begin
+      ChunkStart := Index;
+      ChunkEnd := Index + IdsPerStatement;
+      if ChunkEnd > Length(Ids) then
+        ChunkEnd := Length(Ids);
+      SQL := Assignments + ' WHERE ID IN (';
+      while Index < ChunkEnd do
+      begin
+        if Index > ChunkStart then
+          SQL := SQL + ',';
+        SQL := SQL + IntToStr(Ids[Index]);
+        Inc(Index);
+      end;
+      SQL := SQL + ')';
+      FServer.DB.Execute(SQL);
+    end;
+    FServer.Orm.Commit;
+  except
+    try
+      FServer.Orm.RollBack;
+    except
+      { Keep the original update error. }
+    end;
+    raise;
+  end;
+
+  for Index := 0 to Length(Ids) - 1 do
+    if FDataRecords.TryGetValue(Ids[Index], DataRecord) then
+    begin
+      if UpdateSent then
+        DataRecord.QSLSent := Sent;
+      if UpdateReceived then
+        DataRecord.QSLReceived := Received;
+    end;
   FModified := True;
 end;
 

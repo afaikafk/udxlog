@@ -110,15 +110,22 @@ begin
       TargetDB := TDXDatabase.Create(DstPath);
       try
         TargetDB.Open;
-        for Index := 0 to Input.Count - 1 do
-        begin
-          DataRecord := ReadLegacyRecord(Input[Index], TargetDB.FormatSettings);
-          try
-            TargetDB.Add(DataRecord);
-            DataRecord := nil;
-          finally
-            DataRecord.Free;
+        TargetDB.BeginBatch;
+        try
+          for Index := 0 to Input.Count - 1 do
+          begin
+            DataRecord := ReadLegacyRecord(Input[Index], TargetDB.FormatSettings);
+            try
+              TargetDB.Add(DataRecord);
+              DataRecord := nil;
+            finally
+              DataRecord.Free;
+            end;
           end;
+          TargetDB.CommitBatch;
+        except
+          TargetDB.RollbackBatch;
+          raise;
         end;
         TargetDB.Save;
         Writeln('Migration complete. Records: ', Input.Count,
