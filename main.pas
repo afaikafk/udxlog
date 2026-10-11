@@ -404,7 +404,9 @@ end;
 procedure TfrmMain.lvListDblClick(Sender: TObject);
 var
   Id: TDXDataRecordId;
-  DataRecord: TDXDataRecord;
+  DataRecord, UpdatedRecord: TDXDataRecord;
+  ViewNeedsReload: Boolean;
+  SearchText: string;
 begin
   if lvList.Selected <> nil then
   begin
@@ -414,11 +416,58 @@ begin
     frmAdd.PopulateFields(DataRecord);
     if frmAdd.ShowModal = mrOk then
     begin
-      DataRecord := frmAdd.CollectFields;
+      UpdatedRecord := frmAdd.CollectFields;
+      ViewNeedsReload := False;
+      case lvList.SortColumn of
+        1: ViewNeedsReload := (DataRecord.Date <> UpdatedRecord.Date) or
+          (DataRecord.Time <> UpdatedRecord.Time);
+        2: ViewNeedsReload := DataRecord.Time <> UpdatedRecord.Time;
+        3: ViewNeedsReload := DataRecord.MHz <> UpdatedRecord.MHz;
+        4: ViewNeedsReload := DataRecord.Mode <> UpdatedRecord.Mode;
+        5: ViewNeedsReload := DataRecord.Callsign <> UpdatedRecord.Callsign;
+        6: ViewNeedsReload := DataRecord.RSTs <> UpdatedRecord.RSTs;
+        7: ViewNeedsReload := DataRecord.RSTr <> UpdatedRecord.RSTr;
+        8: ViewNeedsReload := DataRecord.QSLSent <> UpdatedRecord.QSLSent;
+        9: ViewNeedsReload := DataRecord.QSLReceived <> UpdatedRecord.QSLReceived;
+        10: ViewNeedsReload := DataRecord.Name <> UpdatedRecord.Name;
+        11: ViewNeedsReload := DataRecord.QTH <> UpdatedRecord.QTH;
+        12: ViewNeedsReload := DataRecord.Comment <> UpdatedRecord.Comment;
+      end;
+
+      if not ViewNeedsReload and
+         ((cbFilterByQSLSent.State <> cbGrayed) or
+          (cbFilterByQSLReceived.State <> cbGrayed)) then
+        ViewNeedsReload := (DataRecord.QSLSent <> UpdatedRecord.QSLSent) or
+          (DataRecord.QSLReceived <> UpdatedRecord.QSLReceived);
+
+      SearchText := eSearchFor.Text;
+      if not ViewNeedsReload and (SearchText <> '') then
+      begin
+        if rbFilterByCallsign.Checked then
+          ViewNeedsReload := DataRecord.Callsign <> UpdatedRecord.Callsign
+        else if rbFilterByName.Checked then
+          ViewNeedsReload := DataRecord.Name <> UpdatedRecord.Name
+        else if rbFilterByQTH.Checked then
+          ViewNeedsReload := DataRecord.QTH <> UpdatedRecord.QTH
+        else if rbFilterByComment.Checked then
+          ViewNeedsReload := DataRecord.Comment <> UpdatedRecord.Comment;
+      end;
+
       lvList.BeginUpdate;
-      FDatabase.Update(Id, DataRecord);
-      LoadDataSet;
-      lvList.EndUpdate;
+      try
+        FDatabase.Update(Id, UpdatedRecord);
+        if ViewNeedsReload then
+          LoadDataSet
+        else
+        begin
+          eCallsign.Text := UpdatedRecord.Callsign;
+          mComment.Text := UpdatedRecord.Comment;
+          frmDXCC.FindDXCCInfo(eCallsign.Text);
+        end;
+      finally
+        lvList.EndUpdate;
+      end;
+      lvList.Invalidate;
     end;
   end;
 end;
@@ -1130,40 +1179,50 @@ end;
 
 procedure TfrmMain.UpdateQSLReceived(Received: Boolean);
 var
-  Index, SelectedCount: SizeInt;
+  SelectedCount: SizeInt;
+  Item: TListItem;
   Ids: TDXDataRecordIdArray;
 begin
   if (FCurrentDataSet = nil) or (lvList.SelCount = 0) then Exit;
   SetLength(Ids, lvList.SelCount);
   SelectedCount := 0;
-  for Index := 0 to lvList.Items.Count - 1 do
-    if lvList.Items.Item[Index].Selected then
-    begin
-      Ids[SelectedCount] := FCurrentDataSet.GetId(Index);
-      Inc(SelectedCount);
-    end;
+  Item := lvList.GetNextItem(nil, sdAll, [lisSelected]);
+  while Item <> nil do
+  begin
+    Ids[SelectedCount] := FCurrentDataSet.GetId(Item.Index);
+    Inc(SelectedCount);
+    Item := lvList.GetNextItem(Item, sdAll, [lisSelected]);
+  end;
   SetLength(Ids, SelectedCount);
   FDatabase.UpdateQSLStatus(Ids, False, False, True, Received);
-  LoadDataSet;
+  if (cbFilterByQSLSent.State <> cbGrayed) or
+     (cbFilterByQSLReceived.State <> cbGrayed) then
+    LoadDataSet;
+  lvList.Invalidate;
 end;
 
 procedure TfrmMain.UpdateQSLSent(Sent: Boolean);
 var
-  Index, SelectedCount: SizeInt;
+  SelectedCount: SizeInt;
+  Item: TListItem;
   Ids: TDXDataRecordIdArray;
 begin
   if (FCurrentDataSet = nil) or (lvList.SelCount = 0) then Exit;
   SetLength(Ids, lvList.SelCount);
   SelectedCount := 0;
-  for Index := 0 to lvList.Items.Count - 1 do
-    if lvList.Items.Item[Index].Selected then
-    begin
-      Ids[SelectedCount] := FCurrentDataSet.GetId(Index);
-      Inc(SelectedCount);
-    end;
+  Item := lvList.GetNextItem(nil, sdAll, [lisSelected]);
+  while Item <> nil do
+  begin
+    Ids[SelectedCount] := FCurrentDataSet.GetId(Item.Index);
+    Inc(SelectedCount);
+    Item := lvList.GetNextItem(Item, sdAll, [lisSelected]);
+  end;
   SetLength(Ids, SelectedCount);
   FDatabase.UpdateQSLStatus(Ids, True, Sent, False, False);
-  LoadDataSet;
+  if (cbFilterByQSLSent.State <> cbGrayed) or
+     (cbFilterByQSLReceived.State <> cbGrayed) then
+    LoadDataSet;
+  lvList.Invalidate;
 end;
 
 procedure TfrmMain.sbQSLnrClick(Sender: TObject);
