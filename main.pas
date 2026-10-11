@@ -408,7 +408,7 @@ var
 begin
   if lvList.Selected <> nil then
   begin
-    Id := StrToInt(lvList.Selected.Caption);
+    Id := FCurrentDataSet.GetId(lvList.Selected.Index);
     DataRecord := FDatabase.Get(Id);
     frmAdd.SetupForModify;
     frmAdd.PopulateFields(DataRecord);
@@ -428,7 +428,7 @@ procedure TfrmMain.lvListSelectItem(Sender: TObject; Item: TListItem;
 begin
   if Selected and (Item <> nil) then
   begin
-    gbDetails.Caption := 'Details [' + Item.Caption + ']';
+    gbDetails.Caption := 'Details [' + IntToStr(Item.Index + 1) + ']';
     eCallsign.Text := Item.SubItems[4];
     mComment.Text := Item.SubItems[11];
     frmDXCC.FindDXCCInfo(eCallsign.Text);
@@ -545,6 +545,9 @@ end;
 
 procedure TfrmMain.lvListColumnClick(Sender: TObject; Column: TListColumn);
 begin
+  { The first column is a display position, not a database field. }
+  if Column.Index = 0 then
+    Exit;
   if Column.Index = lvList.SortColumn then
   begin
     { Flip sort direction }
@@ -630,7 +633,7 @@ begin
   frmMain.Caption := ProdName + ' ' + ProdVer;
   FLastFoundIndex := -1;
   lvList.SortColumn := 1;
-  lvList.SortDirection := sdDescending;
+  lvList.SortDirection := sdAscending;
 end;
 
 procedure TfrmMain.ApplicationException(Sender: TObject; E: Exception);
@@ -789,7 +792,7 @@ begin
   Id := FCurrentDataSet.GetId(Item.Index);
   DataRecord := FCurrentDataSet.GetData(Item.Index);
 
-  Item.Caption := IntToStr(Id).PadLeft(10, '0');
+  Item.Caption := IntToStr(Item.Index + 1);
   Item.SubItems.Add(DataRecord.DateToString(FDatabase.FormatSettings));
   Item.SubItems.Add(DataRecord.TimeToString(FDatabase.FormatSettings));
   Item.SubItems.Add(DataRecord.MHzToString);
@@ -1016,7 +1019,7 @@ begin
   begin
     if lvList.Items.Item[Index].Selected then
     begin
-      Id := StrToInt(lvList.Items.Item[Index].Caption);
+      Id := FCurrentDataSet.GetId(Index);
       FDatabase.Remove(Id);
     end;
   end;
@@ -1130,7 +1133,7 @@ var
 begin
   if lvList.Selected <> nil then
   begin
-    Id := StrToInt(lvList.Selected.Caption);
+    Id := FCurrentDataSet.GetId(lvList.Selected.Index);
     DataRecord := FDatabase.Get(Id);
     DataRecord.QSLReceived := Received;
     lvList.BeginUpdate;
@@ -1146,7 +1149,7 @@ var
 begin
   if lvList.Selected <> nil then
   begin
-    Id := StrToInt(lvList.Selected.Caption);
+    Id := FCurrentDataSet.GetId(lvList.Selected.Index);
     DataRecord := FDatabase.Get(Id);
     DataRecord.QSLSent := Sent;
     lvList.BeginUpdate;

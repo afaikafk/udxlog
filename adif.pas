@@ -196,7 +196,7 @@ procedure ImportFromADIF(const FileName: TFileName; var Database: TDXDatabase);
 var
   Content, FieldName, FieldType, Value, Desc, Token: string;
   P, TagEnd, Colon1, Colon2, FieldLen: Integer;
-  InHeader, HaveEOH, RecordStarted: Boolean;
+  InHeader, HaveEOH, RecordStarted, BatchActive: Boolean;
   DataRecord: TDXDataRecord;
   Dt: TDateTime;
 
@@ -267,8 +267,11 @@ begin
   InHeader := True;
   HaveEOH := False;
   RecordStarted := False;
+  BatchActive := False;
   DataRecord := TDXDataRecord.Create;
   try
+    Database.BeginBatch;
+    BatchActive := True;
     while P <= Length(Content) do
     begin
       if Content[P] <> '<' then begin Inc(P); Continue; end;
@@ -324,8 +327,15 @@ begin
     end;
     { Do not commit an unterminated final record: only <eor> closes a QSO. }
     if not HaveEOH then ShowMessage('Not a valid ADIF file.');
+    Database.CommitBatch;
+    BatchActive := False;
   finally
-    DataRecord.Free;
+    try
+      if BatchActive then
+        Database.RollbackBatch;
+    finally
+      DataRecord.Free;
+    end;
   end;
 end;
 

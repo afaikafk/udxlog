@@ -1015,8 +1015,8 @@ object frmMain: TfrmMain
         Anchors = [akTop, akLeft, akRight, akBottom]
         Columns = <        
           item
-            Caption = 'ID'
-            Width = 113
+            Caption = '#'
+            Width = 55
           end        
           item
             Caption = 'Date'
