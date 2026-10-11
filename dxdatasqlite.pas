@@ -5,7 +5,7 @@ unit DXDataSQLite;
 interface
 
 uses
-  Classes, Contnrs, SysUtils,
+  Classes, Contnrs, SysUtils, Generics.Collections,
   mormot.core.base,
   mormot.core.unicode,
   mormot.db.raw.sqlite3,
@@ -127,8 +127,9 @@ type
     procedure CommentFromString(const Value: string);
   end;
 
-  TDXDataRecordId = SizeInt;
+  TDXDataRecordId = Int64;
   TDXDataRecordIdArray = array of TDXDataRecordId;
+  TDXDataRecordCache = specialize TDictionary<TDXDataRecordId, TDXDataRecord>;
   TDXDataRecordEnumerator = class;
   TDXDatabase = class;
 
@@ -183,29 +184,23 @@ type
 
   TDXDatabase = class
   private
-    type
-    TDXDataRecordArray = array of TDXDataRecord;
-
   private
     FDatabasePath: TFileName;
     FModel: TOrmModel;
     FServer: TRestServerDB;
-    FDataRecords: TDXDataRecordArray;
-    FDataRecordIds: TDXDataRecordIdArray;
+    FDataRecords: TDXDataRecordCache;
+    FBatchAddedIds: TDXDataRecordIdArray;
     FIdCount: SizeInt;
-    FDataRecordCount: SizeInt;
     FFormatSettings: TFormatSettings;
     FModified: Boolean;
     FBatchActive: Boolean;
     FBatchStartIdCount: SizeInt;
-    FBatchStartRecordCount: SizeInt;
     FBatchWasModified: Boolean;
     procedure EnsureOpen;
-    procedure EnsureRecordCapacity(Id: SizeInt);
+    procedure EnsureIdListCapacity;
+    procedure AddCachedRecord(Id: TDXDataRecordId; DataRecord: TDXDataRecord);
 
   private
-    function FindIndex(Id: TDXDataRecordId): SizeInt;
-
   public
     constructor Create(const DatabasePath: TFileName);
     destructor Destroy; override;
@@ -457,14 +452,15 @@ begin
   FFormatSettings := CreateFormatSettings;
   FModel := nil;
   FServer := nil;
+  FDataRecords := TDXDataRecordCache.Create;
   FIdCount := 0;
-  FDataRecordCount := 0;
   FModified := False;
 end;
 
 destructor TDXDatabase.Destroy;
 begin
   Close;
+  FreeAndNil(FDataRecords);
   inherited Destroy;
 end;
 
@@ -474,30 +470,31 @@ begin
     Open;
 end;
 
-procedure TDXDatabase.EnsureRecordCapacity(Id: SizeInt);
+procedure TDXDatabase.EnsureIdListCapacity;
 var
-  NewLength, CurrentLength: SizeInt;
+  NewLength: SizeInt;
 begin
-  if Id < 0 then
-    raise EInvalidIdException.Create('Invalid Id specified');
-  if Id = High(SizeInt) then
-    raise EOutOfMemory.Create('Contact ID exceeds available cache capacity');
-  CurrentLength := Length(FDataRecords);
-  if Length(FDataRecordIds) > CurrentLength then
-    CurrentLength := Length(FDataRecordIds);
-  if Id < CurrentLength then
-    Exit;
-
-  if CurrentLength = 0 then
+  if FIdCount < Length(FBatchAddedIds) then Exit;
+  if Length(FBatchAddedIds) = 0 then
     NewLength := 16
-  else if CurrentLength <= High(SizeInt) div 2 then
-    NewLength := CurrentLength * 2
+  else if Length(FBatchAddedIds) <= High(SizeInt) div 2 then
+    NewLength := Length(FBatchAddedIds) * 2
   else
-    NewLength := Id + 1;
-  if NewLength <= Id then
-    NewLength := Id + 1;
-  SetLength(FDataRecords, NewLength);
-  SetLength(FDataRecordIds, NewLength);
+    raise EOutOfMemory.Create('Contact cache index capacity exceeded');
+  SetLength(FBatchAddedIds, NewLength);
+end;
+
+procedure TDXDatabase.AddCachedRecord(Id: TDXDataRecordId;
+  DataRecord: TDXDataRecord);
+begin
+  if FBatchActive then
+    EnsureIdListCapacity;
+  FDataRecords.Add(Id, DataRecord);
+  if FBatchActive then
+  begin
+    FBatchAddedIds[FIdCount] := Id;
+    Inc(FIdCount);
+  end;
 end;
 
 procedure TDXDatabase.BeginBatch;
@@ -508,7 +505,6 @@ begin
   if not FServer.Orm.TransactionBegin(TOrmContacts) then
     raise Exception.Create('Could not begin database batch');
   FBatchStartIdCount := FIdCount;
-  FBatchStartRecordCount := FDataRecordCount;
   FBatchWasModified := FModified;
   FBatchActive := True;
 end;
@@ -518,23 +514,28 @@ begin
   if not FBatchActive then
     raise Exception.Create('No database batch is active');
   FServer.Orm.Commit;
+  FIdCount := FBatchStartIdCount;
   FBatchActive := False;
 end;
 
 procedure TDXDatabase.RollbackBatch;
 var
-  Index, Id: SizeInt;
+  Index: SizeInt;
+  Id: TDXDataRecordId;
+  DataRecord: TDXDataRecord;
 begin
   if not FBatchActive then Exit;
   FServer.Orm.RollBack;
   for Index := FBatchStartIdCount to FIdCount - 1 do
   begin
-    Id := FDataRecordIds[Index];
-    if (Id >= 0) and (Id < Length(FDataRecords)) then
-      FreeAndNil(FDataRecords[Id]);
+    Id := FBatchAddedIds[Index];
+    if FDataRecords.TryGetValue(Id, DataRecord) then
+    begin
+      DataRecord.Free;
+      FDataRecords.Remove(Id);
+    end;
   end;
   FIdCount := FBatchStartIdCount;
-  FDataRecordCount := FBatchStartRecordCount;
   FModified := FBatchWasModified;
   FBatchActive := False;
 end;
@@ -549,7 +550,6 @@ begin
       missing ORM tables. Initialize the schema before queries are issued. }
     FServer.CreateMissingTables;
     FIdCount := 0;
-    FDataRecordCount := 0;
     FModified := False;
   except
     FreeAndNil(FServer);
@@ -560,14 +560,13 @@ end;
 
 procedure TDXDatabase.Close;
 var
-  Index: SizeInt;
+  DataRecord: TDXDataRecord;
 begin
-  for Index := 0 to FIdCount - 1 do
-    FreeAndNil(FDataRecords[FDataRecordIds[Index]]);
-  SetLength(FDataRecords, 0);
-  SetLength(FDataRecordIds, 0);
+  for DataRecord in FDataRecords.Values do
+    DataRecord.Free;
+  FDataRecords.Clear;
+  SetLength(FBatchAddedIds, 0);
   FIdCount := 0;
-  FDataRecordCount := 0;
   FreeAndNil(FServer);
   FreeAndNil(FModel);
 end;
@@ -579,16 +578,6 @@ begin
   FModified := False;
 end;
 
-function TDXDatabase.FindIndex(Id: TDXDataRecordId): SizeInt;
-var
-  Index: SizeInt;
-begin
-  Result := -1;
-  for Index := 0 to FIdCount - 1 do
-    if FDataRecordIds[Index] = Id then
-      Exit(Index);
-end;
-
 function TDXDatabase.Size: SizeInt;
 begin
   EnsureOpen;
@@ -597,13 +586,11 @@ end;
 
 function TDXDatabase.Get(Id: TDXDataRecordId): TDXDataRecord;
 var
-  Index: SizeInt;
   OrmRecord: TOrmContacts;
 begin
   EnsureOpen;
-  Index := FindIndex(Id);
-  if Index >= 0 then
-    Exit(FDataRecords[Id]);
+  if FDataRecords.TryGetValue(Id, Result) then
+    Exit;
 
   OrmRecord := TOrmContacts.Create;
   try
@@ -631,12 +618,7 @@ begin
     OrmRecord.Free;
   end;
 
-  EnsureRecordCapacity(Id);
-  FDataRecords[Id] := Result;
-  FDataRecordIds[FIdCount] := Id;
-  Inc(FIdCount);
-  if Id >= FDataRecordCount then
-    FDataRecordCount := Id + 1;
+  AddCachedRecord(Id, Result);
 end;
 
 function SortOrderSQL(SortColumn: Integer; SortAscending: Boolean): RawUtf8;
@@ -685,7 +667,8 @@ var
   OrmRecord: TOrmContacts;
   DataRecord: TDXDataRecord;
   Ids: TDXDataRecordIdArray;
-  Index, Id: SizeInt;
+  Index: SizeInt;
+  Id: TDXDataRecordId;
 begin
   EnsureOpen;
   Rows := FServer.Orm.RetrieveList(TOrmContacts, '', [],
@@ -700,8 +683,7 @@ begin
       Id := OrmRecord.IDValue;
       if Id < 0 then
         raise Exception.Create('Database returned an invalid contact ID');
-      EnsureRecordCapacity(Id);
-      if FDataRecords[Id] = nil then
+      if not FDataRecords.ContainsKey(Id) then
       begin
         DataRecord := TDXDataRecord.Create;
         DataRecord.Date := OrmRecord.Date;
@@ -716,11 +698,7 @@ begin
         DataRecord.Name := Utf8ToString(OrmRecord.Name);
         DataRecord.QTH := Utf8ToString(OrmRecord.QTH);
         DataRecord.Comment := Utf8ToString(OrmRecord.Comment);
-        FDataRecords[Id] := DataRecord;
-        FDataRecordIds[FIdCount] := Id;
-        Inc(FIdCount);
-        if Id >= FDataRecordCount then
-          FDataRecordCount := Id + 1;
+        AddCachedRecord(Id, DataRecord);
       end;
       Ids[Index] := Id;
     end;
@@ -764,21 +742,17 @@ end;
 
 procedure TDXDatabase.Remove(Id: TDXDataRecordId);
 var
-  Index: SizeInt;
+  DataRecord: TDXDataRecord;
 begin
   EnsureOpen;
-  if FindIndex(Id) < 0 then
+  if not FDataRecords.ContainsKey(Id) then
     Get(Id); // also raises EInvalidIdException if the row does not exist
   if not FServer.Orm.Delete(TOrmContacts, Id) then
     raise EInvalidIdException.Create('Invalid Id specified');
-  Index := FindIndex(Id);
-  if Index >= 0 then
+  if FDataRecords.TryGetValue(Id, DataRecord) then
   begin
-    FreeAndNil(FDataRecords[Id]);
-    if Index < FIdCount - 1 then
-      Move(FDataRecordIds[Index + 1], FDataRecordIds[Index],
-        (FIdCount - Index - 1) * SizeOf(TDXDataRecordId));
-    Dec(FIdCount);
+    DataRecord.Free;
+    FDataRecords.Remove(Id);
   end;
   FModified := True;
 end;
@@ -807,19 +781,14 @@ begin
   finally
     OrmRecord.Free;
   end;
-  EnsureRecordCapacity(Id);
-  FDataRecords[Id] := NewRecord;
-  FDataRecordIds[FIdCount] := Id;
-  Inc(FIdCount);
-  if Id >= FDataRecordCount then
-    FDataRecordCount := Id + 1;
+  AddCachedRecord(Id, NewRecord);
   FModified := True;
 end;
 
 procedure TDXDatabase.Update(Id: TDXDataRecordId; UpdatedRecord: TDXDataRecord);
 var
   OrmRecord: TOrmContacts;
-  Index: SizeInt;
+  OldRecord: TDXDataRecord;
 begin
   EnsureOpen;
   OrmRecord := TOrmContacts.Create;
@@ -842,23 +811,17 @@ begin
   finally
     OrmRecord.Free;
   end;
-  Index := FindIndex(Id);
-  if Index >= 0 then
+  if FDataRecords.TryGetValue(Id, OldRecord) then
   begin
-    if FDataRecords[Id] <> UpdatedRecord then
+    if OldRecord <> UpdatedRecord then
     begin
-      FreeAndNil(FDataRecords[Id]);
       FDataRecords[Id] := UpdatedRecord;
+      OldRecord.Free;
     end;
   end
   else
   begin
-    EnsureRecordCapacity(Id);
-    FDataRecords[Id] := UpdatedRecord;
-    FDataRecordIds[FIdCount] := Id;
-    Inc(FIdCount);
-    if Id >= FDataRecordCount then
-      FDataRecordCount := Id + 1;
+    AddCachedRecord(Id, UpdatedRecord);
   end;
   FModified := True;
 end;
