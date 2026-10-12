@@ -44,6 +44,17 @@ begin
   lblAbout.Caption := s;
 
   s := '';
+  s := s + 'v1.3.0 [ 12.10.2026 ]' + LineEnding;
+  s := s + '+Switch database engine from in-house text-based database to sqlite' + LineEnding;
+  s := s + '+Add statistics window that compiles various common stats based on current dataset' + LineEnding;
+  s := s + '+Add command line sqlite database migration tool' + LineEnding;
+  s := s + '+Rewrite ADIF importer to a more robust form that also allows merge into current database' + LineEnding;
+  s := s + '+Allow sorting in main listview and sort by date/time by default' + LineEnding;
+  s := s + '+Restore text selection in DXTerminal window after new data is displayed' + LineEnding;
+  s := s + '+Switch to hashmap based ID cache' + LineEnding;
+  s := s + '+QSLSent / QSLReceived should apply to all selected entries and perform all per-object actions in a single transaction' + LineEnding;
+  s := s + '+Further improve UI responsiveness on user actions by eliminating full DB reload where possible and not iterating the entire listview if not necessary' + LineEnding;
+  s := s + LineEnding;
   s := s + 'v1.2.6 [ 06.09.2026 ]' + LineEnding;
   s := s + '+Implement app-level logging system to track important events and errors' + LineEnding;
   s := s + LineEnding;

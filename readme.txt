@@ -5,6 +5,17 @@ Any suggestions you have, send to one of us.
 
 Changelog:
 
+v1.3.0 [ 12.10.2026 ]
++Switch database engine from in-house text-based database to sqlite
++Add statistics window that compiles various common stats based on current dataset
++Add command line sqlite database migration tool
++Rewrite ADIF importer to a more robust form that also allows merge into current database
++Allow sorting in main listview and sort by date/time by default
++Restore text selection in DXTerminal window after new data is displayed
++Switch to hashmap based ID cache
++QSLSent / QSLReceived should apply to all selected entries and perform all per-object actions in a single transaction
++Further improve UI responsiveness on user actions by eliminating full DB reload where possible and not iterating the entire listview if not necessary
+
 v1.2.6 [ 06.09.2026 ]
 +Implement app-level logging system to track important events and errors
 
