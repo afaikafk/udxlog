@@ -16,14 +16,17 @@ type
   TfrmMain = class(TForm)
     cbFilterByQSLReceived: TCheckBox;
     cbFilterByQSLSent: TCheckBox;
+    eDXCCLookup: TEdit;
     eSearchFor: TEdit;
     gbCustomFilter: TGroupBox;
+    lblDXCCLookup: TLabel;
     mComment: TMemo;
     N6: TMenuItem;
     pmdxcQRZLookup: TMenuItem;
     pmdxcFillQuickInput: TMenuItem;
     pmdxcSelected: TMenuItem;
     mmMain: TMainMenu;
+    pmtStatistics: TMenuItem;
     pSendDXSpot: TPanel;
     psMainAreaSplitter: TPairSplitter;
     pssDXLog: TPairSplitterSide;
@@ -122,6 +125,7 @@ type
     procedure FormResize(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure cbOpenChange(Sender: TObject);
+    procedure eDXCCLookupChange(Sender: TObject);
     procedure eQICallsignChange(Sender: TObject);
     procedure eQICallsignKeyPress(Sender: TObject; var Key: Char);
     procedure eSearchForChange(Sender: TObject);
@@ -210,7 +214,7 @@ type
 
 const
   ProdName: string = 'uDXLogger';
-  ProdVer: string = '1.3.0';
+  ProdVer: string = '1.3.1';
 
 var
   frmMain: TfrmMain;
@@ -279,6 +283,11 @@ procedure TfrmMain.eQICallsignChange(Sender: TObject);
 begin
   if eQICallsign.GetTextLen > 1 then
     frmDXCC.FindDXCCInfo(eQICallsign.Text);
+end;
+
+procedure TfrmMain.eDXCCLookupChange(Sender: TObject);
+begin
+  frmDXCC.FindDXCCInfo(eDXCCLookup.Text);
 end;
 
 procedure TfrmMain.eQICallsignKeyPress(Sender: TObject; var Key: Char);

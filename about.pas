@@ -38,12 +38,16 @@ var
 begin
   gbAbout.Caption := ProdName + ' ' + ProdVer;
   s := 'Meant to be small.' + LineEnding;
-  s := s + 'Coding by kwar [ http://kwar.vndv.com ]' + LineEnding;
-  s := s + 'Idea by YU7ORE [ http://www.yu7ore.cq.bz ]' + LineEnding;
+  s := s + 'Coding by afaikafk [ github.com/afaikafk ]' + LineEnding;
+  s := s + 'Vision by YU7ORE [ github.com/DL7ORE ]' + LineEnding;
   s := s + 'Any suggestions you have, send to one of us.' + LineEnding;
   lblAbout.Caption := s;
 
   s := '';
+  s := s + 'v1.3.1 [ 01.01.2027 ]' + LineEnding;
+  s := s + '-Fix difference in how UTC timestamp was acquired, causing a time difference between manually entered entries and automatically added ones through WSJT-X' + LineEnding;
+  s := s + '+Add explicit find DXCC control to quickly look up callsigns without needing to add an entry to the database' + LineEnding;
+  s := s + LineEnding;
   s := s + 'v1.3.0 [ 12.10.2026 ]' + LineEnding;
   s := s + '+Switch database engine from in-house text-based database to sqlite' + LineEnding;
   s := s + '+Add statistics window that compiles various common stats based on current dataset' + LineEnding;
@@ -174,7 +178,7 @@ end;
 
 procedure TfrmAbout.imgLogoClick(Sender: TObject);
 begin
-  OpenURL('http://kwar.vndv.com/'); { *Converted from ShellExecute* }
+  OpenURL('https://github.com/afaikafk/udxlog/'); { *Converted from ShellExecute* }
 end;
 
 end.

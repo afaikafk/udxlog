@@ -1,9 +1,13 @@
 Meant to be small.
-Coding by kwar [ http://kwar.vndv.com ]
-Idea by YU7ORE [ http://www.yu7ore.cq.bz ]
+Coding by afaikafk [ github.com/afaikafk ]
+Vision by YU7ORE [ github.com/DL7ORE ]
 Any suggestions you have, send to one of us.
 
 Changelog:
+
+v1.3.1 [ 01.01.2027 ]
+-Fix difference in how UTC timestamp was acquired, causing a time difference between manually entered entries and automatically added ones through WSJT-X
++Add explicit find DXCC control to quickly look up callsigns without needing to add an entry to the database
 
 v1.3.0 [ 12.10.2026 ]
 +Switch database engine from in-house text-based database to sqlite

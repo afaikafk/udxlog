@@ -19,7 +19,7 @@ object frmAbout: TfrmAbout
     Height = 409
     Top = 12
     Width = 469
-    ClientHeight = 387
+    ClientHeight = 383
     ClientWidth = 465
     Font.Color = clWindowText
     Font.Height = -17
@@ -42,9 +42,9 @@ object frmAbout: TfrmAbout
     end
     object lblChangeLog: TLabel
       Left = 10
-      Height = 17
+      Height = 21
       Top = 121
-      Width = 79
+      Width = 97
       Caption = 'Changelog:'
       Enabled = False
       Font.Color = clWindowText
