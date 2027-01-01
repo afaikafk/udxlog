@@ -86,10 +86,14 @@ const
   DefaultRST: Integer = 599;
 
 procedure TfrmAdd.SetupForAdd;
+var
+  Timestamp: TDateTime;
 begin
   Caption := 'Add';
   sbAdd.Caption := 'Add';
-  teTime.Time := NowUTC;
+  Timestamp := NowUTC;
+  deDate.Date := Trunc(Timestamp);
+  teTime.Time := Frac(Timestamp);
 end;
 
 procedure TfrmAdd.SetupForModify;

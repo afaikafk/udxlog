@@ -1281,12 +1281,14 @@ end;
 procedure TfrmMain.AddFromQuickInput;
 var
   DataRecord: TDXDataRecord;
+  Timestamp: TDateTime;
 begin
   FindDuplicates(eQICallsign.Text);
 
+  Timestamp := NowUTC;
   DataRecord := TDXDataRecord.Create;
-  DataRecord.Date := Date;
-  DataRecord.Time := NowUTC;
+  DataRecord.Date := Trunc(Timestamp);
+  DataRecord.Time := Frac(Timestamp);
   DataRecord.MHzFromString(cbQIMHz.Text);
   DataRecord.Mode := cbQIMode.Text;
   DataRecord.Callsign := eQICallsign.Text;
